@@ -25,9 +25,11 @@ Os artigos do blog usam tipografia limpa sobre superfície lisa para conforto de
 
 Escolha o caminho mais direto para o que você quer fazer:
 
-1. **Propor ou escrever um artigo para o blog:** leia o [`docs/guia-blog.md`](docs/guia-blog.md), abra uma pauta com o formulário [`03-artigo-blog.yml`](.github/ISSUE_TEMPLATE/03-artigo-blog.yml) ou envie o texto usando o template de PR [`.github/PULL_REQUEST_TEMPLATE/artigo-blog.md`](.github/PULL_REQUEST_TEMPLATE/artigo-blog.md).
-2. **Divulgar ou atualizar um evento no calendário:** consulte o [`docs/guia-eventos.md`](docs/guia-eventos.md), use o formulário [`04-evento.yml`](.github/ISSUE_TEMPLATE/04-evento.yml) ou envie via PR com o template [`.github/PULL_REQUEST_TEMPLATE/evento.md`](.github/PULL_REQUEST_TEMPLATE/evento.md).
-3. **Melhorar o site, a interface ou a documentação:** siga o guia [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md) e as diretrizes em [`docs/identidade-visual.md`](docs/identidade-visual.md).
+1. **Propor ou escrever um artigo para o blog:** leia o [`docs/guia-blog.md`](docs/guia-blog.md) (inclui tutorial de Fork, Merge e PR), copie o template [`docs/templates/artigo-template.md`](docs/templates/artigo-template.md) para `src/content/blog/<slug>.md` e abra o PR com [`.github/PULL_REQUEST_TEMPLATE/artigo-blog.md`](.github/PULL_REQUEST_TEMPLATE/artigo-blog.md) — ou use o formulário [`03-artigo-blog.yml`](.github/ISSUE_TEMPLATE/03-artigo-blog.yml) sem linha de comando.
+2. **Divulgar ou atualizar um evento no calendário:** consulte o [`docs/guia-eventos.md`](docs/guia-eventos.md) (inclui tutorial de Fork, Merge e PR), copie [`docs/templates/evento-template.yaml`](docs/templates/evento-template.yaml) para `src/content/eventos/<slug>.yaml` e abra o PR com [`.github/PULL_REQUEST_TEMPLATE/evento.md`](.github/PULL_REQUEST_TEMPLATE/evento.md) — ou use o formulário [`04-evento.yml`](.github/ISSUE_TEMPLATE/04-evento.yml).
+3. **Melhorar o site, a interface ou a documentação:** siga o guia completo [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md) e as diretrizes em [`docs/identidade-visual.md`](docs/identidade-visual.md).
+
+> **Onde ficam os arquivos:** artigos publicados em **`src/content/blog/`**, eventos publicados em **`src/content/eventos/`** e templates originais em **`docs/templates/`** *(nunca exibidos no site)*.
 
 Quem estiver dando os primeiros passos no Git ou no GitHub pode contribuir direto pela interface web ou enviar o rascunho de artigo em Markdown pela própria issue.
 
@@ -47,7 +49,12 @@ Quem estiver dando os primeiros passos no Git ou no GitHub pode contribuir diret
 
 ## Status do projeto
 
-O site estático em **Astro 7** está publicado em **`https://lhc.seg.br`** (configurado via `public/CNAME` e GitHub Pages) com identidade Pixel Art 16-bit (**Claro SNES/GBA** e **Escuro SNES/DOS VGA 16**), blog com índice automático após o resumo inicial, busca/filtros, Markdown estendido (GFM, alertas, KaTeX e 21 tipos de diagrama Mermaid), feed **RSS 2.0** estilizado (`rss.xsl`), calendário de eventos com filtros, exportação `.ics`, atalhos para **Google Agenda** e **Outlook**, links clicáveis de local/sala online e suíte de validação automatizada. Veja a [ADR 0002](docs/adr/0002-stack-astro-conteudo.md) e os comandos locais em [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md).
+O site estático em **Astro 7** é publicado em **`https://lhc.seg.br`** (configurado via `public/CNAME` e GitHub Pages):
+
+- **Temas 16-bit:** **Claro ("Dia no Calçadão", paleta SNES/GBA "Céu do Igapó")** e **Escuro ("Noite no Igapó", paleta SNES/DOS VGA 16)**.
+- **Blog:** índice automático após o resumo inicial, busca/filtros, Markdown estendido (GFM, alertas, KaTeX e 21 tipos de diagrama Mermaid) e feed **RSS 2.0** estilizado (`rss.xsl`).
+- **Eventos:** filtros, exportação `.ics`, atalhos para **Google Agenda** e **Outlook** e links clicáveis de local/sala online.
+- **Qualidade:** suíte de validação automatizada (`npm run validate`), `CI` e `CodeQL`. Veja a [ADR 0002](docs/adr/0002-stack-astro-conteudo.md) e os comandos locais em [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md).
 
 ## Contato
 

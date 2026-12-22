@@ -129,12 +129,25 @@ for (const prTpl of ['.github/PULL_REQUEST_TEMPLATE/artigo-blog.md', '.github/PU
   }
 }
 
+for (const contentTpl of ['docs/templates/artigo-template.md', 'docs/templates/evento-template.yaml']) {
+  if (!fs.existsSync(path.join(root, contentTpl))) {
+    errors.push(`Template de conteúdo obrigatório ausente: ${contentTpl}`);
+  }
+}
+
+const isTemplateName = (name) =>
+  name.startsWith('_') || /(?:^|-)template(?:-|$)/i.test(name);
+
 // 3. Validate blog Markdown security
 const blogFiles = walk(path.join(root, 'src/content/blog'), (f) => f.endsWith('.md'));
 const unsafeContentRe =
   /<\s*(script|iframe|object|embed|style|svg|form|input|button|textarea|select|link|meta|base)\b|\bon[a-z]+\s*=|javascript:|vbscript:|data\s*:\s*text\/html|[\u202A-\u202E\u2066-\u2069]/i;
 const publishedPosts = [];
 for (const f of blogFiles) {
+  const baseName = path.basename(f).replace(/\.md$/i, '');
+  if (isTemplateName(baseName)) {
+    errors.push(`${path.relative(root, f)}: não deixe arquivos template em src/content/blog/ — copie docs/templates/artigo-template.md com um slug próprio`);
+  }
   const raw = fs.readFileSync(f, 'utf8');
   const withoutCodeFences = raw.replace(/```[\s\S]*?```/g, '');
   if (unsafeContentRe.test(withoutCodeFences)) {
@@ -143,6 +156,9 @@ for (const f of blogFiles) {
   const fmMatch = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
   if (fmMatch) {
     const fm = yaml.load(fmMatch[1]);
+    if (fm && typeof fm.slug === 'string' && isTemplateName(fm.slug)) {
+      errors.push(`${path.relative(root, f)}: slug "${fm.slug}" parece ser de template — defina um slug real do artigo`);
+    }
     if (fm && fm.draft !== true && fm.slug && fm.published_at) {
       publishedPosts.push({
         slug: String(fm.slug),
@@ -182,6 +198,9 @@ for (const f of eventFiles) {
     if (!allowedEventKeys.has(k)) errors.push(`${rel}: chave não permitida ("${k}")`);
   }
   const baseName = path.basename(f).replace(/\.(ya?ml)$/i, '');
+  if (isTemplateName(baseName) || (typeof data.slug === 'string' && isTemplateName(data.slug))) {
+    errors.push(`${rel}: não deixe arquivos template em src/content/eventos/ — copie docs/templates/evento-template.yaml com um slug próprio`);
+  }
   if (typeof data.slug !== 'string' || !SLUG_RE.test(data.slug)) {
     errors.push(`${rel}: slug inválido ("${data.slug}")`);
   } else {
@@ -493,6 +512,18 @@ if (fs.existsSync(distDir)) {
       }
       if (/>\s*Resumo\s*</i.test(html.slice(tocIdx, html.indexOf('</nav>', tocIdx)))) {
         errors.push(`dist/blog/${post.slug}/index.html: item "Resumo" não deve aparecer dentro do índice`);
+      }
+    }
+  }
+
+  // Verify no template leaked into dist/blog/ or dist/eventos/
+  for (const section of ['blog', 'eventos']) {
+    const sectionDir = path.join(distDir, section);
+    if (!fs.existsSync(sectionDir)) continue;
+    for (const entry of fs.readdirSync(sectionDir)) {
+      const cleanEntry = entry.replace(/\.(html|ics)$/i, '');
+      if (isTemplateName(cleanEntry)) {
+        errors.push(`dist/${section}/${entry}: arquivo template não pode ser publicado no site`);
       }
     }
   }

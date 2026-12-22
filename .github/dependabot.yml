@@ -1,0 +1,31 @@
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    labels:
+      - "tipo: manutenção"
+    commit-message:
+      prefix: "chore(ci)"
+
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    labels:
+      - "tipo: manutenção"
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      astro-e-markdown:
+        patterns:
+          - "astro"
+          - "@astrojs/*"
+          - "remark-*"
+          - "rehype-*"
+      fontes:
+        patterns:
+          - "@fontsource/*"

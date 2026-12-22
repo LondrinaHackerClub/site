@@ -10,10 +10,10 @@ A ambientação de Londrina e da cultura hacker vive na **camada ilustrativa e n
 
 | Seção | Ambientação (ilustração / moldura) | Rótulos e função utilitária |
 | --- | --- | --- |
-| **Home (Hero)** | Skyline Dia ("Dia no Calçadão") ↔ Noite ("Noite no Igapó") com Catedral, Ipê, Lago Igapó e 4 estrelas | `<h1>` "Londrina Hacker Clube — Londrina/PR (043)" + CTAs diretos ("Ler Blog", "Ver Eventos") |
-| **Blog** | Café, prompt decorativo `lhc@043:~$` (`aria-hidden="true"`), ícones `16×16` | Índice automático (TOC), busca/filtro por tag, feed RSS (`rss.xsl`), data, autoria e CTA "Enviar artigo via PR" |
+| **Home (Hero)** | Skyline Dia ("Dia no Calçadão") ↔ Noite ("Noite no Igapó") com Catedral, campanário, Ipê Amarelo, Gleba Palhano, Lago Igapó e 4 estrelas | `<h1>` "Londrina Hacker Clube — Londrina/PR (043)" + CTAs diretos ("Ler Blog", "Ver Eventos", "Comunidade") |
+| **Blog** | Café, prompt decorativo `lhc@043:~$` (`aria-hidden="true"`), ícones `16×16` | Índice automático (TOC) após o resumo, busca/filtro por tag, feed RSS (`rss.xsl`), data, autoria e CTA "Enviar artigo via PR" |
 | **Eventos** | Banner com Concha Acústica; cards com borda `#badgelife` (PCB sutil) | Data/hora (BRT), status (**Confirmado**, **A confirmar**, **Cancelado** ou **Encerrado**), modalidade, local clicável (mapa/online), público, filtros e barra de agenda (`.ics`, Google Agenda, Outlook) |
-| **Comunidade / WhatsApp** | Cabine telefônica vermelha "Pequena Londres" + `043` | Rótulos diretos ("Entrar no WhatsApp", "GitHub", "Código de Conduta"); estado "Em breve" enquanto não houver link |
+| **Comunidade / WhatsApp** | Cabine telefônica vermelha "Pequena Londres" + `043` | Rótulos diretos ("GitHub do LHC", "Propor artigo ou evento", e-mail oficial e badge "WhatsApp · Em breve"); Código de Conduta no rodapé |
 | **Rodapé / 404** | *Petit pavé* sutil, Glider, capivara do Igapó no 404 | `Londrina Hacker Clube · Londrina/PR (043)`, links essenciais e licença GNU AGPLv3 |
 
 ### Selo de identificação
@@ -63,21 +63,21 @@ Cabeçalho e rodapé exibem o selo pixelado **`[❖ LHC // 043]`** (sprite `16×
 ## 5. Texturas, grade de pixels e inventário de sprites
 
 ### Zonas permitidas para texturas 16-bit
-- **Permitido:** Hero Skyline, faixas de header/footer com *petit pavé* de café (`opacity ≤ 12%`), divisores em **Bayer dithering 4×4** e molduras *9-slice* de PCB apenas em cards de eventos, CTAs e badges `#badgelife`.
+- **Permitido:** Hero Skyline, faixas de header/footer com *petit pavé* de café (`opacity ≤ 14%`), divisores em **Bayer dithering 4×4** e molduras *9-slice* de PCB apenas em cards de eventos, CTAs e badges `#badgelife`.
 - **Proibido:** texturas, grades, brilho neon ou *scanlines* atrás de texto corrido.
 
 ### Classes canônicas e inventário do MVP (escala 1× nativa)
 
-Todos os sprites são criados em múltiplos estritos de `8 px`, exportados em **1×** (sem pré-upscaling) como **PNG-8 indexado** ou **WebP lossless (`≤ 30 KB`)** e exibidos em múltiplos inteiros com `image-rendering: pixelated;`. **Nunca** aplicar `image-rendering: pixelated` em fotos, diagramas ou capturas de tela de artigos.
+Ativos raster (Hero Skyline e capas futuras) são criados em múltiplos estritos de `8 px`, exportados em **1×** (sem pré-upscaling) como **PNG-8 indexado** ou **WebP lossless (`≤ 30 KB`)** e exibidos com `image-rendering: pixelated;`. Já os ícones de UI e de seção são **SVG inline `crispEdges`** (`src/components/art/PixelIcons.astro`) adaptáveis ao tema via tokens CSS. **Nunca** aplicar `image-rendering: pixelated` em fotos, diagramas ou capturas de tela de artigos.
 
-| Classe / Ativo | Resolução nativa (1×) | Escala de exibição | Teto de peso | Motivo no MVP |
+| Classe / Ativo | Resolução nativa (1×) | Formato / Escala | Teto de peso | Motivo no MVP |
 | --- | --- | --- | --- | --- |
-| **Hero Skyline (Dia e Noite)** | `320×96 px` | `3×` desktop / `2×` mobile | `≤ 25 KB` cada | Catedral + campanário, Ipê, Lago Igapó, passarela e 4 estrelas (≥ 35% de respiro) |
-| **Capas editoriais 16:9** | `240×135 px` | `2×` / `3×` / `4×` | `≤ 30 KB` | Capas pixel art futuras (1 motivo principal por cena) |
-| **Ícones de UI / Badges** | `16×16 px` | `1×` (`16×16`) / `2×` (`32×32`) | `≤ 1 KB` | Navegação (`inicio`, `blog`, `eventos`, `comunidade`), rodapé (`rss`, `calendario`, `github`, `conduta`), ações (`google-calendar`, `outlook`, `mapa`, `video`, `busca`, `indice`), Glider (4 quadros), 4 estrelas, disquete, solda, osciloscópio, PGP/CTF e LoRa |
-| **Ícones de seção** | `24×24 px` | `2×` (`48×48 CSS px`) | `≤ 2 KB` | Concha Acústica, Cabine Vermelha, caneca de café |
-| **Sprites afetivos / Retratos** | `32×32 px` | `2×` (`64×64 CSS px`) | `≤ 4 KB` | Capivara do Igapó com crachá `#badgelife` (2–4 quadros *idle* para 404/vazios) e futuros retratos |
-| **Tiles repetíveis (`repeat-x`)** | `32×16` / `64×16` / `32×8 px` | `2×` | `≤ 2 KB` | *Petit pavé* de café, friso das 7 abóbadas e barramento PCB |
+| **Hero Skyline (Dia e Noite)** | `320×180 px` (`16:9`) | PNG-8/WebP responsivo | `≤ 25 KB` cada | Catedral + campanário, Ipê Amarelo, Gleba Palhano, Lago Igapó, passarela e 4 estrelas |
+| **Capas editoriais 16:9** | `240×135 px` | PNG-8/WebP `2×`/`3×`/`4×` | `≤ 30 KB` | Capas pixel art futuras (1 motivo principal por cena) |
+| **Ícones de UI / Badges** | `16×16 px` | SVG inline (`1×`/`2×`) | `≤ 1 KB` | Navegação (`inicio`, `blog`, `eventos`, `comunidade`), rodapé (`rss`, `calendario`, `github`, `conduta`), ações (`google-calendar`, `outlook`, `mapa`, `video`, `busca`, `indice`), Glider (4 quadros), 4 estrelas, disquete, solda, osciloscópio, PGP/CTF e LoRa |
+| **Ícones de seção** | `24×24 px` | SVG inline (`1×`/`2×`) | `≤ 2 KB` | Concha Acústica, Cabine Vermelha, caneca de café |
+| **Sprites afetivos / Retratos** | `32×32 px` | SVG inline (`1×`/`2×`) | `≤ 4 KB` | Capivara do Igapó com crachá `#badgelife` (404/estados vazios) e futuros retratos |
+| **Tiles repetíveis (`repeat-x`)** | `32×16` / `64×16` / `32×8 px` | SVG / CSS pattern | `≤ 2 KB` | *Petit pavé* de café, friso das 7 abóbadas e barramento PCB |
 
 ### Regras de direção de arte e critérios Go/No-Go em PRs
 
@@ -89,15 +89,15 @@ Todos os sprites são criados em múltiplos estritos de `8 px`, exportados em **
 
 ## 6. Efeitos gráficos e animações (no-motion first)
 
-Todas as animações ficam estritamente dentro de `@media (prefers-reduced-motion: no-preference)`. Sem essa condição, a interface nasce **100% estática, completa e legível**. Páginas de leitura (blog e eventos) mantêm **0 B de JS**.
+Todas as animações ficam estritamente dentro de `@media (prefers-reduced-motion: no-preference)`. Sem essa condição, a interface nasce **100% estática, completa e legível**. Páginas de leitura não usam framework JS (apenas micro-script inline de tema, filtros progressivos nas listagens e `mermaid` v13 *lazy* local sob demanda para diagramas estendidos).
 
 | # | Efeito | Onde aparece | Técnica | Em `prefers-reduced-motion: reduce` |
 | --- | --- | --- | --- | --- |
 | 1 | **Press tátil 16-bit** | Botões e CTAs | `transform: translate(2px, 2px)` em `:active` (`60ms steps(1)`) sobre sombra dura estática em `box-shadow` | Troca apenas cor/borda |
-| 2 | **Reflexo no Lago Igapó** | Hero da Home | 2–3 faixas SVG com `translateX` (`2.4s steps(4)`) | Reflexo estático |
-| 3 | **Cruzeiro do Sul/vitrais e pétalas de Ipê** | Hero da Home | `opacity` `0.45 → 1` (`2s steps(2)`, `≤ 1 Hz`) no Escuro; 3–4 pétalas `8×8` em `translateY` (`steps(8)`) no Claro | Estático em `opacity: 1` |
+| 2 | **Reflexo no Lago Igapó** | Hero da Home | Camada `<canvas width="320" height="180">` (~7 FPS, `145 ms`) com *scanline ripple* de 2 px, pausada fora da viewport via `IntersectionObserver` | Placa PNG estática |
+| 3 | **Cruzeiro do Sul, vitrais, Gleba e pétalas de Ipê** | Hero da Home | Cintilação do Cruzeiro do Sul, vitrais da Catedral, faróis/janelas da Gleba Palhano e pétalas/brilhos solares na camada `<canvas>` (`IntersectionObserver`) | Placa PNG estática |
 | 4 | **Glider (Conway)** | Rodapé / selo `043` | Tira SVG de 4 quadros com `translateX` (`1.6s steps(4, end)`) | Quadro 1 fixo |
-| 5 | **Ondas da Concha Acústica e fumaça do café** | Ícones/cards | Apenas em `:hover` / `:focus-visible` (`opacity` + `translateY`, `320ms steps(3)`) | Estático + anel de foco `2px` |
+| 5 | **Ondas da Concha Acústica e fumaça do café** | Ícones/cards | Apenas em `:hover` / `:focus-visible` (`opacity` + `translateY`, `320ms steps(3)`) | Estático + anel de foco `3px` |
 | 6 | **Dithering Bayer 2×2 / 4×4** | Céu do Hero e divisores | `<pattern>` SVG estático (`shape-rendering="crispEdges"`) | Idêntico (estático) |
 
 ### Vetos explícitos e *easter eggs*

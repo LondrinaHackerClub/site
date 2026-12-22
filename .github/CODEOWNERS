@@ -1,0 +1,8 @@
+# Donos obrigatórios para arquivos críticos de CI, domínio, segurança e build.
+# Atualize esta lista quando novos mantenedores com permissão de escrita forem adicionados.
+
+/.github/                         @dandgabr
+/public/CNAME                     @dandgabr
+/public/.well-known/security.txt  @dandgabr
+/scripts/validate-repo.mjs        @dandgabr
+/astro.config.mjs                 @dandgabr

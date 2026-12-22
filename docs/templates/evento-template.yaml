@@ -1,0 +1,66 @@
+# ==============================================================================
+# TEMPLATE DE EVENTO — Londrina Hacker Clube (LHC — Londrina/PR · 043)
+#
+# COMO USAR:
+# 1. NÃO edite este arquivo original em docs/templates/evento-template.yaml.
+#    Os arquivos em docs/templates/ NÃO aparecem no site publicado.
+# 2. Copie este arquivo para: src/content/eventos/<seu-slug>.yaml
+#    Exemplo: src/content/eventos/oficina-linux-londrina-2027-03.yaml
+# 3. O campo "slug" abaixo deve coincidir EXATAMENTE com o nome do arquivo
+#    (sem .yaml), em kebab-case ASCII (apenas a-z, 0-9 e hífen).
+# 4. Privacidade (LGPD): NUNCA inclua telefone/WhatsApp pessoal, CPF, e-mail
+#    privado, endereço residencial nem links encurtados (bit.ly, goo.gl, etc.)
+#    ou parâmetros sensíveis (?pwd=, ?token=).
+# 5. Guia completo (Fork, Merge, PR, status e regras): docs/guia-eventos.md
+# ==============================================================================
+
+# Título claro e objetivo (4 a 160 caracteres, linha única)
+title: "Oficina Aberta LHC — Tema do Encontro"
+
+# Identificador único (igual ao nome do arquivo sem .yaml, imutável após publicar)
+slug: "oficina-aberta-lhc-tema-2027-03"
+
+# Data e hora em ISO-8601 com offset explícito de Brasília (-03:00)
+# end_at deve ser estritamente posterior a start_at
+start_at: "2027-03-20T14:00:00-03:00"
+end_at: "2027-03-20T17:00:00-03:00"
+
+# Data da última alteração relevante (opcional)
+# updated_at: "2027-03-10T18:00:00-03:00"
+
+# Modalidade: "presencial", "online" ou "hibrido"
+modality: "hibrido"
+
+# Espaço público/comunitário em Londrina/PR ou plataforma online verificável
+location: "Espaço comunitário público — Centro, Londrina/PR"
+
+# URL https:// canônica de mapa (OpenStreetMap ou Google Maps /maps)
+# Opcional — PERMITIDO apenas em "presencial" ou "hibrido" (PROIBIDO em "online")
+location_url: "https://www.openstreetmap.org/search?query=Londrina%20PR"
+
+# URL https:// direta da sala/transmissão (sem encurtadores nem ?pwd=)
+# Opcional — PERMITIDO apenas em "online" ou "hibrido" (PROIBIDO em "presencial")
+online_url: "https://meet.jit.si/lhc-londrina-oficina-exemplo"
+
+# Tags em kebab-case ASCII, sem duplicatas (opcional)
+tags:
+  - "londrina"
+  - "oficina"
+  - "iniciantes"
+
+# Público-alvo ou nível indicado (opcional)
+audience: "Aberto a iniciantes e veteranos"
+
+# Descrição em texto puro (sem HTML): objetivo, atividades, pré-requisitos e
+# eventuais detalhes de acessibilidade do espaço.
+description: "Oficina prática aberta à comunidade com apresentação do tema, bancada guiada e espaço para dúvidas. Traga notebook se puder."
+
+# Status oficial aceito no YAML e no .ics:
+#   - "CONFIRMED" (Confirmado)
+#   - "TENTATIVE" (A confirmar)
+#   - "CANCELLED" (Cancelado — nunca apague o arquivo!)
+# Obs.: "Encerrado" é calculado automaticamente quando end_at < agora.
+status: "CONFIRMED"
+
+# Link oficial https:// para inscrição ou informações extras (opcional)
+# rsvp_url: "https://github.com/LondrinaHackerClub/site/issues"

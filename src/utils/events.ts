@@ -56,8 +56,12 @@ export function compareEventsNewestFirst(a: EventEntry, b: EventEntry): number {
   return a.data.slug.localeCompare(b.data.slug);
 }
 
+export function isTemplateSlug(slug: string): boolean {
+  return slug.startsWith('_') || /(?:^|-)template(?:-|$)/i.test(slug);
+}
+
 export async function getAllEvents(): Promise<EventEntry[]> {
-  const events = await getCollection('eventos');
+  const events = await getCollection('eventos', ({ data }) => !isTemplateSlug(data.slug));
   return events.sort(compareEventsNewestFirst);
 }
 
