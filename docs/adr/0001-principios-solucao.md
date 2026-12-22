@@ -28,7 +28,7 @@ Antes da publicação do código do site em produção, recomenda-se aplicar no 
 
 - **Branch Ruleset na `main`:** exigir Pull Request e revisão, bloquear *force-push* e exclusão de branch.
 - **Proteção contra segredos e vulnerabilidades:** ativar *Secret Scanning*, *Push Protection* e alertas/atualizações do Dependabot.
-- **Verificação de domínio e HTTPS:** ativar *Org Domain Verification* para o domínio oficial (`londrinahackerclub.com.br`) e *Enforce HTTPS* no GitHub Pages.
+- **Verificação de domínio e HTTPS:** ativar *Org Domain Verification* para o domínio oficial publicado no GitHub Pages (**`lhc.seg.br`**, via `public/CNAME`) e *Enforce HTTPS* assim que o DNS/TLS propagar. *(O domínio `londrinahackerclub.com.br` segue reservado para o e-mail oficial de contato e o namespace de `UID` dos arquivos `.ics`.)*
 - **Endurecimento de workflows:** exigir aprovação manual para workflows vindos de forks, permissões mínimas no `GITHUB_TOKEN`, actions fixadas por **commit SHA completo** e proibir `pull_request_target` executando código de fork.
 - **`.github/CODEOWNERS`:** criar assim que os handles e times mantenedores com permissão de escrita estiverem confirmados (ver ADR futura).
 

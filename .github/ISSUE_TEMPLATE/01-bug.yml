@@ -47,8 +47,8 @@ body:
       options:
         - "Automático (Sistema — Escuro)"
         - "Automático (Sistema — Claro)"
-        - "Manual — Escuro (Noite)"
-        - "Manual — Claro (Dia)"
+        - "Manual — Escuro (Noite no Igapó)"
+        - "Manual — Claro (Dia no Calçadão)"
         - "Ambos / Não se aplica"
     validations:
       required: true

@@ -27,24 +27,89 @@ Você não precisa instalar Git nem usar o terminal para colaborar:
 - **Sugerir ou atualizar evento:** preencha [`04-evento.yml`](ISSUE_TEMPLATE/04-evento.yml) (ou abra um PR direto com [`PULL_REQUEST_TEMPLATE/evento.md`](PULL_REQUEST_TEMPLATE/evento.md)).
 - **Editar documentação ou texto curto:** use o botão de edição (ícone de lápis) direto na interface web do GitHub para criar a branch e abrir o PR pelo navegador.
 
-### Caminho 2 — Fluxo completo via Git e Pull Request
+### Caminho 2 — Fluxo completo via Fork, Merge e Pull Request (Git)
 
-1. Faça um **fork** do repositório e clone sua cópia local.
-2. Crie uma branch descritiva a partir da `main`:
-   - `feat/<tema>` para novos recursos ou melhorias
-   - `fix/<tema>` para correções
-   - `docs/<tema>` para documentação e guias
-   - `blog/<slug-do-artigo>` para artigos do blog
-   - `evento/<slug-do-evento>` para cadastro ou atualização de eventos
-   - `chore/<tema>` para governança e manutenção
-3. Faça **commits atômicos** seguindo **Conventional Commits v1.0.0**, mantendo os tipos canônicos em inglês (`feat`, `fix`, `docs`, `style`, `refactor`, `test`, `build`, `ci`, `chore`) e escopo/descrição no imperativo em PT-BR:
-   - Exemplo de código: `feat(tema): adiciona alternância manual dia e noite`
-   - Exemplo de artigo: `docs(blog): adiciona artigo sobre análise de firmware`
-   - Exemplo de evento: `docs(eventos): cadastra encontro mensal em Londrina`
-4. Abra um **Pull Request** contra a `main`:
-   - Para código, interface ou documentação, o GitHub carrega automaticamente [`.github/PULL_REQUEST_TEMPLATE.md`](PULL_REQUEST_TEMPLATE.md).
-   - **Para artigos do blog**, ative [`PULL_REQUEST_TEMPLATE/artigo-blog.md`](PULL_REQUEST_TEMPLATE/artigo-blog.md) com `?expand=1&template=artigo-blog.md` ou `gh pr create --template artigo-blog.md`.
-   - **Para eventos do calendário**, ative [`PULL_REQUEST_TEMPLATE/evento.md`](PULL_REQUEST_TEMPLATE/evento.md) com `?expand=1&template=evento.md` ou `gh pr create --template evento.md`.
+#### Onde fica cada arquivo (e os templates)
+
+| Tipo | Diretório publicado no site | Template original *(não aparece no site)* | Template de PR |
+| --- | --- | --- | --- |
+| **Artigos do blog** | `src/content/blog/<seu-slug>.md` | [`docs/templates/artigo-template.md`](../docs/templates/artigo-template.md) | [`artigo-blog.md`](PULL_REQUEST_TEMPLATE/artigo-blog.md) |
+| **Eventos do calendário** | `src/content/eventos/<seu-slug>.yaml` | [`docs/templates/evento-template.yaml`](../docs/templates/evento-template.yaml) | [`evento.md`](PULL_REQUEST_TEMPLATE/evento.md) |
+
+> **Importante:** nunca edite os arquivos em `docs/templates/` nem os copie para `src/content/` mantendo o nome `template`. Os arquivos de `docs/templates/` ficam fora do site publicado — copie sempre o conteúdo para um novo arquivo com o slug real do seu artigo ou evento.
+
+#### Passo a passo (Fork → Merge → Branch → PR)
+
+1. **Faça um Fork do repositório:**
+   - Acesse [`github.com/LondrinaHackerClub/site`](https://github.com/LondrinaHackerClub/site) e clique em **Fork** (canto superior direito) para criar uma cópia na sua conta GitHub.
+2. **Clone o seu Fork e configure o remoto `upstream`:**
+   ```bash
+   git clone https://github.com/<seu-usuario>/site.git
+   cd site
+   git remote add upstream https://github.com/LondrinaHackerClub/site.git
+   ```
+3. **Sincronize (`fetch` + `merge`) sua `main` com o repositório oficial antes de começar:**
+   ```bash
+   git fetch upstream
+   git checkout main
+   git merge upstream/main
+   ```
+4. **Crie uma branch descritiva a partir da `main` atualizada:**
+   ```bash
+   # Escolha o prefixo conforme o tipo da contribuição:
+   git checkout -b blog/<slug-do-artigo>     # artigo do blog
+   git checkout -b evento/<slug-do-evento>   # cadastro/atualização de evento
+   git checkout -b feat/<tema>               # novo recurso ou melhoria
+   git checkout -b fix/<tema>                # correção
+   git checkout -b docs/<tema>               # documentação e guias
+   git checkout -b chore/<tema>              # governança e manutenção
+   ```
+5. **Crie seu conteúdo a partir do template (sem alterar o original):**
+   - **Artigo:** `cp docs/templates/artigo-template.md src/content/blog/<slug-do-artigo>.md`
+   - **Evento:** `cp docs/templates/evento-template.yaml src/content/eventos/<slug-do-evento>.yaml`
+   - Preencha os campos obrigatórios e garanta que o campo `slug` coincida com o nome do arquivo (em `kebab-case` ASCII, sem acentos).
+6. **Valide localmente antes de commitar:**
+   ```bash
+   npm ci
+   npm run check && npm run build && npm run validate
+   ```
+7. **Faça commit atômico seguindo Conventional Commits v1.0.0** (tipos em inglês, descrição no imperativo em PT-BR):
+   ```bash
+   git add src/content/blog/<slug-do-artigo>.md   # ou o arquivo de evento/código alterado
+   git commit -m "docs(blog): adiciona artigo sobre <tema>"
+   ```
+   Outros exemplos:
+   - Código: `feat(tema): adiciona alternância manual dia e noite`
+   - Evento: `docs(eventos): cadastra encontro mensal em Londrina`
+8. **Envie a branch para o seu Fork:**
+   ```bash
+   git push -u origin <sua-branch>
+   ```
+9. **Abra o Pull Request contra `LondrinaHackerClub/site` (`main`):**
+   - Pelo navegador: ao abrir seu Fork no GitHub, clique em **Compare & pull request**, confirme `base repository: LondrinaHackerClub/site`, `base: main`, `head: <sua-branch>`, e selecione o template correto:
+     - **Artigos:** acrescente `?expand=1&template=artigo-blog.md` à URL do PR (ou `gh pr create --template artigo-blog.md`).
+     - **Eventos:** acrescente `?expand=1&template=evento.md` à URL do PR (ou `gh pr create --template evento.md`).
+     - **Código / docs:** o GitHub carrega automaticamente [`.github/PULL_REQUEST_TEMPLATE.md`](PULL_REQUEST_TEMPLATE.md).
+10. **Se a `main` avançar durante a revisão, atualize sua branch via `merge`:**
+    ```bash
+    git fetch upstream
+    git checkout main
+    git merge upstream/main
+    git checkout <sua-branch>
+    git merge main
+    # Se houver conflito: resolva os arquivos indicados, rode npm run validate,
+    # faça git add <arquivo> && git commit && git push.
+    git push
+    ```
+
+#### O que todo Pull Request precisa conter
+
+- **Título claro** no padrão Conventional Commits (ex.: `docs(blog): adiciona artigo sobre análise de firmware`).
+- **Escopo único:** apenas os arquivos do artigo, evento ou mudança proposta.
+- **Diretório e slug corretos:** artigo em `src/content/blog/<slug>.md`, evento em `src/content/eventos/<slug>.yaml` (nunca deixar cópias com nome `template` dentro de `src/content/`).
+- **Descrição e checklist do template preenchidos** (resumo do que mudou, links/fontes e confirmação de privacidade/LGPD).
+- **Validação verde:** `npm run check`, `npm run build` e `npm run validate` sem erros (e os checks automáticos `CI` e `CodeQL` no PR).
+- **Zero dados sensíveis:** sem senhas, tokens, telefones/WhatsApp pessoais, CPFs, e-mails privados ou metadados EXIF/GPS.
 
 ## Regra de escopo único
 
@@ -62,7 +127,7 @@ Toda alteração no site (Astro 7 estático, veja [ADR 0002](../docs/adr/0002-st
 
 ## Execução local
 
-Requer **Node.js `>= 22.23.4`** (veja a [ADR 0002](../docs/adr/0002-stack-astro-conteudo.md)):
+Requer **Node.js `>= 22.23.4`** *(o CI executa **Node.js 24 LTS**)* — veja a [ADR 0002](../docs/adr/0002-stack-astro-conteudo.md):
 
 ```bash
 npm ci            # instala dependências travadas pelo package-lock.json

@@ -2,4 +2,5 @@ Contact: https://github.com/LondrinaHackerClub/site/security/advisories/new
 Contact: mailto:contato@londrinahackerclub.com.br
 Preferred-Languages: pt-BR
 Policy: https://github.com/LondrinaHackerClub/site/blob/main/.github/SECURITY.md
+Canonical: https://lhc.seg.br/.well-known/security.txt
 Expires: 2027-12-21T23:59:59.000Z

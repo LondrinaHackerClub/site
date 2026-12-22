@@ -7,7 +7,7 @@
 
 Seguindo os princípios registrados na [ADR 0001](0001-principios-solucao.md), o site do **Londrina Hacker Clube (LHC — Londrina/PR · 043)** precisava de um gerador estático (SSG) que oferecesse:
 
-- **Zero JavaScript por padrão** nas páginas de leitura (artigos e eventos).
+- **Zero framework JavaScript no cliente** nas páginas de leitura (apenas micro-script inline de tema, filtros progressivos nas listagens e Mermaid v13 *lazy* local sob demanda para diagramas estendidos).
 - **Markdown puro** sem exigir extensões proprietárias nem lock-in de conteúdo.
 - **Validação de metadados em tempo de build** (evitando datas inválidas, *slugs* quebrados ou falta de `alt`).
 - **Geração nativa de RSS e iCalendar (`.ics`)** a partir dos mesmos arquivos versionados no Git.
@@ -33,8 +33,8 @@ Adotamos **Astro 7.x** em modo estático (`output: 'static'`) com **TypeScript e
 
 ## Consequências
 
-- **Positivas:** zero JS nas páginas de leitura, tipagem forte nos contratos do blog e dos eventos, manutenção simples para voluntários e portabilidade total dos arquivos Markdown/YAML.
-- **Trade-offs:** exige Node.js (`>= 22.23.4`) para desenvolvimento e build local; mitigado pelo fluxo sem CLI documentado em [`docs/guia-blog.md`](../guia-blog.md) e [`docs/guia-eventos.md`](../guia-eventos.md).
+- **Positivas:** zero framework JS nas páginas de leitura, tipagem forte nos contratos do blog e dos eventos, manutenção simples para voluntários e portabilidade total dos arquivos Markdown/YAML.
+- **Trade-offs:** exige Node.js (`>= 22.23.4`; o CI executa **Node.js 24 LTS**) para desenvolvimento e build local; mitigado pelo fluxo sem CLI documentado em [`docs/guia-blog.md`](../guia-blog.md) e [`docs/guia-eventos.md`](../guia-eventos.md).
 - **Ações decorrentes:**
   - `docs/guia-blog.md` registra `src/content/blog/` e as extensões Markdown suportadas.
   - `docs/guia-eventos.md` registra `src/content/eventos/`, os status padronizados e a geração automática de links e `.ics`.

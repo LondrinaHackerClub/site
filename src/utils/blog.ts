@@ -14,7 +14,11 @@ export function comparePostsNewestFirst(a: BlogEntry, b: BlogEntry): number {
   return a.data.slug.localeCompare(b.data.slug);
 }
 
+export function isTemplateSlug(slug: string): boolean {
+  return slug.startsWith('_') || /(?:^|-)template(?:-|$)/i.test(slug);
+}
+
 export async function getPublishedPosts(): Promise<BlogEntry[]> {
-  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  const posts = await getCollection('blog', ({ data }) => !data.draft && !isTemplateSlug(data.slug));
   return posts.sort(comparePostsNewestFirst);
 }

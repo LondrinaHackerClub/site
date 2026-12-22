@@ -55,6 +55,6 @@ Caso seja identificado dado pessoal exposto indevidamente em commits, issues ou 
 
 ## Arquivo `security.txt` no site publicado
 
-O site publica `/.well-known/security.txt` (RFC 9116) apontando para esta política e para o canal privado de relato, com verificação automática em `npm run validate`.
+O site publica `/.well-known/security.txt` (RFC 9116) apontando para esta política e para o canal privado de relato, com verificação automática de publicação em `npm run validate`.
 
 Para dúvidas gerais ou pedidos de remoção de imagem/dados pessoais, consulte [`.github/SUPPORT.md`](SUPPORT.md).

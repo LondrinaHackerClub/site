@@ -24,7 +24,7 @@ Este artigo de boas-vindas também serve como **referência viva**: logo abaixo 
 
 A nova casa do clube foi projetada para carregar rápido, respeitar a privacidade de quem lê e valorizar a identidade local de Londrina unida à cultura hacker:
 
-- **Estética Pixel Art 16-bit com dois temas:** **Claro ("Céu do Igapó", paleta SNES/GBA)** e **Escuro ("Noite no Igapó", paleta SNES/DOS VGA 16)**, seguindo automaticamente `prefers-color-scheme` e com alternância manual no topo da página.
+- **Estética Pixel Art 16-bit com dois temas:** **Claro ("Dia no Calçadão", paleta SNES/GBA "Céu do Igapó")** e **Escuro ("Noite no Igapó", paleta SNES/DOS VGA 16)**, seguindo automaticamente `prefers-color-scheme` e com alternância manual no topo da página.
 - **Skyline animado de Londrina:** Catedral Metropolitana, campanário, Lago Igapó, Gleba Palhano, ipê amarelo, *petit pavé* de café e as quatro estrelas do Cruzeiro do Sul, acompanhados por ícones `16×16` em pixel art que se adaptam ao tema.
 - **Leitura confortável e acessibilidade:** títulos curtos e selos usam tipografia pixelada; o corpo dos artigos usa fonte limpa sobre fundo suave, contraste WCAG 2.2 AA/AAA, navegação por teclado e layout responsivo de `320 px` até telas widescreen.
 - **Zero infraestrutura pesada:** gerado estaticamente com **Astro 7**, publicado via **GitHub Actions + GitHub Pages**, com feed **RSS 2.0** estilizado localmente (`/rss.xml`) e código aberto sob licença **GNU AGPLv3**.
@@ -33,7 +33,7 @@ A nova casa do clube foi projetada para carregar rápido, respeitar a privacidad
 
 A agenda do LHC em [`/eventos/`](https://lhc.seg.br/eventos/) foi simplificada para facilitar tanto quem participa quanto quem organiza encontros presenciais em Londrina, sessões online ou atividades híbridas:
 
-- **Dois caminhos de cadastro:** sem linha de comando via formulário [`04-evento.yml`](https://github.com/LondrinaHackerClub/site/issues/new?template=04-evento.yml) ou diretamente por Pull Request em `src/content/eventos/<slug>.yaml` usando o template [`.github/PULL_REQUEST_TEMPLATE/evento.md`](https://github.com/LondrinaHackerClub/site/blob/main/.github/PULL_REQUEST_TEMPLATE/evento.md).
+- **Dois caminhos de cadastro:** sem linha de comando via formulário [`04-evento.yml`](https://github.com/LondrinaHackerClub/site/issues/new?template=04-evento.yml) ou via Fork/PR copiando o template [`docs/templates/evento-template.yaml`](https://github.com/LondrinaHackerClub/site/blob/main/docs/templates/evento-template.yaml) para `src/content/eventos/<slug>.yaml` com o template de PR [`.github/PULL_REQUEST_TEMPLATE/evento.md`](https://github.com/LondrinaHackerClub/site/blob/main/.github/PULL_REQUEST_TEMPLATE/evento.md).
 - **Status padronizados:** `CONFIRMED` (**Confirmado**), `TENTATIVE` (**A confirmar**) e `CANCELLED` (**Cancelado**). Quando a data final (`end_at`) passa, eventos não cancelados passam a exibir automaticamente **`Encerrado`**.
 - **Automação completa no build:** cada arquivo YAML gera a página `/eventos/<slug>/`, o arquivo `.ics` individual e o feed `/eventos.ics` (padrão **RFC 5545**), botões prontos para **Google Agenda** e **Outlook**, além de links clicáveis para mapa (presencial/híbrido) ou sala online (online/híbrido).
 - **Descoberta rápida:** ordenação cronológica (**mais atual → mais velho**) e filtros por busca de texto, status, modalidade e tag.
@@ -55,7 +55,7 @@ status: "CONFIRMED"
 
 ## 3. Sistema de artigos e recursos suportados
 
-Qualquer pessoa pode propor uma pauta pela Issue [`03-artigo-blog.yml`](https://github.com/LondrinaHackerClub/site/issues/new?template=03-artigo-blog.yml) ou abrir um Pull Request adicionando um arquivo em `src/content/blog/<slug>.md` conforme o [guia editorial](https://github.com/LondrinaHackerClub/site/blob/main/docs/guia-blog.md). Os artigos aparecem em ordem cronológica (**mais novo → mais velho**), contam com **busca e filtro por tag** em [`/blog/`](https://lhc.seg.br/blog/), **índice automático** inserido logo após os parágrafos de resumo inicial e distribuição automática via **`/rss.xml`**.
+Qualquer pessoa pode propor uma pauta pela Issue [`03-artigo-blog.yml`](https://github.com/LondrinaHackerClub/site/issues/new?template=03-artigo-blog.yml) ou abrir um Fork/PR copiando [`docs/templates/artigo-template.md`](https://github.com/LondrinaHackerClub/site/blob/main/docs/templates/artigo-template.md) para `src/content/blog/<slug>.md` conforme o [guia editorial](https://github.com/LondrinaHackerClub/site/blob/main/docs/guia-blog.md) *(os templates em `docs/templates/` não aparecem no site)*. Os artigos aparecem em ordem cronológica (**mais novo → mais velho**), contam com **busca e filtro por tag** em [`/blog/`](https://lhc.seg.br/blog/), **índice automático** inserido logo após os parágrafos de resumo inicial e distribuição automática via **`/rss.xml`**.
 
 ### 3.1 Tipografia, listas, tarefas, tabelas e detalhes
 

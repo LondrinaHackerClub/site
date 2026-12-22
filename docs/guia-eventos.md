@@ -9,17 +9,62 @@ Este guia padroniza o cadastro, a revisão e a divulgação de eventos no calend
 ### Opção A — Pela interface do GitHub (sem linha de comando)
 Abra uma issue usando o formulário [`04-evento.yml`](../.github/ISSUE_TEMPLATE/04-evento.yml). A equipe mantenedora valida os dados e ajuda a abrir o Pull Request.
 
-### Opção B — Via Git e Pull Request (fluxo equivalente ao blog)
-1. Crie a branch `evento/<slug-do-evento>` a partir da `main`.
-2. Crie ou edite **apenas** `src/content/eventos/<slug>.yaml`.
-3. Faça um commit atômico seguindo Conventional Commits:
-   ```text
-   docs(eventos): cadastra <tema>
+### Onde ficam os eventos e o template
+
+- **Diretório dos eventos publicados:** **`src/content/eventos/<slug>.yaml`** *(um arquivo YAML por evento; cada arquivo gera `/eventos/<slug>/`, entra em `/eventos/` e em `/eventos.ics`)*.
+- **Template oficial (fora do site):** [`docs/templates/evento-template.yaml`](templates/evento-template.yaml). Esse arquivo **não** aparece no site publicado — copie-o para `src/content/eventos/<seu-slug>.yaml` e **nunca** edite o template original.
+
+### Opção B — Fluxo completo via Fork, Merge e Pull Request (Git)
+
+1. **Faça um Fork** de [`LondrinaHackerClub/site`](https://github.com/LondrinaHackerClub/site) no botão **Fork** do GitHub.
+2. **Clone o seu Fork e configure o repositório oficial (`upstream`):**
+   ```bash
+   git clone https://github.com/<seu-usuario>/site.git
+   cd site
+   git remote add upstream https://github.com/LondrinaHackerClub/site.git
    ```
-4. Abra o Pull Request usando o **template dedicado** [`.github/PULL_REQUEST_TEMPLATE/evento.md`](../.github/PULL_REQUEST_TEMPLATE/evento.md):
-   - Acrescente `?expand=1&template=evento.md` ao final da URL de comparação do GitHub, **ou**
-   - Execute `gh pr create --template evento.md`.
-5. **Escopo único:** o PR de evento altera **somente** o arquivo YAML do evento — nunca modifique `.github/`, `CNAME` ou arquivos de build.
+3. **Sincronize (`fetch` + `merge`) com a `main` oficial e crie sua branch:**
+   ```bash
+   git fetch upstream
+   git checkout main
+   git merge upstream/main
+   git checkout -b evento/<slug-do-evento>
+   ```
+4. **Copie o template para o diretório de eventos** (trocando pelo slug real do encontro):
+   ```bash
+   cp docs/templates/evento-template.yaml src/content/eventos/<slug-do-evento>.yaml
+   ```
+   Preencha os campos obrigatórios e confira que `slug` é idêntico ao nome do arquivo (sem `.yaml`).
+5. **Valide localmente** (verifica schema Zod, URLs seguras, PII, `.ics` RFC 5545 e ausência de arquivos `template` em `src/content/`):
+   ```bash
+   npm ci
+   npm run check && npm run build && npm run validate
+   ```
+6. **Faça commit atômico e envie para o seu Fork:**
+   ```bash
+   git add src/content/eventos/<slug-do-evento>.yaml
+   git commit -m "docs(eventos): cadastra <tema>"
+   git push -u origin evento/<slug-do-evento>
+   ```
+7. **Abra o Pull Request contra `LondrinaHackerClub/site` (`main`)** usando o **template dedicado** [`.github/PULL_REQUEST_TEMPLATE/evento.md`](../.github/PULL_REQUEST_TEMPLATE/evento.md):
+   - No navegador: clique em **Compare & pull request** no seu Fork e acrescente `?expand=1&template=evento.md` ao final da URL, **ou**
+   - Via CLI: `gh pr create --template evento.md`.
+8. **Se a `main` oficial avançar durante a revisão, atualize via `merge`:**
+   ```bash
+   git fetch upstream
+   git checkout main
+   git merge upstream/main
+   git checkout evento/<slug-do-evento>
+   git merge main
+   git push
+   ```
+
+### O que o Pull Request de evento deve conter
+
+- **Escopo único:** apenas o arquivo `src/content/eventos/<slug>.yaml` — nunca modifique `.github/`, `CNAME`, `docs/templates/` ou arquivos de build.
+- **Campos válidos:** `title`, `slug` (igual ao nome do arquivo), `start_at` e `end_at` com offset `-03:00`, `modality`, `location`, `description` e `status` (`CONFIRMED`, `TENTATIVE` ou `CANCELLED`).
+- **Links seguros e LGPD:** apenas espaços públicos/comunitários e URLs `https://` diretas (sem encurtadores, sem `?pwd=`, sem telefone/WhatsApp pessoal, CPF ou endereço residencial).
+- **Checklist de `evento.md` preenchido** e checks locais/CI (`CI` e `CodeQL`) verdes.
 
 ## 2. Contrato de dados (YAML + RFC 5545 / `.ics`)
 

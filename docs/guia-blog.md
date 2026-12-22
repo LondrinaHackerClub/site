@@ -9,17 +9,64 @@ O blog do **Londrina Hacker Clube — Londrina/PR (043)** é construído com art
 ### Opção A — Fluxo sem linha de comando (iniciantes)
 Abra uma issue usando o formulário [`03-artigo-blog.yml`](../.github/ISSUE_TEMPLATE/03-artigo-blog.yml), selecione **"Quero enviar o rascunho em Markdown aqui para apoio na abertura do PR"** e cole o texto. A equipe mantenedora revisa e ajuda a publicar via Pull Request.
 
-### Opção B — Fluxo via Git e Pull Request
-1. Opcionalmente, abra uma pauta em [`03-artigo-blog.yml`](../.github/ISSUE_TEMPLATE/03-artigo-blog.yml).
-2. Crie a branch `blog/<slug-do-artigo>` a partir da `main`.
-3. Faça um commit atômico seguindo Conventional Commits:
-   ```text
-   docs(blog): adiciona artigo sobre <tema>
+### Onde ficam os artigos e o template
+
+- **Diretório dos artigos publicados:** **`src/content/blog/<slug>.md`** *(cada arquivo `.md` com `draft: false` vira `/blog/<slug>/` no site e entra no `/rss.xml`)*.
+- **Template oficial (fora do site):** [`docs/templates/artigo-template.md`](templates/artigo-template.md). Esse arquivo **não** aparece no site publicado — copie-o para `src/content/blog/<seu-slug>.md` e **nunca** edite o template original.
+
+### Opção B — Fluxo completo via Fork, Merge e Pull Request (Git)
+
+1. *(Opcional)* Abra uma pauta em [`03-artigo-blog.yml`](../.github/ISSUE_TEMPLATE/03-artigo-blog.yml).
+2. **Faça um Fork** de [`LondrinaHackerClub/site`](https://github.com/LondrinaHackerClub/site) no botão **Fork** do GitHub.
+3. **Clone o seu Fork e adicione o repositório oficial (`upstream`):**
+   ```bash
+   git clone https://github.com/<seu-usuario>/site.git
+   cd site
+   git remote add upstream https://github.com/LondrinaHackerClub/site.git
    ```
-4. Abra o Pull Request usando o **template dedicado** [`.github/PULL_REQUEST_TEMPLATE/artigo-blog.md`](../.github/PULL_REQUEST_TEMPLATE/artigo-blog.md):
-   - Acrescente `?expand=1&template=artigo-blog.md` ao final da URL de comparação do GitHub, **ou**
-   - Execute `gh pr create --template artigo-blog.md`.
-5. **Escopo único:** o PR de artigo altera **somente** o texto e as mídias do artigo — nunca toque `.github/`, `CNAME` ou arquivos de configuração de build.
+4. **Sincronize (`fetch` + `merge`) com a `main` oficial e crie sua branch:**
+   ```bash
+   git fetch upstream
+   git checkout main
+   git merge upstream/main
+   git checkout -b blog/<slug-do-artigo>
+   ```
+5. **Copie o template para o diretório de artigos** (usando o slug real do seu artigo):
+   ```bash
+   cp docs/templates/artigo-template.md src/content/blog/<slug-do-artigo>.md
+   ```
+   Edite o novo arquivo removendo os comentários de instrução do template. Se precisar de imagens, salve localmente no repositório (ex.: `src/assets/`).
+6. **Valide localmente:**
+   ```bash
+   npm ci
+   npm run check && npm run build && npm run validate
+   ```
+7. **Faça commit atômico e envie para o seu Fork:**
+   ```bash
+   git add src/content/blog/<slug-do-artigo>.md
+   git commit -m "docs(blog): adiciona artigo sobre <tema>"
+   git push -u origin blog/<slug-do-artigo>
+   ```
+8. **Abra o Pull Request contra `LondrinaHackerClub/site` (`main`)** usando o **template dedicado** [`.github/PULL_REQUEST_TEMPLATE/artigo-blog.md`](../.github/PULL_REQUEST_TEMPLATE/artigo-blog.md):
+   - No navegador: clique em **Compare & pull request** no seu Fork e acrescente `?expand=1&template=artigo-blog.md` ao final da URL, **ou**
+   - Via CLI: `gh pr create --template artigo-blog.md`.
+9. **Se a `main` oficial receber novos commits durante a revisão, atualize via `merge`:**
+   ```bash
+   git fetch upstream
+   git checkout main
+   git merge upstream/main
+   git checkout blog/<slug-do-artigo>
+   git merge main
+   git push
+   ```
+
+### O que o Pull Request de artigo deve conter
+
+- **Escopo único:** apenas o arquivo `src/content/blog/<slug>.md` e eventuais mídias locais do próprio artigo — nunca toque `.github/`, `CNAME`, `docs/templates/` ou arquivos de build.
+- **Frontmatter completo:** `title`, `slug` igual ao nome do arquivo, `summary`, `published_at` com offset `-03:00`, `authors`, `tags`, `draft: false` e `lang: "pt-BR"`.
+- **Resumo antes do primeiro `##`:** garante que a introdução apareça antes do índice automático.
+- **Checklist de `artigo-blog.md` preenchido:** acessibilidade (`alt`), segurança (sem HTML ativo/scripts) e privacidade (sem EXIF/GPS ou dados pessoais).
+- **Checks verdes:** `npm run check`, `npm run build`, `npm run validate`, `CI` e `CodeQL`.
 
 ## 2. Contrato de metadados (frontmatter YAML)
 
@@ -45,14 +92,16 @@ lang: "pt-BR"
 ---
 ```
 
+- **`title`:** mínimo de **`4` caracteres** (exibido como `<h1>`, cards e `<title>`).
 - **`slug`:** único, `kebab-case` ASCII (`[a-z0-9-]`), **imutável** e nunca reutilizado após remoção — preserva URLs compartilhadas e `<guid>` no feed RSS (`/rss.xml`).
 - **`published_at` / `updated_at`:** ISO-8601 com deslocamento explícito de Brasília (`-03:00`, fuso `America/Sao_Paulo`), evitando divergências em builds UTC.
-- **`summary`:** texto puro (1 a 2 frases) usado em listagens, compartilhamento e feeds.
+- **`summary`:** texto puro entre **`10` e `240` caracteres** (1 a 2 frases) usado em listagens, compartilhamento e feeds.
 - **`authors`:** aceita apelido ou `@handle`; **nome civil e e-mail pessoal não são exigidos**.
+- **`cover` / `cover_alt`:** metadados opcionais reservados no schema (`cover_alt` é obrigatório se `cover` for preenchido); a página do artigo ainda não renderiza `cover` automaticamente no topo.
 
 ## 3. Extensões Markdown suportadas (padrão GitHub)
 
-O blog utiliza Markdown estático enriquecido no build (sem JS no navegador e sem CDNs externos):
+O blog utiliza Markdown estático enriquecido no build (sem JS para leitura padrão; carregamento *lazy* 100% local apenas para diagramas Mermaid estendidos, sem CDNs externos):
 
 - **GitHub Flavored Markdown (GFM):** tabelas, listas de tarefas (`- [x]` / `- [ ]`), texto riscado (`~~texto~~`), autolinks e notas de rodapé (`[^1]`).
 - **Alertas do GitHub:** `> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`, `> [!WARNING]` e `> [!CAUTION]` (títulos localizados automaticamente para PT-BR).
