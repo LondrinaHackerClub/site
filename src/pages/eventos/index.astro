@@ -70,10 +70,9 @@ const modalityLabel = {
               <h3 class="card-title">
                 <a href={withBase(`eventos/${ev.data.slug}/`)}>{ev.data.title}</a>
               </h3>
-              <div class="card-meta">
-                <span>{modalityLabel[ev.data.modality]}</span>
-                <span>· {ev.data.location}</span>
-              </div>
+              <p class="card-meta" style="margin:0;">
+                {modalityLabel[ev.data.modality]} · {ev.data.location}
+              </p>
               <p>{ev.data.description}</p>
               <div class="card-footer">
                 <a class="px-btn px-btn-ghost" href={withBase(`eventos/${ev.data.slug}/`)}>Ver detalhes</a>
@@ -123,10 +122,9 @@ const modalityLabel = {
             <h3 class="card-title">
               <a href={withBase(`eventos/${ev.data.slug}/`)}>{ev.data.title}</a>
             </h3>
-            <div class="card-meta">
-              <span>{modalityLabel[ev.data.modality]}</span>
-              <span>· {ev.data.location}</span>
-            </div>
+            <p class="card-meta" style="margin:0;">
+              {modalityLabel[ev.data.modality]} · {ev.data.location}
+            </p>
             <p>{ev.data.description}</p>
             <div class="card-footer">
               <a class="px-btn px-btn-ghost" href={withBase(`eventos/${ev.data.slug}/`)}>Ver detalhes</a>

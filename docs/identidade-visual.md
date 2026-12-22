@@ -28,7 +28,7 @@ Cabeçalho e rodapé exibem o selo pixelado **`[❖ LHC // 043]`** (sprite `16×
 | --- | --- | --- | --- |
 | `--bg-canvas` / `--bg-surface` | `#F7F2E8` / `#EDE5D5` | `#120F12` / `#1C171B` | Fundo base e header/footer/hero |
 | `--bg-card` / `--bg-hover` | `#FFFDF8` / `#E2D6BF` | `#241E23` / `#30272E` | Elevação nítida de cards e estados *hover* |
-| `--bg-code` | `#F0E9DC` | `#0E1A28` | Blocos de código (Shiki dual-theme) |
+| `--bg-code` | `#FAF7F0` | `#0E1A28` | Blocos de código (Shiki dual-theme) |
 | `--text-primary` | `#1A1412` | `#F7F1E6` | Texto principal (Claro **14,6–17,9:1** · Escuro **12,8–17,0:1**) |
 | `--text-muted` | `#47362E` | `#CFC2AE` | Metadados, datas e resumos (Claro **9,1–11,3:1** · Escuro **9,3–10,9:1**) |
 | `--link` / `--link-hover` | `#0F525E` / `#093640` | `#56CFE1` / `#8CE2EE` | Links do Lago Igapó (Claro **7,0–8,6:1** · Escuro **8,9–10,4:1**) |

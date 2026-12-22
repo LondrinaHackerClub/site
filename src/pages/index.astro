@@ -83,11 +83,9 @@ const modalityLabel = {
       <div class="card-grid card-grid-2">
         {posts.map((post) => (
           <article class="px-card">
-            <div class="card-meta">
-              <time datetime={post.data.published_at}>{formatDateBR(post.data.published_at)}</time>
-              <span>· {estimateReadingTime(post.body ?? '')} min de leitura</span>
-              <span>· {post.data.authors.map((a) => a.name).join(', ')}</span>
-            </div>
+            <p class="card-meta" style="margin:0;">
+              <time datetime={post.data.published_at}>{formatDateBR(post.data.published_at)}</time> · {estimateReadingTime(post.body ?? '')} min de leitura · {post.data.authors.map((a) => a.name).join(', ')}
+            </p>
             <h3 class="card-title">
               <a href={withBase(`blog/${post.data.slug}/`)}>{post.data.title}</a>
             </h3>
@@ -132,10 +130,9 @@ const modalityLabel = {
               <h3 class="card-title">
                 <a href={withBase(`eventos/${ev.data.slug}/`)}>{ev.data.title}</a>
               </h3>
-              <div class="card-meta">
-                <span>{modalityLabel[ev.data.modality]}</span>
-                <span>· {ev.data.location}</span>
-              </div>
+              <p class="card-meta" style="margin:0;">
+                {modalityLabel[ev.data.modality]} · {ev.data.location}
+              </p>
               <p>{ev.data.description}</p>
               <div class="card-footer">
                 <a class="px-btn px-btn-ghost" href={withBase(`eventos/${ev.data.slug}/`)}>Ver detalhes</a>
