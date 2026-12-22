@@ -1,0 +1,162 @@
+---
+import PixelIcons from './art/PixelIcons.astro';
+import { formatEventRangeBR } from '../utils/date';
+import {
+  EVENT_STATUS_META,
+  MODALITY_LABEL,
+  getEventDisplayStatus,
+  resolveEventLinks,
+  type EventEntry,
+} from '../utils/events';
+import { normalizeSearchText } from '../utils/search';
+import { withBase } from '../utils/url';
+
+interface Props {
+  event: EventEntry;
+  headingTag?: 'h2' | 'h3';
+  site?: URL | string;
+  filterable?: boolean;
+  nowMs?: number;
+}
+
+const { event, headingTag = 'h3', site, filterable = false, nowMs = Date.now() } = Astro.props;
+const ev = event.data;
+const displayStatus = getEventDisplayStatus(ev, nowMs);
+const statusMeta = EVENT_STATUS_META[displayStatus];
+const isActive = displayStatus !== 'CANCELLED' && displayStatus !== 'ENDED';
+const links = resolveEventLinks(ev, site, nowMs);
+const Heading = headingTag;
+
+const searchBlob = normalizeSearchText(
+  [ev.title, ev.description, ev.location, ev.audience ?? '', (ev.tags ?? []).join(' ')].join(' ')
+);
+const isBadgeCard = isActive;
+---
+
+<article
+  class={isBadgeCard ? 'px-card event-badge-card' : 'px-card'}
+  data-filter-item={filterable ? '' : undefined}
+  data-search={filterable ? searchBlob : undefined}
+  data-status={filterable ? displayStatus : undefined}
+  data-raw-status={filterable ? ev.status : undefined}
+  data-end-at={filterable ? ev.end_at : undefined}
+  data-modality={filterable ? ev.modality : undefined}
+  data-tags={filterable ? (ev.tags ?? []).join(',') : undefined}
+>
+  <div class="event-date-row">
+    <time datetime={ev.start_at}>{formatEventRangeBR(ev.start_at, ev.end_at)}</time>
+    <span class={statusMeta.cls} data-status-badge>{statusMeta.label}</span>
+  </div>
+
+  <Heading class="card-title">
+    <a href={withBase(`eventos/${ev.slug}/`)}>{ev.title}</a>
+  </Heading>
+
+  <ul class="event-meta-list" role="list">
+    <li class="event-meta-item">
+      <PixelIcons name={ev.modality === 'online' ? 'video' : 'mapa'} size={16} />
+      <span>
+        <strong>{MODALITY_LABEL[ev.modality]}</strong> ·{' '}
+        {ev.modality !== 'online' && links.mapsUrl ? (
+          <a
+            href={links.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            referrerpolicy="no-referrer"
+          >
+            {ev.location}
+          </a>
+        ) : ev.modality === 'online' && links.onlineUrl ? (
+          <a
+            href={links.onlineUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            referrerpolicy="no-referrer"
+          >
+            {ev.location} ({links.onlineLabel})
+          </a>
+        ) : (
+          <span>{ev.location}</span>
+        )}
+      </span>
+    </li>
+    {ev.modality === 'hibrido' && links.onlineUrl && (
+      <li class="event-meta-item">
+        <PixelIcons name="video" size={16} />
+        <a
+          href={links.onlineUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          referrerpolicy="no-referrer"
+        >
+          Acessar sala online ({links.onlineLabel})
+        </a>
+      </li>
+    )}
+    {ev.audience && (
+      <li class="event-meta-item">
+        <PixelIcons name="comunidade" size={16} />
+        <span>Público: {ev.audience}</span>
+      </li>
+    )}
+  </ul>
+
+  <p class="event-card-desc">{ev.description}</p>
+
+  {ev.tags && ev.tags.length > 0 && (
+    <ul class="tag-list" role="list">
+      {ev.tags.map((tag) => (
+        <li class="tag-chip">#{tag}</li>
+      ))}
+    </ul>
+  )}
+
+  <div class="event-calendar-row">
+    {isActive ? (
+      <>
+        <span class="calendar-label">Agenda:</span>
+        <div class="calendar-bar" role="group" aria-label={`Adicionar "${ev.title}" à agenda`}>
+          <a
+            class="calendar-seg"
+            href={withBase(`eventos/${ev.slug}.ics`)}
+            aria-label={`Baixar convite .ics de ${ev.title}`}
+          >
+            <PixelIcons name="calendario" size={16} />
+            <span>.ics</span>
+          </a>
+          <a
+            class="calendar-seg"
+            href={links.googleCalendarUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            referrerpolicy="no-referrer"
+            aria-label={`Adicionar ${ev.title} ao Google Agenda`}
+          >
+            <PixelIcons name="google-calendar" size={16} />
+            <span>Google</span>
+          </a>
+          <a
+            class="calendar-seg"
+            href={links.outlookCalendarUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            referrerpolicy="no-referrer"
+            aria-label={`Adicionar ${ev.title} ao Outlook`}
+          >
+            <PixelIcons name="outlook" size={16} />
+            <span>Outlook</span>
+          </a>
+        </div>
+      </>
+    ) : displayStatus === 'ENDED' ? (
+      <a
+        class="px-btn px-btn-ghost"
+        href={withBase(`eventos/${ev.slug}.ics`)}
+        aria-label={`Baixar registro .ics de ${ev.title}`}
+      >
+        <PixelIcons name="calendario" size={16} />
+        <span>Registro .ics</span>
+      </a>
+    ) : null}
+  </div>
+</article>

@@ -11,8 +11,8 @@ A ambientação de Londrina e da cultura hacker vive na **camada ilustrativa e n
 | Seção | Ambientação (ilustração / moldura) | Rótulos e função utilitária |
 | --- | --- | --- |
 | **Home (Hero)** | Skyline Dia ("Dia no Calçadão") ↔ Noite ("Noite no Igapó") com Catedral, Ipê, Lago Igapó e 4 estrelas | `<h1>` "Londrina Hacker Clube — Londrina/PR (043)" + CTAs diretos ("Ler Blog", "Ver Eventos") |
-| **Blog** | Café, prompt decorativo `lhc@043:~$` (`aria-hidden="true"`), ícones de categoria | Data, autoria, tags, tempo de leitura e CTA "Enviar artigo via PR" |
-| **Eventos** | Banner com Concha Acústica; cards com borda `#badgelife` (PCB sutil) | Data/hora (BRT), título, local/online, status (Próximo/Encerrado) e ação (`.ics`/link) |
+| **Blog** | Café, prompt decorativo `lhc@043:~$` (`aria-hidden="true"`), ícones `16×16` | Índice automático (TOC), busca/filtro por tag, feed RSS (`rss.xsl`), data, autoria e CTA "Enviar artigo via PR" |
+| **Eventos** | Banner com Concha Acústica; cards com borda `#badgelife` (PCB sutil) | Data/hora (BRT), status (**Confirmado**, **A confirmar**, **Cancelado** ou **Encerrado**), modalidade, local clicável (mapa/online), público, filtros e barra de agenda (`.ics`, Google Agenda, Outlook) |
 | **Comunidade / WhatsApp** | Cabine telefônica vermelha "Pequena Londres" + `043` | Rótulos diretos ("Entrar no WhatsApp", "GitHub", "Código de Conduta"); estado "Em breve" enquanto não houver link |
 | **Rodapé / 404** | *Petit pavé* sutil, Glider, capivara do Igapó no 404 | `Londrina Hacker Clube · Londrina/PR (043)`, links essenciais e licença GNU AGPLv3 |
 
@@ -42,6 +42,8 @@ Cabeçalho e rodapé exibem o selo pixelado **`[❖ LHC // 043]`** (sprite `16×
 | `--btn-secondary-bg` / `-text` | `#B82222` / `#FFFDF8` | `#AA2222` / `#FFFDF8` | Botão Terra Roxa |
 | `--badge-ok` / `-warn` / `-cancel` / `-info` | `#006633` / `#7A4B00` / `#A81818` / `#0B4F9E` | `#55FF88` / `#FFFF55` / `#FF6666` / `#55FFFF` | Semântica de status e alertas |
 | `--focus-ring` | `#6A1B9A` | `#FFFF55` | Anel de foco `3px solid`, `outline-offset: 3px` |
+| `--icon-ink` / `--icon-stroke` / `--icon-cutout` | `currentColor` / `#122038` / `#F7FBFF` | `currentColor` / `#C2CCE3` / `#0B0E1A` | Tokens de ícones pixel art `16×16` adaptativos (zero mixels; em botões/abas invertidos herdam `currentColor`) |
+| `--icon-accent-*` (`orange`/`blue`/`red`/`green`/`amber`) | `#B84500` / `#0B4F9E` / `#B82222` / `#006633` / `#7A4B00` | `#FFAA33` / `#55FFFF` / `#FF6666` / `#55FF88` / `#FFFF55` | Acentos de serviço (RSS, Calendário, Google Agenda, Outlook, GitHub, Código de Conduta, Blog, Eventos, Mapa, Vídeo, Busca, Índice) com contraste ≥ 3:1 |
 
 ## 3. Alternância de tema e zero FOUC
 
@@ -72,7 +74,7 @@ Todos os sprites são criados em múltiplos estritos de `8 px`, exportados em **
 | --- | --- | --- | --- | --- |
 | **Hero Skyline (Dia e Noite)** | `320×96 px` | `3×` desktop / `2×` mobile | `≤ 25 KB` cada | Catedral + campanário, Ipê, Lago Igapó, passarela e 4 estrelas (≥ 35% de respiro) |
 | **Capas editoriais 16:9** | `240×135 px` | `2×` / `3×` / `4×` | `≤ 30 KB` | Capas pixel art futuras (1 motivo principal por cena) |
-| **Ícones de UI / Badges** | `16×16 px` | `2×` (`32×32 CSS px`) | `≤ 1 KB` | Navegação, Glider (4 quadros), 4 estrelas, disquete, ferro de solda, osciloscópio, PGP/CTF, LoRa |
+| **Ícones de UI / Badges** | `16×16 px` | `1×` (`16×16`) / `2×` (`32×32`) | `≤ 1 KB` | Navegação (`inicio`, `blog`, `eventos`, `comunidade`), rodapé (`rss`, `calendario`, `github`, `conduta`), ações (`google-calendar`, `outlook`, `mapa`, `video`, `busca`, `indice`), Glider (4 quadros), 4 estrelas, disquete, solda, osciloscópio, PGP/CTF e LoRa |
 | **Ícones de seção** | `24×24 px` | `2×` (`48×48 CSS px`) | `≤ 2 KB` | Concha Acústica, Cabine Vermelha, caneca de café |
 | **Sprites afetivos / Retratos** | `32×32 px` | `2×` (`64×64 CSS px`) | `≤ 4 KB` | Capivara do Igapó com crachá `#badgelife` (2–4 quadros *idle* para 404/vazios) e futuros retratos |
 | **Tiles repetíveis (`repeat-x`)** | `32×16` / `64×16` / `32×8 px` | `2×` | `≤ 2 KB` | *Petit pavé* de café, friso das 7 abóbadas e barramento PCB |
@@ -91,7 +93,7 @@ Todas as animações ficam estritamente dentro de `@media (prefers-reduced-motio
 
 | # | Efeito | Onde aparece | Técnica | Em `prefers-reduced-motion: reduce` |
 | --- | --- | --- | --- | --- |
-| 1 | **Press tátil 16-bit** | Botões e CTAs | `transform: translate(2px, 2px)` em `:active` (`60ms steps(1)`) sobre sombra dura estática em `::after` | Troca apenas cor/borda |
+| 1 | **Press tátil 16-bit** | Botões e CTAs | `transform: translate(2px, 2px)` em `:active` (`60ms steps(1)`) sobre sombra dura estática em `box-shadow` | Troca apenas cor/borda |
 | 2 | **Reflexo no Lago Igapó** | Hero da Home | 2–3 faixas SVG com `translateX` (`2.4s steps(4)`) | Reflexo estático |
 | 3 | **Cruzeiro do Sul/vitrais e pétalas de Ipê** | Hero da Home | `opacity` `0.45 → 1` (`2s steps(2)`, `≤ 1 Hz`) no Escuro; 3–4 pétalas `8×8` em `translateY` (`steps(8)`) no Claro | Estático em `opacity: 1` |
 | 4 | **Glider (Conway)** | Rodapé / selo `043` | Tira SVG de 4 quadros com `translateX` (`1.6s steps(4, end)`) | Quadro 1 fixo |

@@ -53,8 +53,8 @@ Caso seja identificado dado pessoal exposto indevidamente em commits, issues ou 
 1. A equipe atuará para remover o dado da versão atual e avaliará a limpeza do histórico Git afetado.
 2. Quando aplicável, será avaliada a necessidade de comunicação às pessoas afetadas e às autoridades competentes, conforme a **Lei Geral de Proteção de Dados (LGPD — Art. 48)** e normas vigentes da ANPD.
 
-## Previsão para o site publicado
+## Arquivo `security.txt` no site publicado
 
-Quando o domínio oficial estiver no ar, manteremos também o arquivo `/.well-known/security.txt` (RFC 9116) apontando para esta política e para o canal privado de relato.
+O site publica `/.well-known/security.txt` (RFC 9116) apontando para esta política e para o canal privado de relato, com verificação automática em `npm run validate`.
 
 Para dúvidas gerais ou pedidos de remoção de imagem/dados pessoais, consulte [`.github/SUPPORT.md`](SUPPORT.md).

@@ -17,9 +17,10 @@ const {
   current = 'home',
 } = Astro.props;
 
-const fullTitle = title === 'Início'
-  ? 'Londrina Hacker Clube (LHC) — Londrina/PR (043)'
-  : `${title} · Londrina Hacker Clube (LHC)`;
+const fullTitle =
+  title === 'Início'
+    ? 'Londrina Hacker Clube (LHC) — Londrina/PR (043)'
+    : `${title} · Londrina Hacker Clube (LHC)`;
 ---
 
 <!doctype html>
@@ -34,10 +35,15 @@ const fullTitle = title === 'Início'
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
     <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
-    <link rel="alternate" type="application/rss+xml" title="Blog do Londrina Hacker Clube" href={withBase('rss.xml')} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Blog do Londrina Hacker Clube"
+      href={withBase('rss.xml')}
+    />
     <title>{fullTitle}</title>
     <script is:inline>
-      try{var p=localStorage.getItem('lhc-theme');p=(p==='light'||p==='dark')?p:'system';var e=p==='system'?(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):p;var r=document.documentElement;r.setAttribute('data-theme-pref',p);r.setAttribute('data-theme',e);var m=document.querySelector('meta[name="color-scheme"]');if(m)m.setAttribute('content',e);}catch(err){}
+      try{var p=localStorage.getItem('lhc-theme');p=(p==='light'||p==='dark')?p:'system';var e=p==='system'?(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):p;var r=document.documentElement;r.classList.add('has-js');r.setAttribute('data-theme-pref',p);r.setAttribute('data-theme',e);var m=document.querySelector('meta[name="color-scheme"]');if(m)m.setAttribute('content',e);}catch(err){}
     </script>
   </head>
   <body>
@@ -59,10 +65,26 @@ const fullTitle = title === 'Início'
 
         <div class="header-controls">
           <nav class="site-nav" aria-label="Navegação principal">
-            <a class="nav-link" href={withBase('')} aria-current={current === 'home' ? 'page' : undefined}>Início</a>
-            <a class="nav-link" href={withBase('blog/')} aria-current={current === 'blog' ? 'page' : undefined}>Blog</a>
-            <a class="nav-link" href={withBase('eventos/')} aria-current={current === 'eventos' ? 'page' : undefined}>Eventos</a>
-            <a class="nav-link" href={withBase('#comunidade')} title="Ir para os canais da comunidade na página inicial">Comunidade</a>
+            <a class="nav-link" href={withBase('')} aria-current={current === 'home' ? 'page' : undefined}>
+              <PixelIcons name="inicio" size={16} />
+              <span>Início</span>
+            </a>
+            <a class="nav-link" href={withBase('blog/')} aria-current={current === 'blog' ? 'page' : undefined}>
+              <PixelIcons name="blog" size={16} />
+              <span>Blog</span>
+            </a>
+            <a class="nav-link" href={withBase('eventos/')} aria-current={current === 'eventos' ? 'page' : undefined}>
+              <PixelIcons name="eventos" size={16} />
+              <span>Eventos</span>
+            </a>
+            <a
+              class="nav-link"
+              href={withBase('#comunidade')}
+              title="Ir para os canais da comunidade na página inicial"
+            >
+              <PixelIcons name="comunidade" size={16} />
+              <span>Comunidade</span>
+            </a>
           </nav>
           <ThemeToggle />
         </div>
@@ -85,13 +107,47 @@ const fullTitle = title === 'Início'
             </p>
           </div>
         </div>
-        <ul class="footer-links">
-          <li><a href={withBase('blog/')}>Blog</a></li>
-          <li><a href={withBase('eventos/')}>Eventos</a></li>
-          <li><a href={withBase('rss.xml')}>RSS</a></li>
-          <li><a href={withBase('eventos.ics')}>Calendário .ics</a></li>
-          <li><a href="https://github.com/LondrinaHackerClub/site" rel="noopener noreferrer">GitHub</a></li>
-          <li><a href="https://github.com/LondrinaHackerClub/site/blob/main/.github/CODE_OF_CONDUCT.md" rel="noopener noreferrer">Código de Conduta</a></li>
+        <ul class="footer-links" role="list">
+          <li>
+            <a href={withBase('blog/')}>
+              <PixelIcons name="blog" size={16} />
+              <span class="footer-link-label">Blog</span>
+            </a>
+          </li>
+          <li>
+            <a href={withBase('eventos/')}>
+              <PixelIcons name="eventos" size={16} />
+              <span class="footer-link-label">Eventos</span>
+            </a>
+          </li>
+          <li>
+            <a href={withBase('rss.xml')}>
+              <PixelIcons name="rss" size={16} />
+              <span class="footer-link-label">RSS</span>
+            </a>
+          </li>
+          <li>
+            <a href={withBase('eventos.ics')} title="Assinar ou baixar calendário de eventos (.ics)">
+              <PixelIcons name="calendario" size={16} />
+              <span class="footer-link-label">Calendário</span>
+              <span class="sr-only"> (arquivo .ics)</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/LondrinaHackerClub/site" rel="noopener noreferrer">
+              <PixelIcons name="github" size={16} />
+              <span class="footer-link-label">GitHub</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://github.com/LondrinaHackerClub/site/blob/main/.github/CODE_OF_CONDUCT.md"
+              rel="noopener noreferrer"
+            >
+              <PixelIcons name="conduta" size={16} />
+              <span class="footer-link-label">Código de Conduta</span>
+            </a>
+          </li>
         </ul>
       </div>
       <!-- LHC{p3_v3rm3lh0_16b1t_043} -->

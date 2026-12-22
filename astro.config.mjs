@@ -39,7 +39,7 @@ export default defineConfig({
             type: 'element',
             tagName: 'span',
             properties: { ariaHidden: 'true' },
-            children: [{ type: 'text', value: '#' }],
+            children: [],
           },
         },
       ],

@@ -9,6 +9,9 @@ contact_links:
   - name: Como publicar um artigo no blog
     url: https://github.com/LondrinaHackerClub/site/blob/main/docs/guia-blog.md
     about: Regras editoriais, formato de metadados, cuidados de mídia e passo a passo de envio via PR.
+  - name: Como divulgar ou cadastrar um evento
+    url: https://github.com/LondrinaHackerClub/site/blob/main/docs/guia-eventos.md
+    about: Status padronizados, formato YAML e passo a passo de envio via Issue ou Pull Request.
   - name: Código de Conduta e denúncias confidenciais
     url: https://github.com/LondrinaHackerClub/site/blob/main/.github/CODE_OF_CONDUCT.md
     about: Diretrizes de convivência da comunidade e canal sigiloso para relato de incidentes.

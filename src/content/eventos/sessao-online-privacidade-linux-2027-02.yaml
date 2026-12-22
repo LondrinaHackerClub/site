@@ -5,6 +5,7 @@ end_at: "2027-02-13T21:00-03:00"
 updated_at: "2026-12-21T21:00-03:00"
 modality: "online"
 location: "Plataforma de videoconferência aberta (link divulgado próximo à data)"
+tags: ["linux", "privacidade", "online", "iniciantes"]
 accessibility_notes: "Compartilhamento de tela com fonte ampliada e material em Markdown."
 audience: "Aberto a todas as pessoas interessadas"
 description: "Roda de conversa técnica sobre segurança básica no dia a dia, software livre e primeiros passos no terminal GNU/Linux."

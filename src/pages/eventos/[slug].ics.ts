@@ -10,9 +10,9 @@ export const getStaticPaths: GetStaticPaths = async () => {
   }));
 };
 
-export const GET: APIRoute = async ({ props }) => {
+export const GET: APIRoute = async ({ props, site }) => {
   const ev = props.event;
-  const body = buildIcsCalendar([ev]);
+  const body = buildIcsCalendar([ev], site);
   return new Response(body, {
     headers: {
       'Content-Type': 'text/calendar; charset=utf-8',

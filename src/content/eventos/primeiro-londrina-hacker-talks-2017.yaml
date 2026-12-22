@@ -5,6 +5,7 @@ end_at: "2017-10-07T22:00-03:00"
 updated_at: "2026-12-21T21:00-03:00"
 modality: "presencial"
 location: "Londrina/PR (registro histórico do site anterior)"
+tags: ["talks", "seguranca", "historico", "comunidade"]
 audience: "Comunidade hacker de Londrina e região"
 description: "Registro histórico da primeira edição do Londrina Hacker Talks, reunindo entusiastas de segurança da informação e tecnologia em Londrina."
 status: "CONFIRMED"

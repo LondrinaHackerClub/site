@@ -6,9 +6,30 @@ body:
   - type: markdown
     attributes:
       value: |
-        > **Aviso de privacidade:** Issues são **públicas e indexáveis**. **Não** informe telefone pessoal, e-mail privado, endereço residencial, lista de presença nem links abertos de grupo de WhatsApp sem aprovação da organização.
+        > **Aviso de privacidade:** Issues são **públicas e indexáveis**. **Não** informe telefone pessoal, e-mail privado, endereço residencial, lista de presença, senhas de sala (`?pwd=`) nem links abertos de grupo de WhatsApp sem aprovação da organização.
         >
-        > Consulte o **[Guia de Eventos](https://github.com/LondrinaHackerClub/site/blob/main/docs/guia-eventos.md)** para regras completas de formato e privacidade.
+        > Consulte o **[Guia de Eventos](https://github.com/LondrinaHackerClub/site/blob/main/docs/guia-eventos.md)**. Se já usa Git, você também pode abrir diretamente um PR usando o template **`evento.md`**.
+
+  - type: dropdown
+    id: acao
+    attributes:
+      label: Tipo de solicitação
+      options:
+        - "Cadastrar novo evento"
+        - "Atualizar evento já publicado"
+        - "Cancelar evento já publicado"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: forma_envio
+    attributes:
+      label: Como prefere enviar este evento?
+      options:
+        - "Vou abrir um Pull Request com o template evento.md"
+        - "Quero enviar os dados aqui para apoio da equipe na abertura do PR"
+    validations:
+      required: true
 
   - type: input
     id: nome
@@ -22,7 +43,7 @@ body:
     id: data
     attributes:
       label: Data (AAAA-MM-DD)
-      description: Use o formato ISO para evitar ambiguidade no calendário e na geração de arquivos `.ics`.
+      description: Use o formato ISO para evitar ambiguidade no calendário e na geração automática de `.ics`, Google Agenda e Outlook.
       placeholder: "Ex.: 2027-01-23"
     validations:
       required: true
@@ -46,6 +67,18 @@ body:
       required: true
 
   - type: dropdown
+    id: status
+    attributes:
+      label: Status do evento
+      description: "Aceitos apenas `CONFIRMED`, `TENTATIVE` ou `CANCELLED`. O rótulo `Encerrado` é gerado automaticamente após o término."
+      options:
+        - "Confirmado (CONFIRMED)"
+        - "A confirmar (TENTATIVE)"
+        - "Cancelado (CANCELLED)"
+    validations:
+      required: true
+
+  - type: dropdown
     id: modalidade
     attributes:
       label: Modalidade
@@ -60,40 +93,55 @@ body:
     id: local
     attributes:
       label: Local ou plataforma
-      description: Informe apenas espaços públicos/comunitários ou plataforma online verificável. Nunca informe endereço residencial.
+      description: Para presencial/híbrido, informe espaço público/comunitário + bairro/endereço em Londrina/PR (gera link clicável de mapa automaticamente). Para online, informe a plataforma/serviço verificável.
       placeholder: "Ex.: Espaço comunitário / Auditório público — Centro, Londrina/PR"
-    validations:
-      required: true
-
-  - type: input
-    id: acessibilidade_publico
-    attributes:
-      label: Acessibilidade do local e público-alvo (opcional)
-      placeholder: "Ex.: Acesso por rampa · Aberto a iniciantes"
-
-  - type: textarea
-    id: descricao
-    attributes:
-      label: Descrição do evento
-      description: "O que vai acontecer, pré-requisitos (ex.: trazer notebook) e o que pessoas participantes vão aprender."
     validations:
       required: true
 
   - type: input
     id: link
     attributes:
-      label: Link oficial de inscrição ou mais informações (opcional)
-      description: Apenas URL `https://` verificável. Não use encurtadores opacos.
-      placeholder: "Ex.: https://exemplo.org/evento"
+      label: Link oficial, mapa ou sala online (opcional)
+      description: Apenas URL `https://` direta (sem encurtadores opacos nem `?pwd=`). Para Google Maps/OpenStreetMap use URL canônica. `.ics`, Google Agenda e Outlook são gerados automaticamente.
+      placeholder: "Ex.: https://meet.jit.si/lhc-londrina-oficina-linux-2027"
+
+  - type: input
+    id: tags
+    attributes:
+      label: Tags sugeridas (opcional)
+      description: Separadas por vírgula em kebab-case ASCII.
+      placeholder: "Ex.: hardware, oficina, iniciantes"
+
+  - type: input
+    id: publico
+    attributes:
+      label: Público-alvo (opcional)
+      placeholder: "Ex.: Aberto a iniciantes e veteranos"
+
+  - type: input
+    id: acessibilidade
+    attributes:
+      label: Acessibilidade do local ou transmissão (opcional)
+      placeholder: "Ex.: Acesso por rampa · Fonte ampliada no compartilhamento de tela"
+
+  - type: textarea
+    id: descricao
+    attributes:
+      label: Descrição do evento
+      description: "O que vai acontecer, pré-requisitos (ex.: trazer notebook) e objetivos."
+    validations:
+      required: true
 
   - type: checkboxes
     id: confirmacoes
     attributes:
       label: Confirmações obrigatórias
       options:
-        - label: "Não incluí telefone privado, endereço residencial nem lista de presença."
+        - label: "O texto está em PT-BR e não contém telefone privado, e-mail pessoal, endereço residencial nem lista de presença."
+          required: true
+        - label: "Não incluí senhas/tokens em URLs; eventual sala online terá lobby/moderação e é exclusiva deste evento."
           required: true
         - label: "Fotos ou mídias vinculadas possuem consentimento de imagem (e autorização de responsável legal para menores — LGPD Art. 14)."
           required: true
-        - label: "O evento respeita o Código de Conduta do Londrina Hacker Clube."
+        - label: "O evento respeita o Código de Conduta e concorda com a licença GNU AGPLv3."
           required: true

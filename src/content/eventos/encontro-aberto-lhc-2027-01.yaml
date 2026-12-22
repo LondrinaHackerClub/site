@@ -5,6 +5,7 @@ end_at: "2027-01-23T17:00-03:00"
 updated_at: "2026-12-21T21:00-03:00"
 modality: "presencial"
 location: "Espaço comunitário a confirmar — Região Central, Londrina/PR"
+tags: ["encontro", "hardware", "ctf", "comunidade"]
 accessibility_notes: "Buscaremos local com acesso por rampa; detalhes finais serão atualizados nesta página."
 audience: "Aberto a iniciantes e veteranos"
 description: "Primeiro encontro aberto de 2027 para planejar oficinas de hardware hacking, sessões de CTF e artigos do blog do Londrina Hacker Clube."
