@@ -6,7 +6,7 @@ Use este guia para encontrar o canal correto para dúvidas, sugestões e solicit
 
 - **Dúvidas gerais sobre o site ou como contribuir:** abra uma issue pelo formulário [`06-duvida-ou-outro.yml`](ISSUE_TEMPLATE/06-duvida-ou-outro.yml).
 - **Artigos do blog:** consulte [`docs/guia-blog.md`](../docs/guia-blog.md) ou abra uma proposta em [`03-artigo-blog.yml`](ISSUE_TEMPLATE/03-artigo-blog.yml).
-- **Eventos no calendário:** consulte [`docs/guia-eventos.md`](../docs/guia-eventos.md) ou envie pelo formulário [`04-evento.yml`](ISSUE_TEMPLATE/04-evento.yml).
+- **Eventos no calendário:** consulte [`docs/guia-eventos.md`](../docs/guia-eventos.md), envie pelo formulário [`04-evento.yml`](ISSUE_TEMPLATE/04-evento.yml) ou abra um PR usando [`.github/PULL_REQUEST_TEMPLATE/evento.md`](PULL_REQUEST_TEMPLATE/evento.md).
 - **Contato oficial por e-mail:** `contato@londrinahackerclub.com.br`
 - **Comunidade no WhatsApp:** o link oficial de acesso será divulgado no [`README.md`](../README.md) quando estiver disponível.
 

@@ -3,9 +3,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PixelIcons from '../../components/art/PixelIcons.astro';
 import { estimateReadingTime, formatDateBR } from '../../utils/date';
 import { getPublishedPosts } from '../../utils/blog';
+import { normalizeSearchText } from '../../utils/search';
 import { withBase } from '../../utils/url';
 
 const posts = await getPublishedPosts();
+const allTags = Array.from(new Set(posts.flatMap((p) => p.data.tags))).sort((a, b) =>
+  a.localeCompare(b, 'pt-BR')
+);
 ---
 
 <BaseLayout
@@ -21,40 +25,206 @@ const posts = await getPublishedPosts();
           <h1 class="page-title" style="margin:0;">Blog do LHC</h1>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-          <a class="px-btn px-btn-ghost" href={withBase('rss.xml')}>Feed RSS</a>
+          <a class="px-btn px-btn-ghost" href={withBase('rss.xml')}>
+            <PixelIcons name="rss" size={16} />
+            <span>Feed RSS</span>
+          </a>
           <a
             class="px-btn px-btn-primary"
             href="https://github.com/LondrinaHackerClub/site/blob/main/docs/guia-blog.md"
             rel="noopener noreferrer"
           >
-            Enviar artigo via PR
+            <PixelIcons name="blog" size={16} />
+            <span>Enviar artigo via PR</span>
           </a>
         </div>
       </div>
 
       <p class="prompt-line" aria-hidden="true">lhc@043:~$ ls -lt ./artigos/</p>
 
-      <div class="card-grid card-grid-2">
-        {posts.map((post) => (
-          <article class="px-card">
-            <p class="card-meta" style="margin:0;">
-              <time datetime={post.data.published_at}>{formatDateBR(post.data.published_at)}</time> · {estimateReadingTime(post.body ?? '')} min de leitura · {post.data.authors.map((a) => a.name).join(', ')}
-            </p>
-            <h2 class="card-title">
-              <a href={withBase(`blog/${post.data.slug}/`)}>{post.data.title}</a>
-            </h2>
-            <p>{post.data.summary}</p>
-            <ul class="tag-list">
-              {post.data.tags.map((tag) => (
-                <li class="tag-chip">#{tag}</li>
-              ))}
-            </ul>
-            <div class="card-footer">
-              <a class="px-btn px-btn-ghost" href={withBase(`blog/${post.data.slug}/`)}>Ler artigo</a>
+      <form class="filter-bar" role="search" aria-label="Filtrar artigos" data-filter-bar="blog">
+        <div class="filter-grid filter-grid-blog">
+          <div class="filter-field">
+            <label class="filter-label" for="filtro-blog-q">
+              <PixelIcons name="busca" size={16} />
+              <span>Buscar</span>
+            </label>
+            <input
+              id="filtro-blog-q"
+              class="filter-input"
+              type="search"
+              name="q"
+              placeholder="Título, resumo, autoria ou tag…"
+              autocomplete="off"
+            />
+          </div>
+
+          {allTags.length > 0 && (
+            <div class="filter-field">
+              <label class="filter-label" for="filtro-blog-tag">Tag</label>
+              <select id="filtro-blog-tag" class="filter-select" name="tag">
+                <option value="">Todas as tags</option>
+                {allTags.map((tag) => (
+                  <option value={tag}>#{tag}</option>
+                ))}
+              </select>
             </div>
-          </article>
-        ))}
+          )}
+
+        </div>
+
+        <div class="filter-footer">
+          <p class="filter-status" role="status" aria-live="polite" aria-atomic="true" data-filter-status>
+            Exibindo {posts.length} de {posts.length} artigo(s) — ordem cronológica (mais atual primeiro).
+          </p>
+          <button type="button" class="px-btn px-btn-ghost" data-filter-reset hidden>
+            Limpar filtros
+          </button>
+        </div>
+      </form>
+
+      <div class="card-grid card-grid-2" data-filter-list>
+        {posts.map((post) => {
+          const searchBlob = normalizeSearchText(
+            [
+              post.data.title,
+              post.data.summary,
+              post.data.tags.join(' '),
+              post.data.authors.map((a) => `${a.name} ${a.handle ?? ''}`).join(' '),
+            ].join(' ')
+          );
+          return (
+            <article
+              class="px-card"
+              data-filter-item
+              data-search={searchBlob}
+              data-tags={post.data.tags.join(',')}
+            >
+              <p class="card-meta" style="margin:0;">
+                <time datetime={post.data.published_at}>{formatDateBR(post.data.published_at)}</time> ·{' '}
+                {estimateReadingTime(post.body ?? '')} min de leitura ·{' '}
+                {post.data.authors.map((a) => a.name).join(', ')}
+              </p>
+              <h2 class="card-title">
+                <a href={withBase(`blog/${post.data.slug}/`)}>{post.data.title}</a>
+              </h2>
+              <p>{post.data.summary}</p>
+              <ul class="tag-list" role="list">
+                {post.data.tags.map((tag) => (
+                  <li class="tag-chip">#{tag}</li>
+                ))}
+              </ul>
+              <div class="card-footer">
+                <a class="px-btn px-btn-ghost" href={withBase(`blog/${post.data.slug}/`)}>Ler artigo</a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      <div class="px-card filter-empty" data-filter-empty hidden>
+        <p>Nenhum artigo corresponde aos filtros selecionados.</p>
+        <button type="button" class="px-btn px-btn-primary" data-filter-reset-empty>
+          Limpar filtros
+        </button>
       </div>
     </div>
   </section>
+
+  <script>
+    const form = document.querySelector<HTMLFormElement>('form[data-filter-bar="blog"]');
+    const list = document.querySelector<HTMLElement>('[data-filter-list]');
+    if (form && list) {
+      const qInput = form.querySelector<HTMLInputElement>('input[name="q"]');
+      const tagSelect = form.querySelector<HTMLSelectElement>('select[name="tag"]');
+      const resetBtn = form.querySelector<HTMLButtonElement>('[data-filter-reset]');
+      const statusEl = form.querySelector<HTMLElement>('[data-filter-status]');
+      const emptyEl = document.querySelector<HTMLElement>('[data-filter-empty]');
+      const emptyResetBtn = document.querySelector<HTMLButtonElement>('[data-filter-reset-empty]');
+
+      const normalize = (value: string) =>
+        value
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase()
+          .replace(/\s+/g, ' ')
+          .trim()
+          .slice(0, 120);
+
+      const tagRe = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+      const items = Array.from(list.querySelectorAll<HTMLElement>('[data-filter-item]')).map((el) => ({
+        el,
+        search: el.dataset.search || '',
+        tags: new Set((el.dataset.tags || '').split(',').filter(Boolean)),
+      }));
+
+      const params = new URLSearchParams(window.location.search);
+      if (qInput && params.get('q')) qInput.value = (params.get('q') || '').slice(0, 120);
+      if (tagSelect && tagRe.test(params.get('tag') || '')) {
+        const requested = params.get('tag') || '';
+        if (Array.from(tagSelect.options).some((opt) => opt.value === requested)) {
+          tagSelect.value = requested;
+        }
+      }
+
+      let liveTimer: number | undefined;
+      const syncUrl = (q: string, tag: string) => {
+        const next = new URLSearchParams();
+        if (q) next.set('q', q);
+        if (tag) next.set('tag', tag);
+        const qs = next.toString();
+        const url = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+        window.history.replaceState(null, '', url);
+      };
+
+      const applyFilters = (immediateAnnounce: boolean) => {
+        const rawQ = (qInput?.value || '').trim().slice(0, 120);
+        const terms = normalize(rawQ).split(' ').filter(Boolean);
+        const tag = tagRe.test(tagSelect?.value || '') ? (tagSelect?.value || '') : '';
+
+        let visible = 0;
+        for (const item of items) {
+          const matchQ = terms.length === 0 || terms.every((t) => item.search.includes(t));
+          const matchTag = !tag || item.tags.has(tag);
+          const show = matchQ && matchTag;
+          item.el.hidden = !show;
+          if (show) visible += 1;
+        }
+
+        if (emptyEl) emptyEl.hidden = visible > 0;
+        const hasFilter = Boolean(rawQ || tag);
+        if (resetBtn) resetBtn.hidden = !hasFilter;
+        syncUrl(rawQ, tag);
+
+        const updateMsg = () => {
+          if (!statusEl) return;
+          statusEl.textContent = hasFilter
+            ? `Exibindo ${visible} de ${items.length} artigo(s) filtrado(s).`
+            : `Exibindo ${items.length} de ${items.length} artigo(s) — ordem cronológica (mais atual primeiro).`;
+        };
+
+        window.clearTimeout(liveTimer);
+        if (immediateAnnounce) {
+          updateMsg();
+        } else {
+          liveTimer = window.setTimeout(updateMsg, 260);
+        }
+      };
+
+      const clearAll = () => {
+        if (qInput) qInput.value = '';
+        if (tagSelect) tagSelect.value = '';
+        applyFilters(true);
+        qInput?.focus();
+      };
+
+      form.addEventListener('submit', (e) => e.preventDefault());
+      qInput?.addEventListener('input', () => applyFilters(false));
+      tagSelect?.addEventListener('change', () => applyFilters(true));
+      resetBtn?.addEventListener('click', clearAll);
+      emptyResetBtn?.addEventListener('click', clearAll);
+
+      applyFilters(true);
+    }
+  </script>
 </BaseLayout>

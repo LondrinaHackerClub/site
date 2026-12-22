@@ -382,7 +382,7 @@ function pixelateMermaidSvg(rawSvg, diagramType) {
 }
 
 function makeClientFallback(source, meta) {
-  return `<figure class="mermaid-diagram mermaid-client" data-diagram="${escapeAttr(meta.label)}" data-mermaid-source="${escapeAttr(source)}" role="img" aria-label="Diagrama Mermaid (${escapeAttr(meta.label)})"><pre class="mermaid">${escapeHtml(source)}</pre></figure>`;
+  return `<figure class="mermaid-diagram mermaid-client" data-diagram="${escapeAttr(meta.label)}" data-diagram-type="${escapeAttr(meta.type)}" data-mermaid-source="${escapeAttr(source)}" role="img" aria-label="Diagrama Mermaid (${escapeAttr(meta.label)})"><div class="mermaid-scroll" tabindex="0"><pre class="mermaid">${escapeHtml(source)}</pre></div></figure>`;
 }
 
 function transformChildren(node) {
@@ -412,7 +412,7 @@ function transformChildren(node) {
           const svg = pixelateMermaidSvg(rawSvg, meta.type);
           node.children[i] = {
             type: 'html',
-            value: `<figure class="mermaid-diagram mermaid-static" data-diagram="${escapeAttr(meta.label)}" role="img" aria-label="Diagrama Mermaid (${escapeAttr(meta.label)})">\n${svg}\n</figure>`,
+            value: `<figure class="mermaid-diagram mermaid-static" data-diagram="${escapeAttr(meta.label)}" data-diagram-type="${escapeAttr(meta.type)}" role="img" aria-label="Diagrama Mermaid (${escapeAttr(meta.label)})">\n<div class="mermaid-scroll" tabindex="0">\n${svg}\n</div>\n</figure>`,
           };
           continue;
         } catch {

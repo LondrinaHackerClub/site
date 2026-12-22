@@ -1,4 +1,6 @@
-> **Enviando um artigo para o blog?** Use o template dedicado acrescentando `?expand=1&template=artigo-blog.md` ao final da URL de comparação ou executando `gh pr create --template artigo-blog.md` (veja [`docs/guia-blog.md`](../docs/guia-blog.md)).
+> **Enviando um artigo para o blog ou evento para o calendário?**
+> - **Artigo:** `?expand=1&template=artigo-blog.md` ou `gh pr create --template artigo-blog.md` ([`docs/guia-blog.md`](../docs/guia-blog.md)).
+> - **Evento:** `?expand=1&template=evento.md` ou `gh pr create --template evento.md` ([`docs/guia-eventos.md`](../docs/guia-eventos.md)).
 
 ## Resumo da alteração
 
@@ -13,7 +15,6 @@
 - [ ] Correção de bug (`fix`)
 - [ ] Novo recurso ou melhoria (`feat`)
 - [ ] Tema Pixel Art 16-bit / interface (`style` / `feat`)
-- [ ] Evento do calendário (`docs(eventos)`)
 - [ ] Documentação ou governança (`docs` / `chore`)
 - [ ] Refatoração, desempenho ou CI/CD (`refactor` / `perf` / `ci`)
 

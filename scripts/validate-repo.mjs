@@ -5,7 +5,35 @@ import yaml from 'js-yaml';
 const root = process.cwd();
 const errors = [];
 
-const forbiddenRe = /campinas|lhc\.net\.br|garoa|matehackers|tarrafa|raulhc|saci|foobar|chat\.whatsapp\.com|\b019\b/i;
+const forbiddenRe =
+  /campinas|lhc\.net\.br|garoa|matehackers|tarrafa|raulhc|saci|foobar|chat\.whatsapp\.com|\b019\b/i;
+
+const CONTROL_OR_BIDI_RE = /[\u0000-\u001F\u007F\u202A-\u202E\u2066-\u2069]/;
+const MULTILINE_CONTROL_OR_BIDI_RE =
+  /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u202A-\u202E\u2066-\u2069]/;
+const ISO_OFFSET_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?([+-]\d{2}:\d{2}|Z)$/;
+const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const SHORTENER_HOSTS = [
+  'bit.ly', 'bitly.com', 'tinyurl.com', 't.co', 'goo.gl', 'maps.app.goo.gl',
+  'ow.ly', 'is.gd', 'v.gd', 'rebrand.ly', 'cutt.ly', 'shorturl.at', 'rb.gy',
+  'tiny.cc', 'buff.ly', 's.id', 'bit.do', 'shrtco.de', 'encurtador.com.br',
+  'migre.me', 'abre.ai', 'wa.me', 'chat.whatsapp.com', 'linktr.ee',
+];
+const PRIVATE_HOST_RE =
+  /^(localhost|127\.\d+\.\d+\.\d+|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|169\.254\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+|0\.0\.0\.0|\[::1\]|\[f[cd][0-9a-f]{2}:|\[fe80:)$/i;
+const SENSITIVE_QUERY_KEY_RE =
+  /^(pwd|pass|passcode|password|token|secret|key|auth|authuser|invite_code|email|phone|tel|cpf)$/i;
+const PHONE_BR_RE = /(?:\+55|(?:\(0?\d{2}\)|\b0?\d{2})\s*9\d{4}[-.\s]?\d{4})\b/;
+const CPF_RE = /\b\d{3}\.\d{3}\.\d{3}-\d{2}\b/;
+const PERSONAL_EMAIL_RE =
+  /\b[A-Z0-9._%+-]+@(?!londrinahackerclub\.com\.br\b)[A-Z0-9.-]+\.[A-Z]{2,}\b/i;
+const RESIDENTIAL_RE =
+  /\b(resid[êe]ncia|apartamento|apto\.?\s*\d+|casa\s+d[oa]\s+[a-z]|meu\s+endere[çc]o|condom[íi]nio\s+residencial)\b/i;
+
+function normalizeBasePath(base = process.env.BASE_PATH || '/') {
+  const trimmed = String(base).replace(/^\/+|\/+$/g, '');
+  return trimmed ? `/${trimmed}/` : '/';
+}
 
 function walk(dir, filterFn) {
   if (!fs.existsSync(dir)) return [];
@@ -19,6 +47,38 @@ function walk(dir, filterFn) {
     }
   }
   return results;
+}
+
+function validateSafeHttpsUrl(raw, label) {
+  if (typeof raw !== 'string' || !raw.trim()) {
+    errors.push(`${label}: URL inválida`);
+    return;
+  }
+  if (raw.length > 512 || CONTROL_OR_BIDI_RE.test(raw)) {
+    errors.push(`${label}: URL excede limite ou contém controle/bidi`);
+    return;
+  }
+  let u;
+  try {
+    u = new URL(raw);
+  } catch {
+    errors.push(`${label}: URL malformada ("${raw}")`);
+    return;
+  }
+  if (u.protocol !== 'https:') errors.push(`${label}: apenas https:// é permitido`);
+  if (u.username || u.password) errors.push(`${label}: credenciais embutidas proibidas`);
+  const host = u.hostname.toLowerCase().replace(/^www\./, '');
+  if (PRIVATE_HOST_RE.test(host) || host.startsWith('xn--') || host.endsWith('.local') || host.endsWith('.internal')) {
+    errors.push(`${label}: host privado/loopback/punycode proibido ("${host}")`);
+  }
+  if (SHORTENER_HOSTS.some((d) => host === d || host.endsWith(`.${d}`))) {
+    errors.push(`${label}: encurtador opaco ou convite não autorizado ("${host}")`);
+  }
+  for (const key of u.searchParams.keys()) {
+    if (SENSITIVE_QUERY_KEY_RE.test(key)) {
+      errors.push(`${label}: parâmetro sensível proibido ("${key}")`);
+    }
+  }
 }
 
 // 1. Validate .github/labels.yml
@@ -35,7 +95,7 @@ for (const item of labels) {
   labelNames.add(item.name);
 }
 
-// 2. Validate .github/ISSUE_TEMPLATE/config.yml and forms
+// 2. Validate .github/ISSUE_TEMPLATE/config.yml, forms and PR templates
 const cfgPath = path.join(root, '.github/ISSUE_TEMPLATE/config.yml');
 const cfg = yaml.load(fs.readFileSync(cfgPath, 'utf8'));
 if (cfg.blank_issues_enabled !== false) {
@@ -63,10 +123,16 @@ for (const f of formFiles) {
   }
 }
 
-// 3. Validate blog Markdown security (blocks dangerous HTML/scripts/events/schemes/bidi chars;
-// allows safe structural GitHub Markdown tags like <details>, <summary>, <kbd>, <mark>, <sub>, <sup>, <abbr>, <figure>, <figcaption>)
+for (const prTpl of ['.github/PULL_REQUEST_TEMPLATE/artigo-blog.md', '.github/PULL_REQUEST_TEMPLATE/evento.md']) {
+  if (!fs.existsSync(path.join(root, prTpl))) {
+    errors.push(`Template de PR obrigatório ausente: ${prTpl}`);
+  }
+}
+
+// 3. Validate blog Markdown security
 const blogFiles = walk(path.join(root, 'src/content/blog'), (f) => f.endsWith('.md'));
-const unsafeContentRe = /<\s*(script|iframe|object|embed|style|svg|form|input|button|textarea|select|link|meta|base)\b|\bon[a-z]+\s*=|javascript:|vbscript:|data\s*:\s*text\/html|[\u202A-\u202E\u2066-\u2069]/i;
+const unsafeContentRe =
+  /<\s*(script|iframe|object|embed|style|svg|form|input|button|textarea|select|link|meta|base)\b|\bon[a-z]+\s*=|javascript:|vbscript:|data\s*:\s*text\/html|[\u202A-\u202E\u2066-\u2069]/i;
 const publishedPosts = [];
 for (const f of blogFiles) {
   const raw = fs.readFileSync(f, 'utf8');
@@ -92,13 +158,159 @@ publishedPosts.sort((a, b) => {
   return a.slug.localeCompare(b.slug);
 });
 
-// 4. Zero-leak exclusive reference check across repository docs, templates, src, public, scripts
+// 4. Validate eventos YAML (schema, URLs, invariants, LGPD/PII)
+const eventFiles = walk(path.join(root, 'src/content/eventos'), (f) => /\.(ya?ml)$/i.test(f)).sort();
+const allowedEventKeys = new Set([
+  'title', 'slug', 'start_at', 'end_at', 'updated_at', 'modality', 'location',
+  'location_url', 'online_url', 'tags', 'audience',
+  'description', 'status', 'rsvp_url',
+]);
+const allowedModalities = new Set(['presencial', 'online', 'hibrido']);
+const allowedStatuses = new Set(['CONFIRMED', 'TENTATIVE', 'CANCELLED']);
+const seenEventSlugs = new Set();
+const parsedEvents = [];
+
+for (const f of eventFiles) {
+  const rel = path.relative(root, f);
+  const raw = fs.readFileSync(f, 'utf8');
+  const data = yaml.load(raw, { schema: yaml.JSON_SCHEMA });
+  if (!data || typeof data !== 'object' || Array.isArray(data)) {
+    errors.push(`${rel}: YAML de evento inválido`);
+    continue;
+  }
+  for (const k of Object.keys(data)) {
+    if (!allowedEventKeys.has(k)) errors.push(`${rel}: chave não permitida ("${k}")`);
+  }
+  const baseName = path.basename(f).replace(/\.(ya?ml)$/i, '');
+  if (typeof data.slug !== 'string' || !SLUG_RE.test(data.slug)) {
+    errors.push(`${rel}: slug inválido ("${data.slug}")`);
+  } else {
+    if (seenEventSlugs.has(data.slug)) errors.push(`${rel}: slug duplicado ("${data.slug}")`);
+    seenEventSlugs.add(data.slug);
+    if (data.slug !== baseName) errors.push(`${rel}: slug ("${data.slug}") deve coincidir com o nome do arquivo ("${baseName}")`);
+  }
+
+  for (const dateKey of ['start_at', 'end_at', ...(data.updated_at ? ['updated_at'] : [])]) {
+    const val = data[dateKey];
+    if (typeof val !== 'string' || !ISO_OFFSET_RE.test(val) || Number.isNaN(Date.parse(val))) {
+      errors.push(`${rel}: ${dateKey} inválido ("${val}")`);
+    }
+  }
+  if (Date.parse(data.end_at) <= Date.parse(data.start_at)) {
+    errors.push(`${rel}: end_at deve ser posterior a start_at`);
+  }
+  if (!allowedModalities.has(data.modality)) errors.push(`${rel}: modality inválida ("${data.modality}")`);
+  if (!allowedStatuses.has(data.status)) errors.push(`${rel}: status inválido ("${data.status}") — use CONFIRMED, TENTATIVE ou CANCELLED`);
+  if (data.modality === 'online' && data.location_url) errors.push(`${rel}: location_url proibido em evento online`);
+  if (data.modality === 'presencial' && data.online_url) errors.push(`${rel}: online_url proibido em evento presencial`);
+
+  for (const urlKey of ['location_url', 'online_url', 'rsvp_url']) {
+    if (data[urlKey] !== undefined) validateSafeHttpsUrl(data[urlKey], `${rel}.${urlKey}`);
+  }
+
+  if (data.tags !== undefined) {
+    if (!Array.isArray(data.tags)) {
+      errors.push(`${rel}: tags deve ser um array`);
+    } else {
+      const tagSet = new Set();
+      for (const t of data.tags) {
+        if (typeof t !== 'string' || !SLUG_RE.test(t)) errors.push(`${rel}: tag inválida ("${t}")`);
+        if (tagSet.has(t)) errors.push(`${rel}: tag duplicada ("${t}")`);
+        tagSet.add(t);
+      }
+    }
+  }
+
+  for (const field of ['title', 'location', 'audience']) {
+    if (data[field] !== undefined) {
+      if (typeof data[field] !== 'string' || CONTROL_OR_BIDI_RE.test(data[field])) {
+        errors.push(`${rel}.${field}: controle/bidi não permitido`);
+      }
+      if (unsafeContentRe.test(String(data[field]))) {
+        errors.push(`${rel}.${field}: contém HTML/script inseguro`);
+      }
+    }
+  }
+  for (const field of ['description']) {
+    if (data[field] !== undefined) {
+      if (typeof data[field] !== 'string' || MULTILINE_CONTROL_OR_BIDI_RE.test(data[field])) {
+        errors.push(`${rel}.${field}: controle/bidi não permitido`);
+      }
+      if (unsafeContentRe.test(String(data[field]))) {
+        errors.push(`${rel}.${field}: contém HTML/script inseguro`);
+      }
+    }
+  }
+
+  const piiText = [data.location, data.description, data.audience]
+    .filter(Boolean)
+    .join(' ')
+    .replace(/\d{4}-\d{2}-\d{2}/g, '');
+  if (PHONE_BR_RE.test(piiText)) errors.push(`${rel}: possível telefone/WhatsApp pessoal detectado`);
+  if (CPF_RE.test(piiText)) errors.push(`${rel}: possível CPF detectado`);
+  if (PERSONAL_EMAIL_RE.test(piiText)) errors.push(`${rel}: possível e-mail pessoal fora de @londrinahackerclub.com.br detectado`);
+  if (RESIDENTIAL_RE.test(piiText)) errors.push(`${rel}: possível menção a endereço residencial detectada`);
+
+  parsedEvents.push({
+    slug: String(data.slug),
+    startAt: Date.parse(String(data.start_at)),
+    endAt: Date.parse(String(data.end_at)),
+    updatedAt: Date.parse(String(data.updated_at || data.start_at)),
+    status: String(data.status),
+  });
+}
+
+parsedEvents.sort((a, b) => {
+  if (b.startAt !== a.startAt) return b.startAt - a.startAt;
+  if (b.endAt !== a.endAt) return b.endAt - a.endAt;
+  if (b.updatedAt !== a.updatedAt) return b.updatedAt - a.updatedAt;
+  return a.slug.localeCompare(b.slug);
+});
+
+// 5. Validate public/rss.xsl security
+const xslPath = path.join(root, 'public/rss.xsl');
+if (!fs.existsSync(xslPath)) {
+  errors.push('public/rss.xsl: arquivo obrigatório ausente');
+} else {
+  const xsl = fs.readFileSync(xslPath, 'utf8');
+  if (/disable-output-escaping\s*=\s*["']yes["']/i.test(xsl)) errors.push('public/rss.xsl: disable-output-escaping="yes" proibido');
+  if (/<!(?:DOCTYPE|ENTITY)\b/i.test(xsl)) errors.push('public/rss.xsl: DOCTYPE/ENTITY proibido');
+  if (/<\s*(script|iframe|object|embed|base|form)\b|\bon[a-z]+\s*=|javascript:|data\s*:\s*text\/html|\bdocument\s*\(/i.test(xsl)) {
+    errors.push('public/rss.xsl: padrão inseguro (script/evento/document()) detectado');
+  }
+  if (/(?:href|src)\s*=\s*["']https?:\/\/|@import\s+["']?https?:\/\/|url\(\s*["']?https?:\/\//i.test(xsl)) {
+    errors.push('public/rss.xsl: referência externa (CDN) proibida');
+  }
+  if (!/<meta[^>]*http-equiv=["']Content-Security-Policy["']/i.test(xsl)) {
+    errors.push('public/rss.xsl: meta Content-Security-Policy obrigatório');
+  }
+}
+
+// 6. Validate client-side scripts safety (no eval/document.write/RegExp/interpolated selectors)
+const srcCodeFiles = walk(path.join(root, 'src'), (f) => /\.(astro|ts|js)$/.test(f));
+for (const f of srcCodeFiles) {
+  const rel = path.relative(root, f);
+  const raw = fs.readFileSync(f, 'utf8');
+  if (/document\.write\s*\(|\beval\s*\(|\bnew\s+Function\s*\(|\bouterHTML\b|\binsertAdjacentHTML\b/.test(raw)) {
+    errors.push(`${rel}: sink DOM inseguro detectado`);
+  }
+  if (/querySelector(?:All)?\s*\(\s*`[^`]*\$\{/.test(raw)) {
+    errors.push(`${rel}: interpolação direta em querySelector proibida`);
+  }
+  if (rel.startsWith('src/pages/') && rel !== 'src/pages/blog/[slug].astro') {
+    if (/\binnerHTML\b|\bnew\s+RegExp\s*\(/.test(raw)) {
+      errors.push(`${rel}: uso de innerHTML ou new RegExp() proibido em página`);
+    }
+  }
+}
+
+// 7. Zero-leak exclusive reference check
 const scanTargets = [
   path.join(root, 'README.md'),
   ...walk(path.join(root, '.github'), (f) => /\.(md|ya?ml)$/.test(f)),
   ...walk(path.join(root, 'docs'), (f) => /\.md$/.test(f)),
   ...walk(path.join(root, 'src'), (f) => /\.(astro|md|ya?ml|ts|css|js)$/.test(f)),
-  ...walk(path.join(root, 'public'), (f) => /\.(svg|txt)$/.test(f)),
+  ...walk(path.join(root, 'public'), (f) => /\.(svg|txt|xsl)$/.test(f)),
 ];
 for (const f of scanTargets) {
   const raw = fs.readFileSync(f, 'utf8');
@@ -106,33 +318,97 @@ for (const f of scanTargets) {
   if (m) errors.push(`${path.relative(root, f)}: termo fora do escopo encontrado ("${m[0]}")`);
 }
 
-// 5. Build output checks when dist/ exists
+// 8. Build output checks when dist/ exists
 const distDir = path.join(root, 'dist');
 if (fs.existsSync(distDir)) {
+  const expectedBase = normalizeBasePath();
   const required = [
     'index.html',
     'blog/index.html',
     'eventos/index.html',
     'rss.xml',
+    'rss.xsl',
     'eventos.ics',
     '404.html',
     'favicon.svg',
     '.well-known/security.txt',
     'art/londrina-skyline-dia.png',
     'art/londrina-skyline-noite.png',
+    ...parsedEvents.flatMap((ev) => [`eventos/${ev.slug}/index.html`, `eventos/${ev.slug}.ics`]),
   ];
   for (const rel of required) {
     if (!fs.existsSync(path.join(distDir, rel))) {
       errors.push(`dist/: artefato obrigatório ausente (${rel})`);
     }
   }
-  const ics = fs.readFileSync(path.join(distDir, 'eventos.ics'), 'utf8');
-  if (!ics.includes('BEGIN:VCALENDAR') || !ics.includes('BEGIN:VEVENT')) {
-    errors.push('dist/eventos.ics: formato iCalendar inválido');
-  }
+
+  // Validate RSS XML strictly
   const rss = fs.readFileSync(path.join(distDir, 'rss.xml'), 'utf8');
-  if (!rss.includes('<rss') || !rss.includes('<item>')) {
-    errors.push('dist/rss.xml: formato RSS inválido');
+  if (!rss.includes('<?xml version="1.0" encoding="UTF-8"?>')) errors.push('dist/rss.xml: prólogo XML UTF-8 ausente');
+  if (!rss.includes(`<?xml-stylesheet href="${expectedBase}rss.xsl" type="text/xsl"?>`) &&
+      !rss.includes(`<?xml-stylesheet type="text/xsl" href="${expectedBase}rss.xsl"?>`)) {
+    errors.push(`dist/rss.xml: diretiva xml-stylesheet apontando para ${expectedBase}rss.xsl ausente`);
+  }
+  if (/<!(?:DOCTYPE|ENTITY)\b|<\s*script\b|[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/i.test(rss)) {
+    errors.push('dist/rss.xml: conteúdo XML inseguro ou inválido detectado');
+  }
+  if (!rss.includes('xmlns:atom="http://www.w3.org/2005/Atom"') || !rss.includes('xmlns:dc="http://purl.org/dc/elements/1.1/"')) {
+    errors.push('dist/rss.xml: namespaces atom/dc ausentes');
+  }
+  if (!rss.includes('<language>pt-BR</language>') || !rss.includes('<lastBuildDate>') || !rss.includes('<dc:creator>')) {
+    errors.push('dist/rss.xml: metadados obrigatórios (language, lastBuildDate, dc:creator) ausentes');
+  }
+  const atomLinks = rss.match(/<atom:link\b[^>]*>/g) || [];
+  const hasSelfAtomLink = atomLinks.some((tag) => {
+    const hrefMatch = tag.match(/\bhref="([^"]+)"/);
+    if (!hrefMatch) return false;
+    return /\brel="self"/.test(tag) && hrefMatch[1].startsWith('https://') && hrefMatch[1].endsWith(`${expectedBase}rss.xml`);
+  });
+  if (!hasSelfAtomLink) {
+    errors.push(`dist/rss.xml: atom:link rel="self" não corresponde ao base path ${expectedBase}`);
+  }
+  if (expectedBase !== '/' && rss.includes(`${expectedBase}${expectedBase.slice(1)}`)) {
+    errors.push(`dist/rss.xml: duplicação de base path detectada (${expectedBase}${expectedBase.slice(1)})`);
+  }
+
+  // Validate ICS files (RFC 5545 CRLF + <= 75 octets + ordering)
+  const validateIcsFile = (relPath, expectedCount, checkOrder) => {
+    const ics = fs.readFileSync(path.join(distDir, relPath), 'utf8');
+    if (/(?<!\r)\n/.test(ics)) errors.push(`${relPath}: contém LF sem CR (violação RFC 5545)`);
+    if (!ics.endsWith('\r\n')) errors.push(`${relPath}: não termina com CRLF`);
+    const physicalLines = ics.split('\r\n');
+    for (let i = 0; i < physicalLines.length; i += 1) {
+      if (Buffer.byteLength(physicalLines[i], 'utf8') > 75) {
+        errors.push(`${relPath}: linha ${i + 1} excede 75 octetos UTF-8`);
+        break;
+      }
+    }
+    const unfolded = ics.replace(/\r\n[ \t]/g, '');
+    if (!unfolded.includes('BEGIN:VCALENDAR') || !unfolded.includes('END:VCALENDAR') || !unfolded.includes('VERSION:2.0')) {
+      errors.push(`${relPath}: estrutura VCALENDAR inválida`);
+    }
+    const blocks = unfolded.match(/BEGIN:VEVENT\r\n[\s\S]*?END:VEVENT/g) || [];
+    if (blocks.length !== expectedCount) {
+      errors.push(`${relPath}: esperado ${expectedCount} VEVENT(s), encontrado ${blocks.length}`);
+    }
+    const uids = [];
+    for (const block of blocks) {
+      for (const req of ['UID:', 'DTSTAMP:', 'DTSTART:', 'DTEND:', 'SUMMARY:', 'LOCATION:', 'DESCRIPTION:', 'STATUS:', 'URL:https://']) {
+        if (!block.includes(req)) errors.push(`${relPath}: propriedade obrigatória "${req}" ausente em VEVENT`);
+      }
+      const uidM = block.match(/^UID:(.+?)@londrinahackerclub\.com\.br$/m);
+      if (uidM) uids.push(uidM[1]);
+    }
+    if (checkOrder) {
+      const expectedSlugs = parsedEvents.map((e) => e.slug);
+      if (JSON.stringify(uids) !== JSON.stringify(expectedSlugs)) {
+        errors.push(`${relPath}: ordem dos eventos diverge de mais atual -> mais velho (esperado: ${expectedSlugs.join(',')}; encontrado: ${uids.join(',')})`);
+      }
+    }
+  };
+  validateIcsFile('eventos.ics', parsedEvents.length, true);
+  for (const ev of parsedEvents) {
+    validateIcsFile(`eventos/${ev.slug}.ics`, 1, false);
   }
 
   // Verify newest-first blog ordering across Home, Blog index and RSS
@@ -148,23 +424,57 @@ if (fs.existsSync(distDir)) {
       for (const post of subset) {
         const needle = `blog/${post.slug}/`;
         const idx = t.content.indexOf(needle);
-        if (idx === -1) {
-          errors.push(`${t.label}: artigo "${post.slug}" ausente`);
-        } else if (idx < prevIdx) {
-          errors.push(`${t.label}: ordenação fora do padrão mais novo primeiro em "${post.slug}"`);
-        } else {
-          prevIdx = idx;
-        }
+        if (idx === -1) errors.push(`${t.label}: artigo "${post.slug}" ausente`);
+        else if (idx < prevIdx) errors.push(`${t.label}: ordenação fora do padrão mais novo primeiro em "${post.slug}"`);
+        else prevIdx = idx;
       }
     }
   }
 
-  // Verify zero external font CDNs (fonts.googleapis.com / cdn.jsdelivr.net) in rendered blog pages
-  const distBlogHtml = walk(path.join(distDir, 'blog'), (f) => f.endsWith('.html'));
-  for (const f of distBlogHtml) {
+  // Verify newest-first events ordering across Home and Eventos index
+  if (parsedEvents.length >= 2) {
+    const evTargets = [
+      { label: 'dist/index.html', content: fs.readFileSync(path.join(distDir, 'index.html'), 'utf8'), limit: 2 },
+      { label: 'dist/eventos/index.html', content: fs.readFileSync(path.join(distDir, 'eventos/index.html'), 'utf8'), limit: parsedEvents.length },
+    ];
+    for (const t of evTargets) {
+      const subset = parsedEvents.slice(0, t.limit);
+      let prevIdx = -1;
+      for (const ev of subset) {
+        const needle = `eventos/${ev.slug}/`;
+        const idx = t.content.indexOf(needle);
+        if (idx === -1) errors.push(`${t.label}: evento "${ev.slug}" ausente`);
+        else if (idx < prevIdx) errors.push(`${t.label}: ordenação de eventos fora do padrão mais atual primeiro em "${ev.slug}"`);
+        else prevIdx = idx;
+      }
+    }
+  }
+
+  // Verify active event pages include Google Calendar + Outlook + .ics links
+  const nowMs = Date.now();
+  for (const ev of parsedEvents) {
+    if (ev.status !== 'CANCELLED' && ev.endAt >= nowMs) {
+      const html = fs.readFileSync(path.join(distDir, `eventos/${ev.slug}/index.html`), 'utf8');
+      if (!html.includes('calendar.google.com/calendar/render')) errors.push(`dist/eventos/${ev.slug}/index.html: link do Google Agenda ausente`);
+      if (!html.includes('outlook.live.com/calendar/0/deeplink/compose')) errors.push(`dist/eventos/${ev.slug}/index.html: link do Outlook ausente`);
+      if (!html.includes(`eventos/${ev.slug}.ics`)) errors.push(`dist/eventos/${ev.slug}/index.html: link .ics ausente`);
+    }
+  }
+
+  // Global HTML checks: zero-CDN and target="_blank" rel="noopener noreferrer"
+  const distHtml = walk(distDir, (f) => f.endsWith('.html'));
+  for (const f of distHtml) {
+    const rel = path.relative(root, f);
     const html = fs.readFileSync(f, 'utf8');
-    if (/fonts\.googleapis\.com|fonts\.gstatic\.com/i.test(html)) {
-      errors.push(`${path.relative(root, f)}: referência externa a Google Fonts encontrada`);
+    if (/fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net|unpkg\.com|cdnjs\.cloudflare\.com/i.test(html)) {
+      errors.push(`${rel}: referência externa a CDN proibida`);
+    }
+    const blankLinks = html.match(/<a\b[^>]*target\s*=\s*["']_blank["'][^>]*>/gi) || [];
+    for (const tag of blankLinks) {
+      if (!/\brel\s*=\s*["'][^"']*\bnoopener\b[^"']*\bnoreferrer\b[^"']*["']/i.test(tag) &&
+          !/\brel\s*=\s*["'][^"']*\bnoreferrer\b[^"']*\bnoopener\b[^"']*["']/i.test(tag)) {
+        errors.push(`${rel}: link target="_blank" sem rel="noopener noreferrer"`);
+      }
     }
   }
 }
@@ -175,4 +485,6 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log(`PASS: ${labelNames.size} labels, ${formFiles.length} issue forms, ${blogFiles.length} artigos, ${scanTargets.length} arquivos auditados${fs.existsSync(distDir) ? ' e artefatos dist/ verificados' : ''}.`);
+console.log(
+  `PASS: ${labelNames.size} labels, ${formFiles.length} issue forms, ${blogFiles.length} artigos, ${eventFiles.length} eventos, ${scanTargets.length} arquivos auditados${fs.existsSync(distDir) ? ' e artefatos dist/ verificados' : ''}.`
+);

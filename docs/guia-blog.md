@@ -1,6 +1,6 @@
 # Guia do Blog — Londrina Hacker Clube (LHC)
 
-O blog do **Londrina Hacker Clube — Londrina/PR (043)** é construído com artigos em **Markdown puro** versionados no repositório e publicados via Pull Request. Este guia é a fonte canônica do contrato editorial, de mídia, segurança e privacidade (independente da stack estática que será escolhida na ADR de arquitetura).
+O blog do **Londrina Hacker Clube — Londrina/PR (043)** é construído com artigos em **Markdown puro** versionados no repositório e publicados via Pull Request. Este guia é a fonte canônica do contrato editorial, de mídia, segurança e privacidade. *(Para cadastrar eventos no calendário, use [`docs/guia-eventos.md`](guia-eventos.md).)*
 
 > **Diretório físico:** os artigos ficam em **`src/content/blog/`** (ex.: `src/content/blog/<slug>.md`), conforme a [ADR 0002](adr/0002-stack-astro-conteudo.md). O contrato lógico abaixo é validado automaticamente no build.
 
@@ -45,7 +45,7 @@ lang: "pt-BR"
 ---
 ```
 
-- **`slug`:** único, `kebab-case` ASCII (`[a-z0-9-]`), **imutável** e nunca reutilizado após remoção — preserva URLs compartilhadas e `<guid>` em futuros feeds RSS/Atom.
+- **`slug`:** único, `kebab-case` ASCII (`[a-z0-9-]`), **imutável** e nunca reutilizado após remoção — preserva URLs compartilhadas e `<guid>` no feed RSS (`/rss.xml`).
 - **`published_at` / `updated_at`:** ISO-8601 com deslocamento explícito de Brasília (`-03:00`, fuso `America/Sao_Paulo`), evitando divergências em builds UTC.
 - **`summary`:** texto puro (1 a 2 frases) usado em listagens, compartilhamento e feeds.
 - **`authors`:** aceita apelido ou `@handle`; **nome civil e e-mail pessoal não são exigidos**.
@@ -60,7 +60,8 @@ O blog utiliza Markdown estático enriquecido no build (sem JS no navegador e se
 - **Fórmulas matemáticas (KaTeX):** `$inline$` e `$$bloco$$` com CSS auto-hospedado.
 - **Emojis e links de seção:** shortcodes (`:coffee:`, `:rocket:`) e âncoras `#` automáticas em títulos.
 - **Tags HTML seguras permitidas:** `<details>`/`<summary>`, `<kbd>`, `<mark>`, `<sub>`, `<sup>`, `<abbr>`, `<figure>` e `<figcaption>`.
-- **Blocos de código retrô:** realce de sintaxe via Shiki com temas 16-bit customizados (Claro EGA sobre creme / Escuro Borland Turbo Pascal sobre azul-noite), rótulo de linguagem no topo e `tabindex="0"` para rolagem por teclado.
+- **Blocos de código retrô:** realce de sintaxe via Shiki com temas 16-bit customizados (Claro sobre `#EBF3FC` / Escuro Borland Turbo Pascal sobre `#080D1F`), barra de título fixa no scroll mobile e `tabindex="0"` para rolagem por teclado.
+- **Recursos de navegação e descoberta:** índice automático (*TOC*) gerado a partir de `##` e `###` logo abaixo do resumo do artigo, ordenação **mais atual → mais velho**, busca e filtro por tag no `/blog/` (com *progressive enhancement*) e feed **RSS 2.0** estilizado via `rss.xsl` em `/rss.xml` (com suporte automático a tema claro e escuro).
 
 ## 4. Regras de escrita, acessibilidade e segurança
 

@@ -20,9 +20,9 @@ Adotamos **Astro 7.x** em modo estático (`output: 'static'`) com **TypeScript e
 - **Coleções de conteúdo (`src/content.config.ts`):**
   - Artigos do blog em **`src/content/blog/`** (Markdown puro com frontmatter validado por Zod).
   - Eventos do calendário em **`src/content/eventos/`** (YAML validado por Zod, mapeável 1:1 para RFC 5545 / `.ics`).
-- **Endpoints estáticos:** `/rss.xml` (via `@astrojs/rss`), `/eventos.ics` e `/eventos/<slug>.ics`.
-- **Tipografia local:** pacotes `@fontsource/silkscreen`, `@fontsource/ibm-plex-sans` e `@fontsource/ibm-plex-mono` (apenas subsets `latin` e `latin-ext`, `font-display: swap`).
-- **Destaque de código nos dois temas:** Shiki com par dual (`github-light` / `github-dark`) controlado pelo tema ativo sem JavaScript adicional.
+- **Endpoints estáticos:** `/rss.xml` (via `@astrojs/rss`, com stylesheet XSLT 1.0 local `/rss.xsl`, `atom:link rel="self"`, `dc:creator` e `lastBuildDate`), `/eventos.ics` e `/eventos/<slug>.ics` (RFC 5545 com CRLF estrito e *line folding* UTF-8 em `<= 75` octetos), além de geração estática de links para Google Agenda, Outlook Web/Live e mapas/salas online.
+- **Tipografia local:** pacotes `@fontsource/silkscreen`, `@fontsource/pixelify-sans`, `@fontsource/vt323`, `@fontsource/ibm-plex-sans` e `@fontsource/ibm-plex-mono` (apenas subsets `latin` e `latin-ext`, `font-display: swap`).
+- **Markdown enriquecido e destaque de código:** GFM, alertas GitHub em PT-BR, KaTeX auto-hospedado, índice automático (TOC), renderização híbrida de 21 diagramas Mermaid (`beautiful-mermaid` estático + `mermaid` v13 *lazy* local) e Shiki com temas retrô 16-bit customizados (`lhcRetroLight` / `lhcRetroDark`).
 - **Deploy e CI:** GitHub Actions com permissões mínimas e ações fixadas por commit SHA completo (`.github/workflows/ci.yml` e `.github/workflows/deploy-pages.yml`).
 
 ## Alternativas consideradas
@@ -36,6 +36,7 @@ Adotamos **Astro 7.x** em modo estático (`output: 'static'`) com **TypeScript e
 - **Positivas:** zero JS nas páginas de leitura, tipagem forte nos contratos do blog e dos eventos, manutenção simples para voluntários e portabilidade total dos arquivos Markdown/YAML.
 - **Trade-offs:** exige Node.js (`>= 22.23.4`) para desenvolvimento e build local; mitigado pelo fluxo sem CLI documentado em [`docs/guia-blog.md`](../guia-blog.md) e [`docs/guia-eventos.md`](../guia-eventos.md).
 - **Ações decorrentes:**
-  - `docs/guia-blog.md` registra `src/content/blog/`.
-  - `docs/guia-eventos.md` registra `src/content/eventos/`.
+  - `docs/guia-blog.md` registra `src/content/blog/` e as extensões Markdown suportadas.
+  - `docs/guia-eventos.md` registra `src/content/eventos/`, os status padronizados e a geração automática de links e `.ics`.
+  - `.github/PULL_REQUEST_TEMPLATE/evento.md` padroniza o fluxo de cadastro de eventos via Pull Request.
   - `.github/CONTRIBUTING.md` documenta os comandos `npm ci`, `npm run dev`, `npm run check`, `npm run build` e `npm run validate`.

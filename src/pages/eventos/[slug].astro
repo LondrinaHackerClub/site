@@ -1,7 +1,14 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PixelIcons from '../../components/art/PixelIcons.astro';
 import { formatEventRangeBR } from '../../utils/date';
+import {
+  EVENT_STATUS_META,
+  MODALITY_LABEL,
+  getEventDisplayStatus,
+  resolveEventLinks,
+} from '../../utils/events';
 import { withBase } from '../../utils/url';
 
 export async function getStaticPaths() {
@@ -13,22 +20,15 @@ export async function getStaticPaths() {
 }
 
 const { event } = Astro.props;
-const isPast = new Date(event.data.end_at).getTime() < Date.now();
-
-const statusLabel = {
-  CONFIRMED: { text: isPast ? 'Encerrado' : 'Confirmado', cls: isPast ? 'badge' : 'badge badge-ok' },
-  TENTATIVE: { text: 'A confirmar', cls: 'badge badge-warn' },
-  CANCELLED: { text: 'Cancelado', cls: 'badge badge-cancel' },
-} as const;
-
-const modalityLabel = {
-  presencial: 'Presencial',
-  online: 'Online',
-  hibrido: 'Híbrido',
-} as const;
+const ev = event.data;
+const nowMs = Date.now();
+const displayStatus = getEventDisplayStatus(ev, nowMs);
+const statusMeta = EVENT_STATUS_META[displayStatus];
+const isActive = displayStatus !== 'CANCELLED' && displayStatus !== 'ENDED';
+const links = resolveEventLinks(ev, Astro.site, nowMs);
 ---
 
-<BaseLayout title={event.data.title} description={event.data.description} current="eventos">
+<BaseLayout title={ev.title} description={ev.description} current="eventos">
   <section class="section">
     <div class="container-narrow">
       <nav class="breadcrumb" aria-label="Caminho da página">
@@ -36,57 +36,161 @@ const modalityLabel = {
         <span aria-hidden="true">/</span>
         <a href={withBase('eventos/')}>Eventos</a>
         <span aria-hidden="true">/</span>
-        <span aria-current="page">{event.data.title}</span>
+        <span aria-current="page">{ev.title}</span>
       </nav>
 
-      <article class="px-card event-badge-card">
+      <article class={isActive ? 'px-card event-badge-card' : 'px-card'}>
         <div class="event-date-row">
-          <time datetime={event.data.start_at}>{formatEventRangeBR(event.data.start_at, event.data.end_at)}</time>
-          <span class={statusLabel[event.data.status].cls}>{statusLabel[event.data.status].text}</span>
+          <time datetime={ev.start_at}>{formatEventRangeBR(ev.start_at, ev.end_at)}</time>
+          <span class={statusMeta.cls}>{statusMeta.label}</span>
         </div>
 
-        <h1 class="page-title">{event.data.title}</h1>
+        <h1 class="page-title">{ev.title}</h1>
 
-        <dl class="event-details-grid">
-          <dt>Modalidade:</dt>
-          <dd>{modalityLabel[event.data.modality]}</dd>
-          <dt>Local:</dt>
-          <dd>{event.data.location}</dd>
-          {event.data.audience && (
-            <>
-              <dt>Público:</dt>
-              <dd>{event.data.audience}</dd>
-            </>
-          )}
-          {event.data.accessibility_notes && (
-            <>
-              <dt>Acessibilidade:</dt>
-              <dd>{event.data.accessibility_notes}</dd>
-            </>
-          )}
-        </dl>
+        {ev.tags && ev.tags.length > 0 && (
+          <ul class="tag-list" role="list">
+            {ev.tags.map((tag) => (
+              <li class="tag-chip">#{tag}</li>
+            ))}
+          </ul>
+        )}
+
+        <div class="event-facts-panel">
+          <dl class="event-details-grid">
+            <dt>
+              <PixelIcons name="eventos" size={16} />
+              <span>Modalidade:</span>
+            </dt>
+            <dd>{MODALITY_LABEL[ev.modality]}</dd>
+
+            <dt>
+              <PixelIcons name={ev.modality === 'online' ? 'video' : 'mapa'} size={16} />
+              <span>{ev.modality === 'online' ? 'Plataforma / link:' : 'Local:'}</span>
+            </dt>
+            <dd>
+              {ev.modality !== 'online' && links.mapsUrl ? (
+                <a
+                  href={links.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  referrerpolicy="no-referrer"
+                >
+                  {ev.location} (abrir no mapa)
+                </a>
+              ) : ev.modality === 'online' && links.onlineUrl ? (
+                <a
+                  href={links.onlineUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  referrerpolicy="no-referrer"
+                >
+                  {ev.location} — {links.onlineLabel}
+                </a>
+              ) : (
+                <span>{ev.location}</span>
+              )}
+            </dd>
+
+            {ev.modality === 'hibrido' && links.onlineUrl && (
+              <>
+                <dt>
+                  <PixelIcons name="video" size={16} />
+                  <span>Sala online:</span>
+                </dt>
+                <dd>
+                  <a
+                    href={links.onlineUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    referrerpolicy="no-referrer"
+                  >
+                    Acessar via {links.onlineLabel}
+                  </a>
+                </dd>
+              </>
+            )}
+
+            {ev.audience && (
+              <>
+                <dt>
+                  <PixelIcons name="comunidade" size={16} />
+                  <span>Público:</span>
+                </dt>
+                <dd>{ev.audience}</dd>
+              </>
+            )}
+          </dl>
+        </div>
 
         <p style="font-size:1.0625rem;line-height:1.65;color:var(--text-primary);margin:8px 0;">
-          {event.data.description}
+          {ev.description}
         </p>
 
         <div class="card-footer">
-          {!isPast && event.data.status !== 'CANCELLED' ? (
+          {isActive ? (
             <>
-              <a class="px-btn px-btn-primary" href={withBase(`eventos/${event.data.slug}.ics`)}>
-                Baixar convite .ics
+              <a class="px-btn px-btn-primary" href={withBase(`eventos/${ev.slug}.ics`)}>
+                <PixelIcons name="calendario" size={16} />
+                <span>Baixar .ics</span>
               </a>
-              {event.data.rsvp_url && (
-                <a class="px-btn px-btn-secondary" href={event.data.rsvp_url} rel="noopener noreferrer">
+              <a
+                class="px-btn px-btn-ghost"
+                href={links.googleCalendarUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                referrerpolicy="no-referrer"
+              >
+                <PixelIcons name="google-calendar" size={16} />
+                <span>Google Agenda</span>
+              </a>
+              <a
+                class="px-btn px-btn-ghost"
+                href={links.outlookCalendarUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                referrerpolicy="no-referrer"
+              >
+                <PixelIcons name="outlook" size={16} />
+                <span>Outlook</span>
+              </a>
+              {ev.rsvp_url && (
+                <a
+                  class="px-btn px-btn-secondary"
+                  href={ev.rsvp_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  referrerpolicy="no-referrer"
+                >
                   Link oficial do evento
                 </a>
               )}
             </>
           ) : (
-            <a class="px-btn px-btn-ghost" href={withBase(`eventos/${event.data.slug}.ics`)}>
-              Baixar registro .ics
+            <a class="px-btn px-btn-ghost" href={withBase(`eventos/${ev.slug}.ics`)}>
+              <PixelIcons name="calendario" size={16} />
+              <span>Baixar registro .ics</span>
             </a>
           )}
+        </div>
+
+        <hr style="border:0;border-top:3px solid var(--border-subtle);margin:24px 0 12px;" />
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+          <a class="px-btn px-btn-ghost" href={withBase('eventos/')}>← Todos os eventos</a>
+          <a
+            class="px-btn px-btn-ghost"
+            href="https://github.com/LondrinaHackerClub/site/issues/new?template=04-evento.yml"
+            rel="noopener noreferrer"
+          >
+            Propor evento (Issue)
+          </a>
+          <a
+            class="px-btn px-btn-ghost"
+            href="https://github.com/LondrinaHackerClub/site/blob/main/docs/guia-eventos.md"
+            rel="noopener noreferrer"
+          >
+            <PixelIcons name="eventos" size={16} />
+            <span>Enviar via PR</span>
+          </a>
         </div>
       </article>
     </div>

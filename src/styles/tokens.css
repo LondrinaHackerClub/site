@@ -117,6 +117,14 @@
   --focus-ring: #6a1b9a;
 
   /* Ícones pixel art adaptativos */
+  --icon-ink: currentColor;
+  --icon-stroke: #122038;
+  --icon-cutout: #f7fbff;
+  --icon-accent-orange: #b84500;
+  --icon-accent-blue: #0b4f9e;
+  --icon-accent-red: #b82222;
+  --icon-accent-green: #006633;
+  --icon-accent-amber: #7a4b00;
   --icon-cup-fill: #8c5d3c;
   --icon-cup-rim: #f7fbff;
   --icon-outline: #122038;
@@ -255,9 +263,17 @@
   --accent-verde: #55ff88;
   --focus-ring: #ffff55;
 
+  --icon-ink: currentColor;
+  --icon-stroke: #c2cce3;
+  --icon-cutout: #0b0e1a;
+  --icon-accent-orange: #ffaa33;
+  --icon-accent-blue: #55ffff;
+  --icon-accent-red: #ff6666;
+  --icon-accent-green: #55ff88;
+  --icon-accent-amber: #ffff55;
   --icon-cup-fill: #f8f4e6;
   --icon-cup-rim: #4a3228;
-  --icon-outline: #04060d;
+  --icon-outline: #c2cce3;
   --sky-frame-bg: #050914;
 
   --mermaid-grid: rgba(139, 155, 194, 0.16);
@@ -388,9 +404,17 @@
     --accent-verde: #55ff88;
     --focus-ring: #ffff55;
 
+    --icon-ink: currentColor;
+    --icon-stroke: #c2cce3;
+    --icon-cutout: #0b0e1a;
+    --icon-accent-orange: #ffaa33;
+    --icon-accent-blue: #55ffff;
+    --icon-accent-red: #ff6666;
+    --icon-accent-green: #55ff88;
+    --icon-accent-amber: #ffff55;
     --icon-cup-fill: #f8f4e6;
     --icon-cup-rim: #4a3228;
-    --icon-outline: #04060d;
+    --icon-outline: #c2cce3;
     --sky-frame-bg: #050914;
 
     --mermaid-grid: rgba(139, 155, 194, 0.16);

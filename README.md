@@ -4,7 +4,7 @@
 
 Repositório oficial do site principal do **Londrina Hacker Clube (LHC)** — comunidade aberta de segurança da informação, hardware hacking, redes, software livre e cultura maker em Londrina, Paraná.
 
-O site será **100% estático**, hospedado no **GitHub Pages**, sem servidor próprio, sem banco de dados, sem formulários dinâmicos, sem cookies e sem rastreadores de terceiros.
+O site é **100% estático**, hospedado no **GitHub Pages**, sem servidor próprio, sem banco de dados, sem formulários dinâmicos, sem cookies e sem rastreadores de terceiros.
 
 ## Escopo inicial
 
@@ -26,7 +26,7 @@ Os artigos do blog usam tipografia limpa sobre superfície lisa para conforto de
 Escolha o caminho mais direto para o que você quer fazer:
 
 1. **Propor ou escrever um artigo para o blog:** leia o [`docs/guia-blog.md`](docs/guia-blog.md), abra uma pauta com o formulário [`03-artigo-blog.yml`](.github/ISSUE_TEMPLATE/03-artigo-blog.yml) ou envie o texto usando o template de PR [`.github/PULL_REQUEST_TEMPLATE/artigo-blog.md`](.github/PULL_REQUEST_TEMPLATE/artigo-blog.md).
-2. **Divulgar ou atualizar um evento no calendário:** consulte o [`docs/guia-eventos.md`](docs/guia-eventos.md) e use o formulário [`04-evento.yml`](.github/ISSUE_TEMPLATE/04-evento.yml).
+2. **Divulgar ou atualizar um evento no calendário:** consulte o [`docs/guia-eventos.md`](docs/guia-eventos.md), use o formulário [`04-evento.yml`](.github/ISSUE_TEMPLATE/04-evento.yml) ou envie via PR com o template [`.github/PULL_REQUEST_TEMPLATE/evento.md`](.github/PULL_REQUEST_TEMPLATE/evento.md).
 3. **Melhorar o site, a interface ou a documentação:** siga o guia [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md) e as diretrizes em [`docs/identidade-visual.md`](docs/identidade-visual.md).
 
 Quem estiver dando os primeiros passos no Git ou no GitHub pode contribuir direto pela interface web ou enviar o rascunho de artigo em Markdown pela própria issue.
@@ -42,12 +42,12 @@ Quem estiver dando os primeiros passos no Git ou no GitHub pode contribuir diret
 | [`docs/referencias-culturais.md`](docs/referencias-culturais.md) | Marcos de Londrina (PR) e símbolos da cultura hacker que orientam o site |
 | [`docs/identidade-visual.md`](docs/identidade-visual.md) | Tokens claro/escuro WCAG, tipografia, sprites, animações e acessibilidade |
 | [`docs/guia-blog.md`](docs/guia-blog.md) | Contrato de artigos, Markdown seguro, higiene de mídia e fluxo editorial |
-| [`docs/guia-eventos.md`](docs/guia-eventos.md) | Contrato de eventos (ISO-8601 / `.ics`), privacidade e política de convites |
+| [`docs/guia-eventos.md`](docs/guia-eventos.md) | Contrato de eventos (YAML / `.ics`), status padronizados, fluxo de PR e geração automática de links |
 | [`docs/adr/README.md`](docs/adr/README.md) | Índice de registros de decisão arquitetural (ADRs) |
 
 ## Status do projeto
 
-A estrutura de governança, os templates do GitHub e as diretrizes editoriais e visuais estão definidos nesta fase. A escolha da stack estática (SSG), o diretório físico de conteúdo e os comandos de execução local serão registrados na próxima etapa em [`docs/adr/`](docs/adr/README.md).
+O site estático em **Astro 7** está ativo com identidade Pixel Art 16-bit (**Claro SNES/GBA** e **Escuro SNES/DOS VGA 16**), blog com índice automático, busca/filtros, Markdown estendido (GFM, alertas, KaTeX e 21 tipos de diagrama Mermaid), feed **RSS 2.0** estilizado (`rss.xsl`), calendário de eventos com filtros, exportação `.ics`, atalhos para **Google Agenda** e **Outlook**, links clicáveis de local/sala online e suíte de validação automatizada. Veja a [ADR 0002](docs/adr/0002-stack-astro-conteudo.md) e os comandos locais em [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md).
 
 ## Contato
 

@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import 'katex/dist/katex.min.css';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PixelIcons from '../../components/art/PixelIcons.astro';
 import { estimateReadingTime, formatDateTimeBR } from '../../utils/date';
 import { getPublishedPosts } from '../../utils/blog';
 import { withBase } from '../../utils/url';
@@ -14,9 +15,35 @@ export async function getStaticPaths() {
   }));
 }
 
+interface TocItem {
+  depth: number;
+  slug: string;
+  text: string;
+  children: TocItem[];
+}
+
 const { post } = Astro.props;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
 const readingMinutes = estimateReadingTime(post.body ?? '');
+
+const tocHeadings = headings
+  .filter((h) => (h.depth === 2 || h.depth === 3) && h.slug !== 'footnote-label')
+  .map((h) => ({
+    depth: h.depth,
+    slug: h.slug,
+    text: h.text.replace(/\s*#$/, '').trim(),
+  }))
+  .filter((h) => h.text.length > 0);
+
+const tocTree: TocItem[] = [];
+for (const item of tocHeadings) {
+  if (item.depth === 2 || tocTree.length === 0) {
+    tocTree.push({ ...item, children: [] });
+  } else {
+    tocTree[tocTree.length - 1].children.push({ ...item, children: [] });
+  }
+}
+const showToc = tocHeadings.length >= 2;
 ---
 
 <BaseLayout title={post.data.title} description={post.data.summary} current="blog">
@@ -50,6 +77,34 @@ const readingMinutes = estimateReadingTime(post.body ?? '');
             <span>· {readingMinutes} min de leitura</span>
           </p>
         </header>
+
+        {showToc && (
+          <nav class="article-toc" aria-labelledby="article-toc-title">
+            <details class="article-toc-details" open>
+              <summary class="article-toc-summary">
+                <PixelIcons name="indice" size={16} />
+                <span id="article-toc-title">Índice do artigo</span>
+                <span class="article-toc-count">({tocHeadings.length})</span>
+              </summary>
+              <ol class="article-toc-list">
+                {tocTree.map((item) => (
+                  <li>
+                    <a href={`#${item.slug}`}>{item.text}</a>
+                    {item.children.length > 0 && (
+                      <ol class="article-toc-sublist">
+                        {item.children.map((sub) => (
+                          <li>
+                            <a href={`#${sub.slug}`}>{sub.text}</a>
+                          </li>
+                        ))}
+                      </ol>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </details>
+          </nav>
+        )}
 
         <div class="prose">
           <Content />
@@ -98,6 +153,19 @@ const readingMinutes = estimateReadingTime(post.body ?? '');
         theme: 'base' as const,
         fontFamily: "'Pixelify Sans', 'IBM Plex Mono', monospace",
         flowchart: { htmlLabels: false, curve: 'linear' as const },
+        journey: {
+          useMaxWidth: true,
+          diagramMarginX: 24,
+          diagramMarginY: 16,
+          leftMargin: 168,
+          width: 196,
+          height: 68,
+          boxMargin: 10,
+          boxTextMargin: 6,
+          taskMargin: 44,
+          taskFontSize: 14,
+          taskFontFamily: "'IBM Plex Sans', system-ui, sans-serif",
+        },
         themeVariables: isDark
           ? {
               darkMode: true,
@@ -364,9 +432,10 @@ const readingMinutes = estimateReadingTime(post.body ?? '');
           const el = clientNodes[i];
           const source = el.getAttribute('data-mermaid-source') || '';
           const id = `lhc-mermaid-${renderSeq}-${i}`;
+          const target = el.querySelector<HTMLElement>('.mermaid-scroll') ?? el;
           try {
             const { svg } = await mermaid.render(id, source);
-            el.innerHTML = svg;
+            target.innerHTML = svg;
             el.classList.remove('mermaid-error');
             el.setAttribute('data-mermaid-ready', 'true');
           } catch (err) {
@@ -379,7 +448,7 @@ const readingMinutes = estimateReadingTime(post.body ?? '');
             const code = document.createElement('code');
             code.textContent = source;
             pre.appendChild(code);
-            el.replaceChildren(cap, pre);
+            target.replaceChildren(cap, pre);
           }
         }
 

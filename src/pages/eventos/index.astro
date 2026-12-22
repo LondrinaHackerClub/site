@@ -1,37 +1,15 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import EventCard from '../../components/EventCard.astro';
 import PixelIcons from '../../components/art/PixelIcons.astro';
-import PixelDivider from '../../components/art/PixelDivider.astro';
-import { formatEventRangeBR } from '../../utils/date';
+import { getAllEvents } from '../../utils/events';
 import { withBase } from '../../utils/url';
 
-const now = Date.now();
-const events = await getCollection('eventos');
-
-const upcoming = events
-  .filter((e) => new Date(e.data.end_at).getTime() >= now && e.data.status !== 'CANCELLED')
-  .sort((a, b) => new Date(a.data.start_at).getTime() - new Date(b.data.start_at).getTime());
-
-const cancelled = events
-  .filter((e) => new Date(e.data.end_at).getTime() >= now && e.data.status === 'CANCELLED')
-  .sort((a, b) => new Date(a.data.start_at).getTime() - new Date(b.data.start_at).getTime());
-
-const past = events
-  .filter((e) => new Date(e.data.end_at).getTime() < now)
-  .sort((a, b) => new Date(b.data.start_at).getTime() - new Date(a.data.start_at).getTime());
-
-const statusLabel = {
-  CONFIRMED: { text: 'Confirmado', cls: 'badge badge-ok' },
-  TENTATIVE: { text: 'A confirmar', cls: 'badge badge-warn' },
-  CANCELLED: { text: 'Cancelado', cls: 'badge badge-cancel' },
-} as const;
-
-const modalityLabel = {
-  presencial: 'Presencial',
-  online: 'Online',
-  hibrido: 'Híbrido',
-} as const;
+const events = await getAllEvents();
+const nowMs = Date.now();
+const allTags = Array.from(new Set(events.flatMap((e) => e.data.tags ?? []))).sort((a, b) =>
+  a.localeCompare(b, 'pt-BR')
+);
 ---
 
 <BaseLayout
@@ -47,91 +25,246 @@ const modalityLabel = {
           <h1 class="page-title" style="margin:0;">Calendário de eventos</h1>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-          <a class="px-btn px-btn-ghost" href={withBase('eventos.ics')}>Baixar .ics completo</a>
+          <a class="px-btn px-btn-ghost" href={withBase('eventos.ics')} title="Baixar calendário completo (.ics)">
+            <PixelIcons name="calendario" size={16} />
+            <span>Calendário</span>
+            <span class="sr-only"> (.ics completo)</span>
+          </a>
           <a
-            class="px-btn px-btn-primary"
+            class="px-btn px-btn-ghost"
             href="https://github.com/LondrinaHackerClub/site/issues/new?template=04-evento.yml"
             rel="noopener noreferrer"
           >
-            Propor evento
+            Propor via Issue
+          </a>
+          <a
+            class="px-btn px-btn-primary"
+            href="https://github.com/LondrinaHackerClub/site/blob/main/docs/guia-eventos.md"
+            rel="noopener noreferrer"
+          >
+            <PixelIcons name="eventos" size={16} />
+            <span>Enviar evento via PR</span>
           </a>
         </div>
       </div>
 
-      <h2 class="section-title" style="margin:8px 0 18px;">Próximos eventos</h2>
-      {upcoming.length > 0 ? (
-        <div class="card-grid card-grid-2">
-          {upcoming.map((ev) => (
-            <article class="px-card event-badge-card">
-              <div class="event-date-row">
-                <time datetime={ev.data.start_at}>{formatEventRangeBR(ev.data.start_at, ev.data.end_at)}</time>
-                <span class={statusLabel[ev.data.status].cls}>{statusLabel[ev.data.status].text}</span>
-              </div>
-              <h3 class="card-title">
-                <a href={withBase(`eventos/${ev.data.slug}/`)}>{ev.data.title}</a>
-              </h3>
-              <p class="card-meta" style="margin:0;">
-                {modalityLabel[ev.data.modality]} · {ev.data.location}
-              </p>
-              <p>{ev.data.description}</p>
-              <div class="card-footer">
-                <a class="px-btn px-btn-ghost" href={withBase(`eventos/${ev.data.slug}/`)}>Ver detalhes</a>
-                <a class="px-btn px-btn-ghost" href={withBase(`eventos/${ev.data.slug}.ics`)}>Baixar .ics</a>
-              </div>
-            </article>
+      <p class="prompt-line" aria-hidden="true">lhc@043:~$ ls -lt ./eventos/</p>
+
+      <form class="filter-bar" role="search" aria-label="Filtrar eventos" data-filter-bar="eventos">
+        <div class="filter-grid filter-grid-events">
+          <div class="filter-field">
+            <label class="filter-label" for="filtro-evento-q">
+              <PixelIcons name="busca" size={16} />
+              <span>Buscar</span>
+            </label>
+            <input
+              id="filtro-evento-q"
+              class="filter-input"
+              type="search"
+              name="q"
+              placeholder="Título, local, público ou assunto…"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="filter-field">
+            <label class="filter-label" for="filtro-evento-status">Status</label>
+            <select id="filtro-evento-status" class="filter-select" name="status">
+              <option value="">Todos os status</option>
+              <option value="CONFIRMED">Confirmado</option>
+              <option value="TENTATIVE">A confirmar</option>
+              <option value="CANCELLED">Cancelado</option>
+              <option value="ENDED">Encerrado</option>
+            </select>
+          </div>
+
+          <div class="filter-field">
+            <label class="filter-label" for="filtro-evento-modalidade">Modalidade</label>
+            <select id="filtro-evento-modalidade" class="filter-select" name="modalidade">
+              <option value="">Todas</option>
+              <option value="presencial">Presencial</option>
+              <option value="online">Online</option>
+              <option value="hibrido">Híbrido</option>
+            </select>
+          </div>
+
+          {allTags.length > 0 && (
+            <div class="filter-field">
+              <label class="filter-label" for="filtro-evento-tag">Tag</label>
+              <select id="filtro-evento-tag" class="filter-select" name="tag">
+                <option value="">Todas as tags</option>
+                {allTags.map((tag) => (
+                  <option value={tag}>#{tag}</option>
+                ))}
+              </select>
+            </div>
+          )}
+
+        </div>
+
+        <div class="filter-footer">
+          <p class="filter-status" role="status" aria-live="polite" aria-atomic="true" data-filter-status>
+            Exibindo {events.length} de {events.length} evento(s) — ordem cronológica (mais atual primeiro).
+          </p>
+          <button type="button" class="px-btn px-btn-ghost" data-filter-reset hidden>
+            Limpar filtros
+          </button>
+        </div>
+      </form>
+
+      {events.length > 0 ? (
+        <div class="card-grid card-grid-2" data-filter-list>
+          {events.map((ev) => (
+            <EventCard event={ev} headingTag="h2" site={Astro.site} filterable nowMs={nowMs} />
           ))}
         </div>
       ) : (
         <div class="px-card">
-          <p>Nenhum evento futuro confirmado ainda.</p>
+          <p>Nenhum evento cadastrado no momento.</p>
         </div>
       )}
 
-      {cancelled.length > 0 && (
-        <>
-          <h2 class="section-title" style="margin:36px 0 18px;">Eventos cancelados</h2>
-          <div class="card-grid card-grid-2">
-            {cancelled.map((ev) => (
-              <article class="px-card">
-                <div class="event-date-row">
-                  <time datetime={ev.data.start_at}>{formatEventRangeBR(ev.data.start_at, ev.data.end_at)}</time>
-                  <span class={statusLabel[ev.data.status].cls}>{statusLabel[ev.data.status].text}</span>
-                </div>
-                <h3 class="card-title">
-                  <a href={withBase(`eventos/${ev.data.slug}/`)}>{ev.data.title}</a>
-                </h3>
-                <p>{ev.data.description}</p>
-              </article>
-            ))}
-          </div>
-        </>
-      )}
-
-      <div style="margin:40px 0 28px;">
-        <PixelDivider variant="abobadas" />
-      </div>
-
-      <h2 class="section-title" style="margin-bottom:18px;">Eventos passados (arquivo)</h2>
-      <div class="card-grid card-grid-2">
-        {past.map((ev) => (
-          <article class="px-card">
-            <div class="event-date-row">
-              <time datetime={ev.data.start_at}>{formatEventRangeBR(ev.data.start_at, ev.data.end_at)}</time>
-              <span class="badge">Encerrado</span>
-            </div>
-            <h3 class="card-title">
-              <a href={withBase(`eventos/${ev.data.slug}/`)}>{ev.data.title}</a>
-            </h3>
-            <p class="card-meta" style="margin:0;">
-              {modalityLabel[ev.data.modality]} · {ev.data.location}
-            </p>
-            <p>{ev.data.description}</p>
-            <div class="card-footer">
-              <a class="px-btn px-btn-ghost" href={withBase(`eventos/${ev.data.slug}/`)}>Ver detalhes</a>
-            </div>
-          </article>
-        ))}
+      <div class="px-card filter-empty" data-filter-empty hidden>
+        <p>Nenhum evento corresponde aos filtros selecionados.</p>
+        <button type="button" class="px-btn px-btn-primary" data-filter-reset-empty>
+          Limpar filtros
+        </button>
       </div>
     </div>
   </section>
+
+  <script>
+    const form = document.querySelector<HTMLFormElement>('form[data-filter-bar="eventos"]');
+    const list = document.querySelector<HTMLElement>('[data-filter-list]');
+    if (form && list) {
+      const qInput = form.querySelector<HTMLInputElement>('input[name="q"]');
+      const statusSelect = form.querySelector<HTMLSelectElement>('select[name="status"]');
+      const modSelect = form.querySelector<HTMLSelectElement>('select[name="modalidade"]');
+      const tagSelect = form.querySelector<HTMLSelectElement>('select[name="tag"]');
+      const resetBtn = form.querySelector<HTMLButtonElement>('[data-filter-reset]');
+      const statusEl = form.querySelector<HTMLElement>('[data-filter-status]');
+      const emptyEl = document.querySelector<HTMLElement>('[data-filter-empty]');
+      const emptyResetBtn = document.querySelector<HTMLButtonElement>('[data-filter-reset-empty]');
+
+      const normalize = (value: string) =>
+        value
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase()
+          .replace(/\s+/g, ' ')
+          .trim()
+          .slice(0, 120);
+
+      const allowedStatus = new Set(['CONFIRMED', 'TENTATIVE', 'CANCELLED', 'ENDED']);
+      const allowedModality = new Set(['presencial', 'online', 'hibrido']);
+      const tagRe = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+      const nowMs = Date.now();
+      const items = Array.from(list.querySelectorAll<HTMLElement>('[data-filter-item]')).map((el) => {
+        const rawStatus = el.dataset.rawStatus || '';
+        const endAt = el.dataset.endAt || '';
+        let effectiveStatus = el.dataset.status || '';
+        if (rawStatus !== 'CANCELLED' && endAt && Date.parse(endAt) < nowMs) {
+          effectiveStatus = 'ENDED';
+          el.dataset.status = 'ENDED';
+          const badge = el.querySelector<HTMLElement>('[data-status-badge]');
+          if (badge) {
+            badge.textContent = 'Encerrado';
+            badge.className = 'badge';
+          }
+        }
+        return {
+          el,
+          search: el.dataset.search || '',
+          status: effectiveStatus,
+          modality: el.dataset.modality || '',
+          tags: new Set((el.dataset.tags || '').split(',').filter(Boolean)),
+        };
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      if (qInput && params.get('q')) qInput.value = (params.get('q') || '').slice(0, 120);
+      if (statusSelect && allowedStatus.has(params.get('status') || '')) {
+        statusSelect.value = params.get('status') || '';
+      }
+      if (modSelect && allowedModality.has(params.get('modalidade') || '')) {
+        modSelect.value = params.get('modalidade') || '';
+      }
+      if (tagSelect && tagRe.test(params.get('tag') || '')) {
+        const requested = params.get('tag') || '';
+        if (Array.from(tagSelect.options).some((opt) => opt.value === requested)) {
+          tagSelect.value = requested;
+        }
+      }
+
+      let liveTimer: number | undefined;
+      const syncUrl = (q: string, st: string, mod: string, tag: string) => {
+        const next = new URLSearchParams();
+        if (q) next.set('q', q);
+        if (st) next.set('status', st);
+        if (mod) next.set('modalidade', mod);
+        if (tag) next.set('tag', tag);
+        const qs = next.toString();
+        const url = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+        window.history.replaceState(null, '', url);
+      };
+
+      const applyFilters = (immediateAnnounce: boolean) => {
+        const rawQ = (qInput?.value || '').trim().slice(0, 120);
+        const terms = normalize(rawQ).split(' ').filter(Boolean);
+        const st = allowedStatus.has(statusSelect?.value || '') ? (statusSelect?.value || '') : '';
+        const mod = allowedModality.has(modSelect?.value || '') ? (modSelect?.value || '') : '';
+        const tag = tagRe.test(tagSelect?.value || '') ? (tagSelect?.value || '') : '';
+
+        let visible = 0;
+        for (const item of items) {
+          const matchQ = terms.length === 0 || terms.every((t) => item.search.includes(t));
+          const matchSt = !st || item.status === st;
+          const matchMod = !mod || item.modality === mod;
+          const matchTag = !tag || item.tags.has(tag);
+          const show = matchQ && matchSt && matchMod && matchTag;
+          item.el.hidden = !show;
+          if (show) visible += 1;
+        }
+
+        if (emptyEl) emptyEl.hidden = visible > 0;
+        const hasFilter = Boolean(rawQ || st || mod || tag);
+        if (resetBtn) resetBtn.hidden = !hasFilter;
+        syncUrl(rawQ, st, mod, tag);
+
+        const updateMsg = () => {
+          if (!statusEl) return;
+          statusEl.textContent = hasFilter
+            ? `Exibindo ${visible} de ${items.length} evento(s) filtrado(s).`
+            : `Exibindo ${items.length} de ${items.length} evento(s) — ordem cronológica (mais atual primeiro).`;
+        };
+
+        window.clearTimeout(liveTimer);
+        if (immediateAnnounce) {
+          updateMsg();
+        } else {
+          liveTimer = window.setTimeout(updateMsg, 260);
+        }
+      };
+
+      const clearAll = () => {
+        if (qInput) qInput.value = '';
+        if (statusSelect) statusSelect.value = '';
+        if (modSelect) modSelect.value = '';
+        if (tagSelect) tagSelect.value = '';
+        applyFilters(true);
+        qInput?.focus();
+      };
+
+      form.addEventListener('submit', (e) => e.preventDefault());
+      qInput?.addEventListener('input', () => applyFilters(false));
+      statusSelect?.addEventListener('change', () => applyFilters(true));
+      modSelect?.addEventListener('change', () => applyFilters(true));
+      tagSelect?.addEventListener('change', () => applyFilters(true));
+      resetBtn?.addEventListener('click', clearAll);
+      emptyResetBtn?.addEventListener('click', clearAll);
+
+      applyFilters(true);
+    }
+  </script>
 </BaseLayout>
