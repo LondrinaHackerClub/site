@@ -100,6 +100,8 @@ if (fs.existsSync(distDir)) {
     '404.html',
     'favicon.svg',
     '.well-known/security.txt',
+    'art/londrina-skyline-dia.png',
+    'art/londrina-skyline-noite.png',
   ];
   for (const rel of required) {
     if (!fs.existsSync(path.join(distDir, rel))) {

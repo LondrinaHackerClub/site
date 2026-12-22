@@ -1,189 +1,244 @@
 ---
-/**
- * Hero Skyline 16-bit de Londrina (PR):
- * - Catedral Metropolitana (tenda triangular + vitrais + campanário)
- * - Ipê Amarelo (com pétalas no modo Claro)
- * - Lago Igapó + passarela + reflexos escalonados
- * - 4 estrelas do Cruzeiro do Sul (visíveis no modo Escuro)
- * - Dithering Bayer 4x4 via <pattern> SVG estático
- */
+import { withBase } from '../../utils/url';
+
+const daySrc = withBase('art/londrina-skyline-dia.png');
+const nightSrc = withBase('art/londrina-skyline-noite.png');
 ---
-<figure style="margin:0;">
-  <div class="skyline-wrap">
-    <svg
-      viewBox="0 0 320 96"
-      width="960"
-      height="288"
-      role="img"
-      aria-label="Ilustração em pixel art 16-bit de Londrina com a Catedral Metropolitana, árvore de Ipê amarelo, Lago Igapó e passarela"
-      shape-rendering="crispEdges"
-      class="pixel-art"
-      style="width:100%;height:auto;"
-    >
-      <defs>
-        <pattern id="bayer-sky" width="4" height="4" patternUnits="userSpaceOnUse">
-          <rect x="0" y="0" width="1" height="1" fill="var(--sky-mid)" />
-          <rect x="2" y="2" width="1" height="1" fill="var(--sky-mid)" />
-        </pattern>
-        <pattern id="bayer-horizon" width="4" height="4" patternUnits="userSpaceOnUse">
-          <rect x="0" y="0" width="1" height="1" fill="var(--sky-horizon)" />
-          <rect x="2" y="0" width="1" height="1" fill="var(--sky-horizon)" />
-          <rect x="1" y="2" width="1" height="1" fill="var(--sky-horizon)" />
-          <rect x="3" y="2" width="1" height="1" fill="var(--sky-horizon)" />
-        </pattern>
-      </defs>
 
-      <!-- Plano 1: Céu em bandas + dithering Bayer 4x4 -->
-      <rect x="0" y="0" width="320" height="62" fill="var(--sky-top)" />
-      <rect x="0" y="18" width="320" height="12" fill="url(#bayer-sky)" />
-      <rect x="0" y="30" width="320" height="32" fill="var(--sky-mid)" />
-      <rect x="0" y="46" width="320" height="8" fill="url(#bayer-horizon)" />
-      <rect x="0" y="54" width="320" height="8" fill="var(--sky-horizon)" />
-
-      <!-- Sol (visível no modo Claro) -->
-      <g class="sky-day-only">
-        <rect x="260" y="12" width="18" height="18" fill="#F5B700" />
-        <rect x="256" y="16" width="26" height="10" fill="#F5B700" />
-        <rect x="264" y="8" width="10" height="26" fill="#F5B700" />
-        <rect x="262" y="14" width="10" height="10" fill="#FFE066" />
-        <!-- Nuvens pixeladas -->
-        <rect x="34" y="14" width="32" height="6" fill="#F4EDE1" />
-        <rect x="42" y="10" width="18" height="4" fill="#F4EDE1" />
-        <rect x="108" y="20" width="24" height="4" fill="#F4EDE1" />
-      </g>
-
-      <!-- 4 estrelas do Cruzeiro do Sul + lua discreta (visível no modo Escuro) -->
-      <g class="sky-night-only">
-        <rect x="258" y="10" width="4" height="4" fill="var(--star-color)" class="skyline-star" />
-        <rect x="246" y="22" width="4" height="4" fill="var(--star-color)" class="skyline-star skyline-star-delay" />
-        <rect x="270" y="22" width="4" height="4" fill="var(--star-color)" class="skyline-star" />
-        <rect x="258" y="34" width="4" height="4" fill="var(--star-color)" class="skyline-star skyline-star-delay" />
-        <!-- Pontos estelares secundários -->
-        <rect x="36" y="12" width="2" height="2" fill="var(--star-color)" opacity="0.65" />
-        <rect x="88" y="18" width="2" height="2" fill="var(--star-color)" opacity="0.55" />
-        <rect x="136" y="10" width="2" height="2" fill="var(--star-color)" opacity="0.7" />
-        <rect x="206" y="14" width="2" height="2" fill="var(--star-color)" opacity="0.6" />
-        <rect x="296" y="16" width="2" height="2" fill="var(--star-color)" opacity="0.5" />
-      </g>
-
-      <!-- Plano 2: Silhueta distante do skyline -->
-      <rect x="210" y="42" width="18" height="20" fill="var(--far-city)" />
-      <rect x="232" y="36" width="16" height="26" fill="var(--far-city)" />
-      <rect x="252" y="44" width="22" height="18" fill="var(--far-city)" />
-      <rect x="278" y="40" width="14" height="22" fill="var(--far-city)" />
-      <rect x="296" y="48" width="18" height="14" fill="var(--far-city)" />
-      <!-- Janelas acesas à noite -->
-      <g class="sky-night-only" fill="#FFE066" opacity="0.75">
-        <rect x="214" y="46" width="2" height="2" />
-        <rect x="220" y="50" width="2" height="2" />
-        <rect x="236" y="40" width="2" height="2" />
-        <rect x="242" y="44" width="2" height="2" />
-        <rect x="236" y="50" width="2" height="2" />
-        <rect x="258" y="48" width="2" height="2" />
-        <rect x="266" y="52" width="2" height="2" />
-        <rect x="282" y="44" width="2" height="2" />
-      </g>
-
-      <!-- Margem / terra roxa e vegetação -->
-      <rect x="0" y="58" width="320" height="4" fill="var(--ground-grass)" />
-      <rect x="0" y="60" width="320" height="4" fill="var(--ground-terra)" />
-
-      <!-- Catedral Metropolitana de Londrina (tenda triangular + vitrais + campanário) -->
-      <g id="catedral">
-        <!-- Campanário lateral isolado -->
-        <rect x="192" y="20" width="6" height="42" fill="var(--catedral-shadow)" />
-        <rect x="192" y="20" width="3" height="42" fill="var(--catedral-wall)" />
-        <rect x="194" y="14" width="2" height="6" fill="var(--catedral-wall)" />
-        <rect x="192" y="16" width="6" height="2" fill="var(--catedral-wall)" />
-
-        <!-- Tenda triangular em degraus 16-bit -->
-        <rect x="150" y="12" width="4" height="50" fill="var(--catedral-wall)" />
-        <rect x="146" y="18" width="12" height="44" fill="var(--catedral-wall)" />
-        <rect x="142" y="24" width="20" height="38" fill="var(--catedral-wall)" />
-        <rect x="136" y="30" width="32" height="32" fill="var(--catedral-wall)" />
-        <rect x="130" y="36" width="44" height="26" fill="var(--catedral-wall)" />
-        <rect x="124" y="42" width="56" height="20" fill="var(--catedral-wall)" />
-        <rect x="118" y="48" width="68" height="14" fill="var(--catedral-wall)" />
-        <rect x="112" y="54" width="80" height="8" fill="var(--catedral-wall)" />
-
-        <!-- Lado em sombra -->
-        <rect x="152" y="12" width="2" height="50" fill="var(--catedral-shadow)" />
-        <rect x="152" y="18" width="6" height="44" fill="var(--catedral-shadow)" />
-        <rect x="152" y="24" width="10" height="38" fill="var(--catedral-shadow)" />
-        <rect x="152" y="30" width="16" height="32" fill="var(--catedral-shadow)" />
-        <rect x="152" y="36" width="22" height="26" fill="var(--catedral-shadow)" />
-        <rect x="152" y="42" width="28" height="20" fill="var(--catedral-shadow)" />
-        <rect x="152" y="48" width="34" height="14" fill="var(--catedral-shadow)" />
-        <rect x="152" y="54" width="40" height="8" fill="var(--catedral-shadow)" />
-
-        <!-- Cruz no topo -->
-        <rect x="151" y="4" width="2" height="8" fill="var(--catedral-wall)" />
-        <rect x="148" y="6" width="8" height="2" fill="var(--catedral-wall)" />
-
-        <!-- Vitrais coloridos -->
-        <g class="skyline-vitral">
-          <rect x="148" y="36" width="4" height="8" fill="var(--vitral-1)" />
-          <rect x="142" y="44" width="4" height="10" fill="var(--vitral-2)" />
-          <rect x="148" y="46" width="4" height="10" fill="var(--vitral-3)" />
-          <rect x="156" y="44" width="4" height="10" fill="var(--vitral-1)" />
-          <rect x="162" y="48" width="4" height="8" fill="var(--vitral-2)" />
-          <rect x="136" y="50" width="4" height="6" fill="var(--vitral-3)" />
-        </g>
-        <!-- Portal -->
-        <rect x="148" y="56" width="8" height="6" fill="#181210" />
-      </g>
-
-      <!-- Árvore de Ipê Amarelo (esquerda) -->
-      <g id="ipe-amarelo">
-        <rect x="58" y="46" width="6" height="16" fill="#4A3228" />
-        <rect x="56" y="58" width="10" height="4" fill="#3B261E" />
-        <rect x="44" y="32" width="34" height="14" fill="var(--ipe-shade)" />
-        <rect x="48" y="26" width="26" height="12" fill="var(--ipe-leaf)" />
-        <rect x="42" y="34" width="20" height="8" fill="var(--ipe-leaf)" />
-        <rect x="64" y="30" width="16" height="10" fill="var(--ipe-leaf)" />
-        <rect x="54" y="22" width="14" height="6" fill="#FFE066" />
-        <!-- Pétalas caídas no chão -->
-        <rect x="46" y="60" width="4" height="2" fill="var(--ipe-leaf)" />
-        <rect x="54" y="61" width="2" height="2" fill="var(--ipe-leaf)" />
-        <rect x="68" y="60" width="4" height="2" fill="#FFE066" />
-      </g>
-
-      <!-- Pétalas de Ipê em queda (modo Claro) -->
-      <g class="sky-day-only skyline-petals" fill="#F5B700">
-        <rect x="52" y="38" width="2" height="2" class="skyline-petal" />
-        <rect x="66" y="36" width="2" height="2" class="skyline-petal skyline-petal-b" />
-        <rect x="74" y="40" width="2" height="2" fill="#FFE066" class="skyline-petal skyline-petal-c" />
-      </g>
-
-      <!-- Plano 3: Lago Igapó (espelho d'água + passarela) -->
-      <rect x="0" y="64" width="320" height="32" fill="var(--lake-top)" />
-      <rect x="0" y="76" width="320" height="20" fill="var(--lake-deep)" />
-
-      <!-- Passarela sobre o Lago Igapó -->
-      <rect x="0" y="66" width="108" height="3" fill="#4A3228" />
-      <rect x="0" y="63" width="108" height="1" fill="#6E5B4F" />
-      <rect x="18" y="66" width="3" height="12" fill="#261C18" />
-      <rect x="52" y="66" width="3" height="12" fill="#261C18" />
-      <rect x="86" y="66" width="3" height="12" fill="#261C18" />
-
-      <!-- Reflexo invertido simplificado da Catedral e Ipê -->
-      <g opacity="0.55">
-        <rect x="136" y="66" width="32" height="4" fill="var(--catedral-shadow)" class="skyline-ripple-a" />
-        <rect x="142" y="72" width="20" height="4" fill="var(--vitral-1)" class="skyline-ripple-b" />
-        <rect x="148" y="78" width="10" height="4" fill="var(--vitral-3)" class="skyline-ripple-a" />
-        <rect x="46" y="68" width="24" height="3" fill="var(--ipe-shade)" class="skyline-ripple-b" />
-        <rect x="50" y="73" width="16" height="3" fill="var(--ipe-leaf)" class="skyline-ripple-a" />
-      </g>
-
-      <!-- Faixas de reflexo/onda na água -->
-      <rect x="12" y="82" width="28" height="2" fill="var(--lake-glint)" class="skyline-ripple-a" />
-      <rect x="186" y="74" width="34" height="2" fill="var(--lake-glint)" class="skyline-ripple-b" />
-      <rect x="234" y="84" width="44" height="2" fill="var(--lake-glint)" class="skyline-ripple-a" />
-      <rect x="92" y="88" width="32" height="2" fill="var(--lake-glint)" class="skyline-ripple-b" />
-    </svg>
+<figure class="skyline-figure">
+  <div class="skyline-wrap" data-skyline-wrap data-day-src={daySrc} data-night-src={nightSrc}>
+    <img
+      src={daySrc}
+      alt="Ilustração em pixel art 16-bit de Londrina durante o dia: Catedral Metropolitana, campanário, Ipê Amarelo florido, Gleba Palhano e Lago Igapó"
+      width="320"
+      height="180"
+      fetchpriority="high"
+      decoding="async"
+      class="pixel-art skyline-img sky-day-only"
+    />
+    <img
+      src={nightSrc}
+      alt="Ilustração em pixel art 16-bit de Londrina à noite: Catedral Metropolitana com vitrais acesos, Cruzeiro do Sul, Ipê Amarelo, Gleba Palhano iluminada e Lago Igapó"
+      width="320"
+      height="180"
+      fetchpriority="high"
+      decoding="async"
+      class="pixel-art skyline-img sky-night-only"
+    />
+    <canvas
+      class="skyline-canvas pixel-art"
+      width="320"
+      height="180"
+      aria-hidden="true"
+      data-skyline-canvas
+    ></canvas>
   </div>
   <figcaption class="skyline-caption">
-    <span class="sky-day-only">Dia no Calçadão · Catedral, Ipê Amarelo e Lago Igapó</span>
-    <span class="sky-night-only">Noite no Igapó · Catedral, Cruzeiro do Sul e Lago Igapó</span>
+    <span class="sky-day-only">Dia no Calçadão · Catedral, Ipê Amarelo, Gleba Palhano e Lago Igapó</span>
+    <span class="sky-night-only">Noite no Igapó · Catedral, Cruzeiro do Sul, Gleba Palhano e Lago Igapó</span>
   </figcaption>
 </figure>
+
+<script is:inline>
+  (() => {
+    const wrap = document.querySelector('[data-skyline-wrap]');
+    const canvas = document.querySelector('[data-skyline-canvas]');
+    if (!wrap || !canvas) return;
+    if (!window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+
+    const ctx = canvas.getContext('2d', { alpha: true });
+    if (!ctx) return;
+    ctx.imageSmoothingEnabled = false;
+
+    const W = 320;
+    const H = 180;
+
+    // Offscreen buffers cache both base plates so water scanlines stay crisp
+    const loadImg = (src) =>
+      new Promise((resolve) => {
+        const img = new Image();
+        img.decoding = 'async';
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = src;
+      });
+
+    const getTheme = () => {
+      const t = document.documentElement.getAttribute('data-theme');
+      if (t === 'light' || t === 'dark') return t;
+      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    };
+
+    // Calibrated pixel coordinates (320x180)
+    const stars = [
+      { x: 231, y: 18, phase: 0 },
+      { x: 245, y: 30, phase: 2 },
+      { x: 215, y: 34, phase: 4 },
+      { x: 237, y: 40, phase: 6 },
+      { x: 232, y: 58, phase: 1 },
+    ];
+    const beacons = [
+      { x: 280, y: 69 },
+      { x: 263, y: 74 },
+      { x: 193, y: 84 },
+    ];
+    const windows = [
+      { x: 277, y: 78 }, { x: 285, y: 84 }, { x: 281, y: 92 },
+      { x: 261, y: 82 }, { x: 256, y: 90 }, { x: 264, y: 98 },
+      { x: 232, y: 92 }, { x: 239, y: 96 }, { x: 212, y: 96 },
+      { x: 190, y: 94 }, { x: 196, y: 102 }, { x: 303, y: 92 },
+    ];
+    const petals = [
+      { x: 22, y: 58, vx: 1, vy: 2, color: '#FFE135' },
+      { x: 48, y: 46, vx: -1, vy: 1, color: '#F4A900' },
+      { x: 64, y: 66, vx: 1, vy: 2, color: '#FFE135' },
+      { x: 36, y: 80, vx: -1, vy: 1, color: '#FFD000' },
+      { x: 74, y: 54, vx: 1, vy: 1, color: '#F4A900' },
+      { x: 14, y: 96, vx: 1, vy: 2, color: '#FFE135' },
+    ];
+
+    let dayImg = null;
+    let nightImg = null;
+    let tick = 0;
+    let timer = null;
+    let visible = true;
+
+    const getWaterLeft = (y, isDark) => {
+      // Diagonal shoreline mask on left side so foreground railing stays crisp
+      if (isDark) {
+        if (y < 140) return 200;
+        return Math.max(92, Math.floor(200 - (y - 140) * 1.1));
+      }
+      if (y < 134) return 184;
+      return Math.max(82, Math.floor(184 - (y - 134) * 1.4));
+    };
+
+    const drawFrame = () => {
+      const isDark = getTheme() === 'dark';
+      const plate = isDark ? nightImg : dayImg;
+      if (!plate) return;
+
+      ctx.clearRect(0, 0, W, H);
+
+      // 1. Scanline reflection ripple over Lago Igapó II (2px bands, quantized -1/0/+1 px)
+      const waterStart = isDark ? 140 : 134;
+      for (let y = waterStart; y < H; y += 2) {
+        const shift = Math.round(Math.sin(tick * 0.55 + y * 0.34));
+        const left = getWaterLeft(y, isDark);
+        const spanW = W - left;
+        if (spanW > 4 && shift !== 0) {
+          ctx.drawImage(plate, left, y, spanW, 2, left + shift, y, spanW, 2);
+        }
+      }
+
+      if (isDark) {
+        // 2. Cruzeiro do Sul staggered 4-point cross sparkle
+        for (const s of stars) {
+          const step = (tick + s.phase) % 10;
+          if (step === 0 || step === 1) {
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(s.x, s.y, 1, 1);
+            ctx.fillStyle = '#BAE6FD';
+            ctx.fillRect(s.x - 2, s.y, 1, 1);
+            ctx.fillRect(s.x + 2, s.y, 1, 1);
+            ctx.fillRect(s.x, s.y - 2, 1, 1);
+            ctx.fillRect(s.x, s.y + 2, 1, 1);
+          }
+        }
+
+        // 3. Subtle warm pulse in Catedral stained glass
+        if (tick % 8 < 4) {
+          ctx.fillStyle = 'rgba(255, 224, 130, 0.12)';
+          ctx.fillRect(118, 84, 16, 28);
+        }
+
+        // 4. Aviation red beacons on tallest Gleba Palhano towers (slow ~0.5 Hz)
+        if (tick % 10 < 4) {
+          ctx.fillStyle = '#FF5C5C';
+          for (const b of beacons) {
+            ctx.fillRect(b.x, b.y, 1, 1);
+          }
+        }
+
+        // 5. Gentle apartment window lights toggle
+        for (let i = 0; i < windows.length; i++) {
+          const w = windows[i];
+          const phase = (tick + i * 3) % 18;
+          if (phase < 6) {
+            ctx.fillStyle = i % 3 === 0 ? '#7DD3FC' : '#FFE599';
+            ctx.fillRect(w.x, w.y, 2, 1);
+          }
+        }
+
+        // 6. Crisp water light glints
+        ctx.fillStyle = 'rgba(86, 207, 225, 0.65)';
+        const gx = 190 + ((tick * 7) % 110);
+        const gy = 148 + ((tick * 5) % 24);
+        ctx.fillRect(gx, gy, 3, 1);
+        ctx.fillStyle = 'rgba(255, 209, 102, 0.65)';
+        ctx.fillRect(122 + ((tick * 3) % 28), 152 + ((tick * 4) % 20), 2, 1);
+      } else {
+        // Day: drifting golden Ipê Amarelo petals (integer coordinates)
+        for (let i = 0; i < petals.length; i++) {
+          const p = petals[i];
+          const drift = Math.floor(Math.sin(tick * 0.4 + i) * 3);
+          const px = (p.x + tick * p.vx + drift + 120) % 120;
+          const py = 46 + ((p.y - 46 + tick * p.vy) % 116);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(Math.floor(px), Math.floor(py), 2, 1);
+        }
+
+        // Day: subtle white sun glints on Lago Igapó II
+        ctx.fillStyle = 'rgba(255, 253, 248, 0.78)';
+        for (let i = 0; i < 4; i++) {
+          const gx = 170 + ((tick * 9 + i * 37) % 136);
+          const gy = 138 + ((i * 11 + tick * 2) % 36);
+          ctx.fillRect(gx, gy, 3, 1);
+        }
+      }
+
+      tick += 1;
+    };
+
+    const start = () => {
+      if (timer || !visible || document.hidden) return;
+      drawFrame();
+      timer = window.setInterval(drawFrame, 145); // ~7 FPS authentic 16-bit cadence
+    };
+
+    const stop = () => {
+      if (timer) {
+        window.clearInterval(timer);
+        timer = null;
+      }
+    };
+
+    Promise.all([loadImg(wrap.dataset.daySrc), loadImg(wrap.dataset.nightSrc)]).then(([d, n]) => {
+      dayImg = d;
+      nightImg = n;
+      start();
+    });
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          visible = entries[0]?.isIntersecting ?? true;
+          if (visible) start();
+          else stop();
+        },
+        { threshold: 0.05 }
+      );
+      io.observe(wrap);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stop();
+      else start();
+    });
+
+    window.addEventListener('lhc:themechange', () => {
+      tick = 0;
+      drawFrame();
+    });
+  })();
+</script>
