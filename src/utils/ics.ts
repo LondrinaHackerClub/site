@@ -59,7 +59,7 @@ export function buildIcsCalendar(events: EventData[], site?: URL | string): stri
   const lines: string[] = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Londrina Hacker Clube//Calendario 043//PT-BR',
+    'PRODID:-//Londrina Hacker Clube//Calendario//PT-BR',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     'X-WR-CALNAME:Londrina Hacker Clube (LHC)',

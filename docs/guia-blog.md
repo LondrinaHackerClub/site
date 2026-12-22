@@ -1,6 +1,6 @@
 # Guia do Blog — Londrina Hacker Clube (LHC)
 
-O blog do **Londrina Hacker Clube — Londrina/PR (043)** é construído com artigos em **Markdown puro** versionados no repositório e publicados via Pull Request. Este guia é a fonte canônica do contrato editorial, de mídia, segurança e privacidade. *(Para cadastrar eventos no calendário, use [`docs/guia-eventos.md`](guia-eventos.md).)*
+O blog do **Londrina Hacker Clube — Londrina/PR** é construído com artigos em **Markdown puro** versionados no repositório e publicados via Pull Request. Este guia é a fonte canônica do contrato editorial, de mídia, segurança e privacidade. *(Para cadastrar eventos no calendário, use [`docs/guia-eventos.md`](guia-eventos.md).)*
 
 > **Diretório físico:** os artigos ficam em **`src/content/blog/`** (ex.: `src/content/blog/<slug>.md`), conforme a [ADR 0002](adr/0002-stack-astro-conteudo.md). O contrato lógico abaixo é validado automaticamente no build.
 

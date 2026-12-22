@@ -5,7 +5,7 @@
 
 ## Contexto
 
-Seguindo os princípios registrados na [ADR 0001](0001-principios-solucao.md), o site do **Londrina Hacker Clube (LHC — Londrina/PR · 043)** precisava de um gerador estático (SSG) que oferecesse:
+Seguindo os princípios registrados na [ADR 0001](0001-principios-solucao.md), o site do **Londrina Hacker Clube (LHC — Londrina/PR)** precisava de um gerador estático (SSG) que oferecesse:
 
 - **Zero framework JavaScript no cliente** nas páginas de leitura (apenas micro-script inline de tema, filtros progressivos nas listagens e Mermaid v13 *lazy* local sob demanda para diagramas estendidos).
 - **Markdown puro** sem exigir extensões proprietárias nem lock-in de conteúdo.

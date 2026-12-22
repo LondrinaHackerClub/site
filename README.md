@@ -1,6 +1,6 @@
 # Londrina Hacker Clube (LHC)
 
-`[❖ LHC // 043]` · **Londrina/PR (DDD 043)**
+`[❖ LHC]` · **Londrina/PR**
 
 Repositório oficial do site principal do **Londrina Hacker Clube (LHC)** — comunidade aberta de segurança da informação, hardware hacking, redes, software livre e cultura maker em Londrina, Paraná.
 
@@ -68,4 +68,4 @@ Este repositório é licenciado sob a **GNU Affero General Public License v3.0 (
 
 ---
 
-`Londrina Hacker Clube · Londrina/PR (043)`
+`Londrina Hacker Clube · Londrina/PR`

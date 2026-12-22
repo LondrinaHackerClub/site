@@ -1,6 +1,6 @@
 # Como Contribuir — Londrina Hacker Clube (LHC)
 
-Agradecemos por dedicar tempo ao site do **Londrina Hacker Clube — Londrina/PR (043)**. Toda contribuição — código, revisão de texto, artigo para o blog, sugestão de evento, arte pixel art ou melhoria de documentação — segue o [Código de Conduta](CODE_OF_CONDUCT.md) e é bem-vinda.
+Agradecemos por dedicar tempo ao site do **Londrina Hacker Clube — Londrina/PR**. Toda contribuição — código, revisão de texto, artigo para o blog, sugestão de evento, arte pixel art ou melhoria de documentação — segue o [Código de Conduta](CODE_OF_CONDUCT.md) e é bem-vinda.
 
 Este arquivo concentra o **fluxo operacional no Git e no GitHub**. As regras editoriais, visuais e de dados ficam nos guias específicos em `docs/` para evitar duplicação:
 

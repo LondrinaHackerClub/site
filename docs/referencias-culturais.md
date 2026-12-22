@@ -1,11 +1,11 @@
 # Referências Culturais — Londrina (PR) e Cultura Hacker
 
-Este documento reúne o repertório oficial de referências visuais, históricas e simbólicas do site do **Londrina Hacker Clube (LHC — Londrina/PR · 043)**. Todo elemento gráfico, textual ou de interface deve se ancorar exclusivamente em três universos: **Londrina (PR)**, o **Londrina Hacker Clube** e a **cultura hacker**.
+Este documento reúne o repertório oficial de referências visuais, históricas e simbólicas do site do **Londrina Hacker Clube (LHC — Londrina/PR)**. Todo elemento gráfico, textual ou de interface deve se ancorar exclusivamente em três universos: **Londrina (PR)**, o **Londrina Hacker Clube** e a **cultura hacker**.
 
-## Identidade local — Londrina Hacker Clube (043)
+## Identidade local — Londrina Hacker Clube
 
-- **Assinatura de marca:** `Londrina Hacker Clube (LHC) — Londrina/PR (043)` e selo curto `[❖ LHC // 043]`.
-- **DDD `043`:** código de área do Norte do Paraná usado como assinatura técnica e afetiva (ex.: `lhc@043:~$`).
+- **Assinatura de marca:** `Londrina Hacker Clube (LHC) — Londrina/PR` e selo curto `[❖ LHC]`.
+- **Prompt decorativo:** nos terminais simulados do site é usado o hostname fictício `lhc@043:~$`.
 - **Eixos de atuação:** segurança da informação, CTFs, hardware hacking, eletrônica, redes, software livre, desenvolvimento e encontros comunitários em Londrina.
 
 ## Marcos arquitetônicos e paisagísticos de Londrina (PR)
@@ -15,7 +15,7 @@ Este documento reúne o repertório oficial de referências visuais, históricas
 | **Catedral Metropolitana** *(Sagrado Coração de Jesus)* | Inaugurada em dez/1972 (Edoardo Rosso e Yoshimasa Kimati). Silhueta em grande tenda triangular, vitrais coloridos e campanário lateral isolado. | **Pilar fixo do Hero:** triângulo alto com vitrais em *dithering* e torre lateral fina. |
 | **Lago Igapó** *(Igapó II, passarela e pôr do sol)* | Cartão-postal criado nos anos 1950. Espelho d'água, barragem, passarelas, pôr do sol marcante e fauna urbana (**capivaras** e aves). | **Pilar fixo do Hero:** espelho d'água com reflexo pixelado no Dia e na Noite; capivara reservada à página 404 / estados vazios. |
 | **Ipês (amarelo e roxo)** | Floração emblemática nas praças e avenidas de Londrina. | **Pilar fixo:** cor-assinatura de destaque (Ipê Amarelo), foco/vitrais (Ipê Roxo) e pétalas discretas no Hero do tema claro. |
-| **Bandeira oficial e 4 estrelas do Cruzeiro do Sul** | Instituída pela Lei Municipal nº 508, de 27/11/1959 (Guilherme de Almeida): campo vermelho-cereja (terra roxa e coragem) e quatro estrelas prateadas em cruz. | **Pilar fixo (Noite):** constelação de 4 estrelas no céu noturno do Hero e no selo `[❖ LHC // 043]`. |
+| **Bandeira oficial e 4 estrelas do Cruzeiro do Sul** | Instituída pela Lei Municipal nº 508, de 27/11/1959 (Guilherme de Almeida): campo vermelho-cereja (terra roxa e coragem) e quatro estrelas prateadas em cruz. | **Pilar fixo (Noite):** constelação de 4 estrelas no céu noturno do Hero e no selo `[❖ LHC]`. |
 | **Calçadão (*petit pavé* de café)** | Inaugurado em 1977 na Av. Paraná (projeto de Jaime Lerner), primeiro calçadão do interior do Brasil. Mosaico português com desenhos de café. | Textura sutil de fundo (`opacity ≤ 14%`) em faixas decorativas (header/footer) acompanhando o tema claro **"Dia no Calçadão"** (paleta azul-céu SNES/GBA *"Céu do Igapó"*, `#DCEBF7`). |
 | **Terra Roxa (*Terra Rossa*)** | Solo basáltico vermelho-argiloso fértil do Norte do Paraná; origem da identidade "Pé Vermelho". | Acento primário quente da marca (botões, alertas quentes e bordas de destaque). |
 | **Capital do Café / Ouro Verde** | Ciclo econômico que moldou a arquitetura modernista da cidade e está nos ramos do brasão. | Acento verde Ouro Verde para status positivo e caneca de café nos artigos/encontros (com superfície escura "Noite no Igapó" em azul-noite `#0B0E1A` estilo SNES/DOS VGA 16). |
@@ -29,7 +29,7 @@ Este documento reúne o repertório oficial de referências visuais, históricas
 
 | Símbolo | Significado na cultura hacker | Aplicação no site do LHC |
 | --- | --- | --- |
-| **Glider (Jogo da Vida de Conway)** | Autômato celular de 1970 e emblema clássico da cultura hacker (criatividade, lógica e sistemas emergentes). | **Pilar fixo:** favicon, micro-animação discreta de 4 quadros no rodapé/selo `043` e detalhes de UI. |
+| **Glider (Jogo da Vida de Conway)** | Autômato celular de 1970 e emblema clássico da cultura hacker (criatividade, lógica e sistemas emergentes). | **Pilar fixo:** favicon, micro-animação discreta de 4 quadros no rodapé/selo `LHC` e detalhes de UI. |
 | **PCB e trilhas de circuito** | Eletrônica aberta, prototipagem e engenharia reversa de hardware. | Molduras *9-slice* e divisores horizontais sutis em cards de eventos e badges. |
 | **Badge eletrônica (`#badgelife`)** | Crachás PCB customizados com LEDs e desafios em encontros e conferências de segurança. | Linguagem visual dos cards do **calendário de eventos** e da capivara na página 404. |
 | **Terminal e prompt Unix** | Raiz da cultura GNU/Linux, software livre e automação. | Detalhe decorativo `lhc@043:~$` no cabeçalho/estado vazio do blog e blocos de código limpos. |
@@ -46,6 +46,6 @@ Para manter elegância e foco de leitura, não misture todos os monumentos na me
 - **1 motivo contextual por seção (fora do Hero):**
   - **Blog:** café, terminal `lhc@043:~$`, disquete, ferro de solda, osciloscópio, PGP/CTF e antena LoRa.
   - **Calendário de Eventos:** Concha Acústica / Ouro Verde no banner e cards estilo `#badgelife`.
-  - **Comunidade / WhatsApp:** cabine telefônica vermelha "Pequena Londres" + `043`.
+  - **Comunidade / WhatsApp:** cabine telefônica vermelha "Pequena Londres".
   - **Página 404 / estados vazios:** capivara do Igapó usando crachá `#badgelife`.
   - **Rodapé / divisores:** *petit pavé* de café (`opacity ≤ 14%`) e friso opcional das 7 abóbadas.

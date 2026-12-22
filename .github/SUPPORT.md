@@ -1,6 +1,6 @@
 # Suporte, Contato e Privacidade — Londrina Hacker Clube (LHC)
 
-Use este guia para encontrar o canal correto para dúvidas, sugestões e solicitações relacionadas ao **Londrina Hacker Clube — Londrina/PR (043)**.
+Use este guia para encontrar o canal correto para dúvidas, sugestões e solicitações relacionadas ao **Londrina Hacker Clube — Londrina/PR**.
 
 ## Canais oficiais
 

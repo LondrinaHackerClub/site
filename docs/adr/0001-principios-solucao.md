@@ -5,7 +5,7 @@
 
 ## Contexto
 
-O **Londrina Hacker Clube (LHC — Londrina/PR · 043)** está construindo seu novo site principal com foco em divulgar a comunidade, publicar artigos em um blog colaborativo via Pull Request, manter um calendário de eventos e reunir canais oficiais (incluindo o futuro link do WhatsApp).
+O **Londrina Hacker Clube (LHC — Londrina/PR)** está construindo seu novo site principal com foco em divulgar a comunidade, publicar artigos em um blog colaborativo via Pull Request, manter um calendário de eventos e reunir canais oficiais (incluindo o futuro link do WhatsApp).
 
 Como projeto comunitário mantido por voluntários, a solução precisa operar com **custo zero**, baixa barreira de entrada para contribuições, alta segurança e privacidade por padrão, sem depender de servidores ou bancos de dados para manter no ar.
 
