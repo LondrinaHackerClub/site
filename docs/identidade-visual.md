@@ -1,6 +1,6 @@
-# Identidade Visual — Pixel Art 16-bit (`LHC // 043`)
+# Identidade Visual — Pixel Art 16-bit (`LHC`)
 
-Esta especificação define o sistema visual do site do **Londrina Hacker Clube (LHC — Londrina/PR · 043)**, unindo estética **Pixel Art 16-bit** às referências documentadas em [`docs/referencias-culturais.md`](referencias-culturais.md).
+Esta especificação define o sistema visual do site do **Londrina Hacker Clube (LHC — Londrina/PR)**, unindo estética **Pixel Art 16-bit** às referências documentadas em [`docs/referencias-culturais.md`](referencias-culturais.md).
 
 > **Escopo de idioma:** o site é exclusivamente **PT-BR** nesta fase. Quaisquer selos de alternância de idioma (`PT|EN`, `[EN]`) presentes em rascunhos exploratórios iniciais estão **descartados**.
 
@@ -10,15 +10,15 @@ A ambientação de Londrina e da cultura hacker vive na **camada ilustrativa e n
 
 | Seção | Ambientação (ilustração / moldura) | Rótulos e função utilitária |
 | --- | --- | --- |
-| **Home (Hero)** | Skyline Dia ("Dia no Calçadão") ↔ Noite ("Noite no Igapó") com Catedral, campanário, Ipê Amarelo, Gleba Palhano, Lago Igapó e 4 estrelas | `<h1>` "Londrina Hacker Clube — Londrina/PR (043)" + CTAs diretos ("Ler Blog", "Ver Eventos", "Comunidade") |
+| **Home (Hero)** | Skyline Dia ("Dia no Calçadão") ↔ Noite ("Noite no Igapó") com Catedral, campanário, Ipê Amarelo, Gleba Palhano, Lago Igapó e 4 estrelas | `<h1>` "Londrina Hacker Clube — Londrina/PR" + CTAs diretos ("Ler Blog", "Ver Eventos", "Comunidade") |
 | **Blog** | Café, prompt decorativo `lhc@043:~$` (`aria-hidden="true"`), ícones `16×16` | Índice automático (TOC) após o resumo, busca/filtro por tag, feed RSS (`rss.xsl`), data, autoria e CTA "Enviar artigo via PR" |
 | **Eventos** | Banner com Concha Acústica; cards com borda `#badgelife` (PCB sutil) | Data/hora (BRT), status (**Confirmado**, **A confirmar**, **Cancelado** ou **Encerrado**), modalidade, local clicável (mapa/online), público, filtros e barra de agenda (`.ics`, Google Agenda, Outlook) |
-| **Comunidade / WhatsApp** | Cabine telefônica vermelha "Pequena Londres" + `043` | Rótulos diretos ("GitHub do LHC", "Propor artigo ou evento", e-mail oficial e badge "WhatsApp · Em breve"); Código de Conduta no rodapé |
-| **Rodapé / 404** | *Petit pavé* sutil, Glider, capivara do Igapó no 404 | `Londrina Hacker Clube · Londrina/PR (043)`, links essenciais e licença GNU AGPLv3 |
+| **Comunidade / WhatsApp** | Cabine telefônica vermelha "Pequena Londres" | Rótulos diretos ("GitHub do LHC", "Propor artigo ou evento", e-mail oficial e badge "WhatsApp · Em breve"); Código de Conduta no rodapé |
+| **Rodapé / 404** | *Petit pavé* sutil, Glider, capivara do Igapó no 404 | `Londrina Hacker Clube · Londrina/PR`, links essenciais e licença GNU AGPLv3 |
 
 ### Selo de identificação
 
-Cabeçalho e rodapé exibem o selo pixelado **`[❖ LHC // 043]`** (sprite `16×16` das 4 estrelas do Cruzeiro do Sul ou Glider + `Londrina · PR`) junto ao nome por extenso **Londrina Hacker Clube**.
+Cabeçalho e rodapé exibem o selo pixelado **`[❖ LHC]`** (sprite `16×16` das 4 estrelas do Cruzeiro do Sul ou Glider + `Londrina · PR`) junto ao nome por extenso **Londrina Hacker Clube**.
 
 ## 2. Tokens semânticos de cores (paletas 16-bit históricas + WCAG 2.2 AA/AAA)
 
@@ -56,7 +56,7 @@ Cabeçalho e rodapé exibem o selo pixelado **`[❖ LHC // 043]`** (sprite `16×
 - **Auto-hospedagem obrigatória:** fontes em `.woff2` com subset `latin` + `latin-ext` (cobertura completa de PT-BR), zero CDNs externos.
 - **Display pixel** (`Silkscreen`): títulos curtos de destaque (`<h1>` do hero, títulos de seção, marca e `404`).
 - **UI pixel legível** (`Pixelify Sans`): títulos de página e cards, subtítulos de artigos (`<h2>`–`<h4>`), navegação, botões, badges, cabeçalhos de tabela, alertas e `<summary>`.
-- **Terminal / bitmap** (`VT323`): prompts (`lhc@043:~$`), selo `LHC // 043`, datas, tags, legendas e metadados curtos em `1.12rem–1.3rem`.
+- **Terminal / bitmap** (`VT323`): prompts (`lhc@043:~$`), selo `LHC`, datas, tags, legendas e metadados curtos em `1.12rem–1.3rem`.
 - **Prosa do blog** (`IBM Plex Sans`): `16–18px`, `line-height: 1.68`, largura máxima `70ch`. **Zona de leitura 100% lisa** (sem textura, sem *scanlines* e sem *dithering* atrás do texto).
 - **Código técnico** (`IBM Plex Mono`): `14px` sobre `--bg-code` com moldura chanfrada 16-bit, rótulo de linguagem no topo e `tabindex="0"` para rolagem por teclado.
 
@@ -84,7 +84,7 @@ Ativos raster (Hero Skyline e capas futuras) são criados em múltiplos estritos
 - **Paleta mestra indexada:** 28–32 cores oficiais; teto de **≤ 16 cores** por ícone/sprite e **≤ 24 cores** por cena/capa.
 - **Alfa binário e *hue shifting*:** apenas alfa `0` ou `255` (sem semitransparência), contorno externo `1 px` com *sel-out* (evitar `#000` puro no tema claro), luz coerente (topo-esquerda no Dia; topo-direita + vitrais no Escuro) e *hue shifting* nas rampas.
 - **Paridade Claro ↔ Escuro:** via *palette swap* dedicado (arquivos `*-dia.png` e `*-noite.png` compartilhando a matriz de pixels); **nunca** usar `filter: invert()`.
-- **Reprovação imediata:** presença de *mixels* (tamanhos de pixel misturados na mesma cena), *pillow shading*, *banding*, *jaggies*, pixels órfãos, bordas borradas, espelhamento horizontal de elementos assimétricos (`043`, Glider) ou arte bruta de IA sem *re-pixeling* manual.
+- **Reprovação imediata:** presença de *mixels* (tamanhos de pixel misturados na mesma cena), *pillow shading*, *banding*, *jaggies*, pixels órfãos, bordas borradas, espelhamento horizontal de elementos assimétricos (Glider) ou arte bruta de IA sem *re-pixeling* manual.
 - **Arquivo-fonte:** PRs de novos sprites devem incluir `.aseprite` ou `.png` nativo `1×` para inspeção a 400%.
 
 ## 6. Efeitos gráficos e animações (no-motion first)
@@ -96,7 +96,7 @@ Todas as animações ficam estritamente dentro de `@media (prefers-reduced-motio
 | 1 | **Press tátil 16-bit** | Botões e CTAs | `transform: translate(2px, 2px)` em `:active` (`60ms steps(1)`) sobre sombra dura estática em `box-shadow` | Troca apenas cor/borda |
 | 2 | **Reflexo no Lago Igapó** | Hero da Home | Camada `<canvas width="320" height="180">` (~7 FPS, `145 ms`) com *scanline ripple* de 2 px, pausada fora da viewport via `IntersectionObserver` | Placa PNG estática |
 | 3 | **Cruzeiro do Sul, vitrais, Gleba e pétalas de Ipê** | Hero da Home | Cintilação do Cruzeiro do Sul, vitrais da Catedral, faróis/janelas da Gleba Palhano e pétalas/brilhos solares na camada `<canvas>` (`IntersectionObserver`) | Placa PNG estática |
-| 4 | **Glider (Conway)** | Rodapé / selo `043` | Tira SVG de 4 quadros com `translateX` (`1.6s steps(4, end)`) | Quadro 1 fixo |
+| 4 | **Glider (Conway)** | Rodapé / selo `LHC` | Tira SVG de 4 quadros com `translateX` (`1.6s steps(4, end)`) | Quadro 1 fixo |
 | 5 | **Ondas da Concha Acústica e fumaça do café** | Ícones/cards | Apenas em `:hover` / `:focus-visible` (`opacity` + `translateY`, `320ms steps(3)`) | Estático + anel de foco `3px` |
 | 6 | **Dithering Bayer 2×2 / 4×4** | Céu do Hero e divisores | `<pattern>` SVG estático (`shape-rendering="crispEdges"`) | Idêntico (estático) |
 

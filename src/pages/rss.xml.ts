@@ -32,7 +32,7 @@ export async function GET(context: APIContext) {
   const xml = await getRssString({
     title: 'Blog — Londrina Hacker Clube (LHC)',
     description:
-      'Artigos técnicos, hardware hacking, segurança, software livre e cultura hacker em Londrina/PR (043).',
+      'Artigos técnicos, hardware hacking, segurança, software livre e cultura hacker em Londrina/PR.',
     site: siteUrl,
     trailingSlash: true,
     stylesheet: `${normalizedBase}rss.xsl`,

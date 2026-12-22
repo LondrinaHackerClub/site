@@ -1,6 +1,6 @@
 # Política de Segurança — Londrina Hacker Clube (LHC)
 
-A segurança do site do **Londrina Hacker Clube (Londrina/PR · 043)** e das pessoas que participam da comunidade é prioridade. Agradecemos relatos responsáveis de vulnerabilidades e falhas de privacidade.
+A segurança do site do **Londrina Hacker Clube (Londrina/PR)** e das pessoas que participam da comunidade é prioridade. Agradecemos relatos responsáveis de vulnerabilidades e falhas de privacidade.
 
 ## Como reportar uma vulnerabilidade
 

@@ -13,13 +13,13 @@ interface Props {
 
 const {
   title,
-  description = 'Londrina Hacker Clube (LHC — Londrina/PR · 043): blog comunitário, calendário de eventos e cultura hacker.',
+  description = 'Londrina Hacker Clube (LHC — Londrina/PR): blog comunitário, calendário de eventos e cultura hacker.',
   current = 'home',
 } = Astro.props;
 
 const fullTitle =
   title === 'Início'
-    ? 'Londrina Hacker Clube (LHC) — Londrina/PR (043)'
+    ? 'Londrina Hacker Clube (LHC) — Londrina/PR'
     : `${title} · Londrina Hacker Clube (LHC)`;
 ---
 
@@ -55,7 +55,7 @@ const fullTitle =
         <a class="brand-link" href={withBase('')}>
           <span class="brand-pill" aria-hidden="true">
             <PixelIcons name="cruzeiro" size={16} />
-            <span>LHC // 043</span>
+            <span>LHC</span>
           </span>
           <span>
             <span class="brand-name">Londrina Hacker Clube</span>
@@ -101,7 +101,7 @@ const fullTitle =
         <div class="footer-brand">
           <PixelIcons name="glider" />
           <div>
-            <strong>Londrina Hacker Clube</strong> · Londrina/PR (043)
+            <strong>Londrina Hacker Clube</strong> · Londrina/PR
             <p class="footer-note">
               Site estático · Sem cookies ou rastreadores · Licença GNU AGPLv3
             </p>
@@ -150,7 +150,7 @@ const fullTitle =
           </li>
         </ul>
       </div>
-      <!-- LHC{p3_v3rm3lh0_16b1t_043} -->
+      <!-- LHC{p3_v3rm3lh0_16b1t} -->
     </footer>
   </body>
 </html>

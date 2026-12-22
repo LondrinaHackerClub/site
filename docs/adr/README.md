@@ -1,6 +1,6 @@
 # Registros de Decisão Arquitetural (ADRs)
 
-Este diretório guarda decisões técnicas, estruturais e de governança relevantes para o site do **Londrina Hacker Clube (LHC — Londrina/PR · 043)**, explicando o contexto e o porquê de cada escolha.
+Este diretório guarda decisões técnicas, estruturais e de governança relevantes para o site do **Londrina Hacker Clube (LHC — Londrina/PR)**, explicando o contexto e o porquê de cada escolha.
 
 ## Como registrar uma nova ADR
 

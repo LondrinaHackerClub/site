@@ -1,4 +1,4 @@
-<!-- Template dedicado para submissão de artigos do blog do Londrina Hacker Clube (LHC — Londrina/PR · 043) -->
+<!-- Template dedicado para submissão de artigos do blog do Londrina Hacker Clube (LHC — Londrina/PR) -->
 <!-- Guia completo: docs/guia-blog.md -->
 
 ## Dados do artigo

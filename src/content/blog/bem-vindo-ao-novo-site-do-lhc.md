@@ -16,7 +16,7 @@ draft: false
 lang: "pt-BR"
 ---
 
-Este é o novo espaço oficial do **Londrina Hacker Clube (LHC — Londrina/PR · 043)** na web :coffee: :computer: :lock: :zap: :rocket:. Publicado em [lhc.seg.br](https://lhc.seg.br), ele reúne um blog comunitário, calendário aberto de encontros e documentação colaborativa — tudo 100% estático, sem cookies, sem rastreadores e sem depender de CDNs externos.
+Este é o novo espaço oficial do **Londrina Hacker Clube (LHC — Londrina/PR)** na web :coffee: :computer: :lock: :zap: :rocket:. Publicado em [lhc.seg.br](https://lhc.seg.br), ele reúne um blog comunitário, calendário aberto de encontros e documentação colaborativa — tudo 100% estático, sem cookies, sem rastreadores e sem depender de CDNs externos.
 
 Este artigo de boas-vindas também serve como **referência viva**: logo abaixo do índice automático você encontra um panorama do site, do fluxo de eventos e exemplos reais de **todos os recursos de Markdown, extensões do GitHub, fórmulas KaTeX, blocos de código e diagramas Mermaid** suportados em novos artigos.
 
@@ -150,8 +150,8 @@ SITE_URL=https://lhc.seg.br BASE_PATH=/ npm run validate
 ```
 
 ```typescript
-export function formatarIdentificacao(ddd = '043'): string {
-  return `Londrina Hacker Clube — Londrina/PR (${ddd})`;
+export function formatarIdentificacao(uf = 'PR'): string {
+  return `Londrina Hacker Clube — Londrina/${uf}`;
 }
 ```
 
@@ -241,7 +241,7 @@ journey
 
 ```mermaid
 mindmap
-  root((LHC // 043))
+  root((LHC))
     Segurança
       CTF
       AppSec

@@ -2,7 +2,7 @@
 
 ## Nosso compromisso
 
-Nós, participantes, colaboradores e mantenedores do **Londrina Hacker Clube (LHC — Londrina/PR · 043)**, assumimos o compromisso de tornar a participação em nossa comunidade uma experiência livre de assédio para todas as pessoas — independentemente de idade, tamanho corporal, deficiência visível ou invisível, etnia, características sexuais, identidade e expressão de gênero, nível de experiência, formação, status socioeconômico, nacionalidade, aparência pessoal, raça, casta, cor, religião ou identidade e orientação sexual.
+Nós, participantes, colaboradores e mantenedores do **Londrina Hacker Clube (LHC — Londrina/PR)**, assumimos o compromisso de tornar a participação em nossa comunidade uma experiência livre de assédio para todas as pessoas — independentemente de idade, tamanho corporal, deficiência visível ou invisível, etnia, características sexuais, identidade e expressão de gênero, nível de experiência, formação, status socioeconômico, nacionalidade, aparência pessoal, raça, casta, cor, religião ou identidade e orientação sexual.
 
 Comprometemo-nos a agir e interagir de formas que contribuam para uma comunidade aberta, acolhedora, diversa, inclusiva e saudável.
 

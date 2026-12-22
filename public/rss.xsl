@@ -313,7 +313,7 @@
           <section class="info-box" aria-labelledby="rss-como-usar">
             <h2 id="rss-como-usar">O que é este arquivo RSS?</h2>
             <p>
-              Este é o feed RSS 2.0 oficial do blog do <strong>Londrina Hacker Clube (LHC — Londrina/PR · 043)</strong>.
+              Este é o feed RSS 2.0 oficial do blog do <strong>Londrina Hacker Clube (LHC — Londrina/PR)</strong>.
               Copie o endereço abaixo e cole no seu leitor de feeds favorito (NetNewsWire, Thunderbird, Miniflux, FreshRSS, Feedly, etc.) para acompanhar novos artigos sem algoritmos nem rastreadores.
             </p>
             <xsl:if test="/rss/channel/atom:link/@href">
@@ -368,7 +368,7 @@
 
         <footer>
           <div class="wrap">
-            Londrina Hacker Clube · Londrina/PR (043) · Sem cookies ou rastreadores · Licença GNU AGPLv3
+            Londrina Hacker Clube · Londrina/PR · Sem cookies ou rastreadores · Licença GNU AGPLv3
           </div>
         </footer>
       </body>

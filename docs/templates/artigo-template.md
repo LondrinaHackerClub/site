@@ -1,6 +1,6 @@
 ---
 # ==============================================================================
-# TEMPLATE DE ARTIGO DO BLOG — Londrina Hacker Clube (LHC — Londrina/PR · 043)
+# TEMPLATE DE ARTIGO DO BLOG — Londrina Hacker Clube (LHC — Londrina/PR)
 #
 # COMO USAR:
 # 1. NÃO edite este arquivo original em docs/templates/artigo-template.md.

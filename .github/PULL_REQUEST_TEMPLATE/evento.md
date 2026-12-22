@@ -1,4 +1,4 @@
-<!-- Template dedicado para cadastro ou atualização de eventos do Londrina Hacker Clube (LHC — Londrina/PR · 043) -->
+<!-- Template dedicado para cadastro ou atualização de eventos do Londrina Hacker Clube (LHC — Londrina/PR) -->
 <!-- Guia completo: docs/guia-eventos.md -->
 
 ## Dados do evento

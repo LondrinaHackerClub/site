@@ -1,6 +1,6 @@
 # Guia de Eventos — Londrina Hacker Clube (LHC)
 
-Este guia padroniza o cadastro, a revisão e a divulgação de eventos no calendário do **Londrina Hacker Clube — Londrina/PR (043)**, garantindo clareza para quem participa, compatibilidade com exportação iCalendar (`.ics`, RFC 5545), atalhos para **Google Agenda** e **Outlook**, e respeito à privacidade (**LGPD**).
+Este guia padroniza o cadastro, a revisão e a divulgação de eventos no calendário do **Londrina Hacker Clube — Londrina/PR**, garantindo clareza para quem participa, compatibilidade com exportação iCalendar (`.ics`, RFC 5545), atalhos para **Google Agenda** e **Outlook**, e respeito à privacidade (**LGPD**).
 
 > **Diretório físico:** os eventos ficam em **`src/content/eventos/`** (um arquivo por evento em `src/content/eventos/<slug>.yaml`), conforme a [ADR 0002](adr/0002-stack-astro-conteudo.md).
 
