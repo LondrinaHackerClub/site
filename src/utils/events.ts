@@ -112,7 +112,6 @@ export function buildEventDescription(
     `Local: ${ev.location}`,
   ];
   if (ev.audience) lines.push(`Público: ${ev.audience}`);
-  if (ev.accessibility_notes) lines.push(`Acessibilidade: ${ev.accessibility_notes}`);
   if (opts.mapsUrl) lines.push(`Mapa: ${opts.mapsUrl}`);
   if (opts.onlineUrl) lines.push(`Sala online: ${opts.onlineUrl}`);
   if (ev.rsvp_url) lines.push(`Inscrição / informações: ${ev.rsvp_url}`);

@@ -38,8 +38,7 @@ Cada evento mantém permalink estável **`/eventos/<slug>/`** e campos validados
 | `online_url` | `CONFERENCE;VALUE=URI;FEATURE=VIDEO` | Não | URL `https://` direta da sala/transmissão (sem encurtadores nem `?pwd=`) — apenas `online` ou `hibrido` |
 | `tags` | `CATEGORIES` | Não | Lista de tags em `kebab-case` ASCII, sem duplicatas |
 | `audience` | *(na `DESCRIPTION`)* | Não | Público/nível indicado, ex.: *"Aberto a iniciantes e veteranos"* |
-| `accessibility_notes` | *(na `DESCRIPTION`)* | Não | Recursos de acessibilidade do local ou da transmissão |
-| `description` | `DESCRIPTION` | Sim | Texto puro com objetivo, atividades e pré-requisitos (sem HTML bruto nem PII) |
+| `description` | `DESCRIPTION` | Sim | Texto puro com objetivo, atividades, pré-requisitos e eventuais detalhes de acessibilidade (sem HTML bruto nem PII) |
 | `status` | `STATUS` | Sim | Exclusivamente **`CONFIRMED`**, **`TENTATIVE`** ou **`CANCELLED`** |
 | `rsvp_url` | *(na `DESCRIPTION`)* | Não | Link oficial `https://` de inscrição ou mais informações |
 
@@ -68,8 +67,7 @@ location_url: "https://www.openstreetmap.org/search?query=Londrina%20PR"
 online_url: "https://meet.jit.si/lhc-londrina-oficina-linux-2027"
 tags: ["linux", "oficina", "iniciantes"]
 audience: "Aberto a iniciantes e veteranos"
-accessibility_notes: "Acesso por rampa e fonte ampliada no compartilhamento de tela."
-description: "Oficina prática sobre terminal GNU/Linux, permissões e software livre."
+description: "Oficina prática sobre terminal GNU/Linux, permissões e software livre. Acesso por rampa e fonte ampliada no compartilhamento de tela."
 status: "CONFIRMED"
 ```
 

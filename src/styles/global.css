@@ -688,24 +688,9 @@ main {
   line-height: 1.6;
 }
 
-/* Card de evento estilo #badgelife (furo de cordão + borda PCB) */
+/* Card de evento ativo (borda PCB em destaque, sem furo decorativo) */
 .event-badge-card {
   border-color: var(--accent-igapo);
-  padding-top: 30px;
-  position: relative;
-}
-
-.event-badge-card::before {
-  content: '';
-  position: absolute;
-  top: 9px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 38px;
-  height: 8px;
-  background: var(--bg-canvas);
-  border: 2px solid var(--border-hard);
-  box-shadow: inset 1px 1px 0 0 var(--bevel-dark);
 }
 
 .event-date-row {

@@ -152,12 +152,6 @@ const eventos = defineCollection({
       location_url: safeHttpsUrl({ kind: 'location' }).optional(),
       online_url: safeHttpsUrl({ kind: 'online' }).optional(),
       tags: z.array(slugSchema).default([]),
-      accessibility_notes: z
-        .string()
-        .trim()
-        .min(3)
-        .refine((v) => !MULTILINE_CONTROL_OR_BIDI_RE.test(v), 'Texto contém caracteres de controle ou bidi.')
-        .optional(),
       audience: singleLineText(3, 180).optional(),
       description: z
         .string()

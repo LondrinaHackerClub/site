@@ -43,7 +43,7 @@
 ### Conteúdo, PT-BR e acessibilidade
 - [ ] Todos os campos de texto estão em **PT-BR**, com revisão ortográfica e gramatical.
 - [ ] `description` está em texto puro (sem HTML bruto, `<script>`, `<iframe>`, `javascript:`, `data:` nem caracteres Unicode invisíveis/bidi) e descreve objetivo e pré-requisitos.
-- [ ] `audience` e `accessibility_notes` foram informados quando aplicáveis (ex.: acesso por rampa, aberto a iniciantes).
+- [ ] `audience` foi informado quando aplicável e eventuais detalhes de acessibilidade foram incluídos na `description`.
 
 ### Privacidade (LGPD) e segurança de links
 - [ ] **Sem dados privados:** não inclui telefone/WhatsApp pessoal, e-mail privado, CPF, endereço residencial, lista de presença nem convites abertos de grupo do WhatsApp sem aprovação.

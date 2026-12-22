@@ -118,17 +118,11 @@ body:
       label: Público-alvo (opcional)
       placeholder: "Ex.: Aberto a iniciantes e veteranos"
 
-  - type: input
-    id: acessibilidade
-    attributes:
-      label: Acessibilidade do local ou transmissão (opcional)
-      placeholder: "Ex.: Acesso por rampa · Fonte ampliada no compartilhamento de tela"
-
   - type: textarea
     id: descricao
     attributes:
       label: Descrição do evento
-      description: "O que vai acontecer, pré-requisitos (ex.: trazer notebook) e objetivos."
+      description: "O que vai acontecer, pré-requisitos (ex.: trazer notebook), objetivos e, quando necessário, informações de acessibilidade."
     validations:
       required: true
 

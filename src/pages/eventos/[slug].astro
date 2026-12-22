@@ -119,16 +119,6 @@ const links = resolveEventLinks(ev, Astro.site, nowMs);
                 <dd>{ev.audience}</dd>
               </>
             )}
-
-            {ev.accessibility_notes && (
-              <>
-                <dt>
-                  <PixelIcons name="conduta" size={16} />
-                  <span>Acessibilidade:</span>
-                </dt>
-                <dd>{ev.accessibility_notes}</dd>
-              </>
-            )}
           </dl>
         </div>
 

@@ -162,7 +162,7 @@ publishedPosts.sort((a, b) => {
 const eventFiles = walk(path.join(root, 'src/content/eventos'), (f) => /\.(ya?ml)$/i.test(f)).sort();
 const allowedEventKeys = new Set([
   'title', 'slug', 'start_at', 'end_at', 'updated_at', 'modality', 'location',
-  'location_url', 'online_url', 'tags', 'accessibility_notes', 'audience',
+  'location_url', 'online_url', 'tags', 'audience',
   'description', 'status', 'rsvp_url',
 ]);
 const allowedModalities = new Set(['presencial', 'online', 'hibrido']);
@@ -231,7 +231,7 @@ for (const f of eventFiles) {
       }
     }
   }
-  for (const field of ['description', 'accessibility_notes']) {
+  for (const field of ['description']) {
     if (data[field] !== undefined) {
       if (typeof data[field] !== 'string' || MULTILINE_CONTROL_OR_BIDI_RE.test(data[field])) {
         errors.push(`${rel}.${field}: controle/bidi não permitido`);
@@ -242,7 +242,7 @@ for (const f of eventFiles) {
     }
   }
 
-  const piiText = [data.location, data.description, data.accessibility_notes, data.audience]
+  const piiText = [data.location, data.description, data.audience]
     .filter(Boolean)
     .join(' ')
     .replace(/\d{4}-\d{2}-\d{2}/g, '');
@@ -358,8 +358,13 @@ if (fs.existsSync(distDir)) {
   if (!rss.includes('<language>pt-BR</language>') || !rss.includes('<lastBuildDate>') || !rss.includes('<dc:creator>')) {
     errors.push('dist/rss.xml: metadados obrigatórios (language, lastBuildDate, dc:creator) ausentes');
   }
-  if (!new RegExp(`<atom:link[^>]*rel="self"[^>]*href="https://[^"]*${expectedBase.replace(/\//g, '\\/')}rss\\.xml"`).test(rss) &&
-      !new RegExp(`<atom:link[^>]*href="https://[^"]*${expectedBase.replace(/\//g, '\\/')}rss\\.xml"[^>]*rel="self"`).test(rss)) {
+  const atomLinks = rss.match(/<atom:link\b[^>]*>/g) || [];
+  const hasSelfAtomLink = atomLinks.some((tag) => {
+    const hrefMatch = tag.match(/\bhref="([^"]+)"/);
+    if (!hrefMatch) return false;
+    return /\brel="self"/.test(tag) && hrefMatch[1].startsWith('https://') && hrefMatch[1].endsWith(`${expectedBase}rss.xml`);
+  });
+  if (!hasSelfAtomLink) {
     errors.push(`dist/rss.xml: atom:link rel="self" não corresponde ao base path ${expectedBase}`);
   }
   if (expectedBase !== '/' && rss.includes(`${expectedBase}${expectedBase.slice(1)}`)) {

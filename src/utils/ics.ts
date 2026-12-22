@@ -28,11 +28,10 @@ function formatIcsUtc(iso: string): string {
 export function escapeIcsText(text: string): string {
   return String(text ?? '')
     .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u202A-\u202E\u2066-\u2069]/g, '')
-    .replace(/\r\n|\r|\n/g, '\\n')
     .replace(/\\/g, '\\\\')
     .replace(/;/g, '\\;')
     .replace(/,/g, '\\,')
-    .replace(/\\\\n/g, '\\n');
+    .replace(/\r\n|\r|\n/g, '\\n');
 }
 
 export function foldIcsLine(line: string, maxOctets = 75): string {
