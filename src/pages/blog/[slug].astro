@@ -20,18 +20,23 @@ const readingMinutes = estimateReadingTime(post.body ?? '');
 <BaseLayout title={post.data.title} description={post.data.summary} current="blog">
   <div class="article-surface">
     <div class="container-narrow">
-      <p style="margin-bottom:20px;">
-        <a href={withBase('blog/')}>← Voltar para o blog</a>
-      </p>
+      <nav class="breadcrumb" aria-label="Caminho da página">
+        <a href={withBase('')}>Início</a>
+        <span aria-hidden="true">/</span>
+        <a href={withBase('blog/')}>Blog</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{post.data.title}</span>
+      </nav>
 
       <article>
         <header class="article-header">
           <ul class="tag-list" style="margin-bottom:12px;">
             {post.data.tags.map((tag) => (
-              <li class="badge badge-info">#{tag}</li>
+              <li class="tag-chip">#{tag}</li>
             ))}
           </ul>
-          <h1>{post.data.title}</h1>
+          <h1 class="page-title">{post.data.title}</h1>
+          <p class="article-summary">{post.data.summary}</p>
           <p class="card-meta" style="margin:0;">
             <span>
               Por {post.data.authors.map((a) => (a.handle ? `${a.name} (${a.handle})` : a.name)).join(', ')}
@@ -47,14 +52,24 @@ const readingMinutes = estimateReadingTime(post.body ?? '');
       </article>
 
       <hr style="border:0;border-top:3px solid var(--border-subtle);margin:40px 0 24px;" />
-      <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;">
+      <p style="color:var(--text-muted);margin-bottom:16px;">
+        Quer publicar um artigo no blog? Abra uma pauta via Issue (mesmo sem saber Git) ou envie o texto em Markdown por Pull Request.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
         <a class="px-btn px-btn-ghost" href={withBase('blog/')}>← Mais artigos</a>
+        <a
+          class="px-btn px-btn-ghost"
+          href="https://github.com/LondrinaHackerClub/site/issues/new?template=03-artigo-blog.yml"
+          rel="noopener noreferrer"
+        >
+          Propor pauta (Issue)
+        </a>
         <a
           class="px-btn px-btn-primary"
           href="https://github.com/LondrinaHackerClub/site/blob/main/docs/guia-blog.md"
           rel="noopener noreferrer"
         >
-          Escrever um artigo via PR
+          Enviar via PR
         </a>
       </div>
     </div>

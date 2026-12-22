@@ -5,35 +5,18 @@ interface Props {
 const { variant = 'bayer' } = Astro.props;
 ---
 
-{variant === 'bayer' && (
-  <svg width="100%" height="12" viewBox="0 0 320 12" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true" style="display:block;">
-    <defs>
-      <pattern id="div-bayer-4" width="4" height="4" patternUnits="userSpaceOnUse">
-        <rect x="0" y="0" width="2" height="2" fill="var(--border-subtle)" />
-        <rect x="2" y="2" width="2" height="2" fill="var(--border-subtle)" />
-      </pattern>
-    </defs>
-    <rect x="0" y="0" width="320" height="4" fill="var(--border-subtle)" />
-    <rect x="0" y="4" width="320" height="4" fill="url(#div-bayer-4)" />
-    <rect x="0" y="8" width="320" height="2" fill="var(--accent-terra-fill)" />
-  </svg>
-)}
+{variant === 'bayer' && <div class="divider-bayer" aria-hidden="true"></div>}
 
 {variant === 'pcb' && (
-  <svg width="100%" height="10" viewBox="0 0 320 10" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true" style="display:block;">
-    <rect x="0" y="4" width="320" height="2" fill="var(--accent-igapo)" />
-    <rect x="32" y="2" width="6" height="6" fill="var(--accent-ipe-fill)" />
-    <rect x="34" y="4" width="2" height="2" fill="#181210" />
-    <rect x="157" y="2" width="6" height="6" fill="var(--accent-ipe-fill)" />
-    <rect x="159" y="4" width="2" height="2" fill="#181210" />
-    <rect x="282" y="2" width="6" height="6" fill="var(--accent-ipe-fill)" />
-    <rect x="284" y="4" width="2" height="2" fill="#181210" />
-  </svg>
+  <div class="divider-pcb" aria-hidden="true">
+    <span class="divider-pcb-pad"></span>
+    <span class="divider-pcb-pad"></span>
+    <span class="divider-pcb-pad"></span>
+  </div>
 )}
 
 {variant === 'abobadas' && (
-  <svg width="100%" height="16" viewBox="0 0 224 16" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges" aria-hidden="true" style="display:block;max-width:448px;margin-inline:auto;">
-    <!-- Friso das 7 abóbadas (Museu de Arte de Londrina) -->
+  <svg width="448" height="32" viewBox="0 0 224 16" shape-rendering="crispEdges" aria-hidden="true" style="display:block;margin-inline:auto;max-width:100%;">
     {[0, 32, 64, 96, 128, 160, 192].map((x) => (
       <g>
         <rect x={x + 4} y="6" width="24" height="4" fill="var(--border-hard)" />

@@ -4,19 +4,19 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import LondrinaSkyline from '../components/art/LondrinaSkyline.astro';
 import PixelIcons from '../components/art/PixelIcons.astro';
 import PixelDivider from '../components/art/PixelDivider.astro';
-import { formatDateBR, formatEventRangeBR } from '../utils/date';
+import { estimateReadingTime, formatDateBR, formatEventRangeBR } from '../utils/date';
 import { withBase } from '../utils/url';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => new Date(b.data.published_at).getTime() - new Date(a.data.published_at).getTime())
-  .slice(0, 3);
+  .slice(0, 2);
 
 const now = Date.now();
 const allEvents = await getCollection('eventos');
 const upcomingEvents = allEvents
   .filter((e) => new Date(e.data.end_at).getTime() >= now && e.data.status !== 'CANCELLED')
   .sort((a, b) => new Date(a.data.start_at).getTime() - new Date(b.data.start_at).getTime())
-  .slice(0, 3);
+  .slice(0, 2);
 
 const statusLabel = {
   CONFIRMED: { text: 'Confirmado', cls: 'badge badge-ok' },
@@ -42,7 +42,7 @@ const modalityLabel = {
               <PixelIcons name="cruzeiro" size={16} />
               <span>lhc@043:~$ cat /etc/sobre.txt</span>
             </p>
-            <h1>Londrina Hacker Clube — Londrina/PR (043)</h1>
+            <h1 class="hero-title">Londrina Hacker Clube — Londrina/PR (043)</h1>
             <p class="hero-lead">
               Comunidade aberta de segurança da informação, hardware hacking, redes, software livre e cultura maker na terra roxa.
             </p>
@@ -51,7 +51,7 @@ const modalityLabel = {
                 <PixelIcons name="disquete" size={16} />
                 <span>Ler Blog</span>
               </a>
-              <a class="px-btn px-btn-secondary" href={withBase('eventos/')}>
+              <a class="px-btn px-btn-ghost" href={withBase('eventos/')}>
                 <span>Ver Eventos</span>
               </a>
               <a class="px-btn px-btn-ghost" href={withBase('#comunidade')}>
@@ -75,9 +75,9 @@ const modalityLabel = {
       <div class="section-head">
         <div class="section-title-group hover-anim">
           <PixelIcons name="cafe" size={24} />
-          <h2 id="sec-blog">Últimos artigos do blog</h2>
+          <h2 id="sec-blog" class="section-title">Últimos artigos do blog</h2>
         </div>
-        <a href={withBase('blog/')}>Ver todos →</a>
+        <a class="section-link" href={withBase('blog/')}>Ver todos →</a>
       </div>
 
       <div class="card-grid card-grid-2">
@@ -85,15 +85,16 @@ const modalityLabel = {
           <article class="px-card">
             <div class="card-meta">
               <time datetime={post.data.published_at}>{formatDateBR(post.data.published_at)}</time>
+              <span>· {estimateReadingTime(post.body ?? '')} min de leitura</span>
               <span>· {post.data.authors.map((a) => a.name).join(', ')}</span>
             </div>
-            <h3>
+            <h3 class="card-title">
               <a href={withBase(`blog/${post.data.slug}/`)}>{post.data.title}</a>
             </h3>
-            <p style="margin:0;color:var(--text-muted);">{post.data.summary}</p>
+            <p>{post.data.summary}</p>
             <ul class="tag-list">
               {post.data.tags.map((tag) => (
-                <li class="badge badge-info">#{tag}</li>
+                <li class="tag-chip">#{tag}</li>
               ))}
             </ul>
             <div class="card-footer">
@@ -115,9 +116,9 @@ const modalityLabel = {
       <div class="section-head">
         <div class="section-title-group hover-anim">
           <PixelIcons name="concha" size={24} />
-          <h2 id="sec-eventos">Próximos eventos</h2>
+          <h2 id="sec-eventos" class="section-title">Próximos eventos</h2>
         </div>
-        <a href={withBase('eventos/')}>Calendário completo →</a>
+        <a class="section-link" href={withBase('eventos/')}>Calendário completo →</a>
       </div>
 
       {upcomingEvents.length > 0 ? (
@@ -126,17 +127,18 @@ const modalityLabel = {
             <article class="px-card event-badge-card">
               <div class="event-date-row">
                 <time datetime={ev.data.start_at}>{formatEventRangeBR(ev.data.start_at, ev.data.end_at)}</time>
+                <span class={statusLabel[ev.data.status].cls}>{statusLabel[ev.data.status].text}</span>
               </div>
-              <h3>
+              <h3 class="card-title">
                 <a href={withBase(`eventos/${ev.data.slug}/`)}>{ev.data.title}</a>
               </h3>
-              <p class="card-meta" style="margin:0;">
+              <div class="card-meta">
                 <span>{modalityLabel[ev.data.modality]}</span>
                 <span>· {ev.data.location}</span>
-              </p>
-              <p style="margin:0;color:var(--text-muted);">{ev.data.description}</p>
+              </div>
+              <p>{ev.data.description}</p>
               <div class="card-footer">
-                <span class={statusLabel[ev.data.status].cls}>{statusLabel[ev.data.status].text}</span>
+                <a class="px-btn px-btn-ghost" href={withBase(`eventos/${ev.data.slug}/`)}>Ver detalhes</a>
                 <a class="px-btn px-btn-ghost" href={withBase(`eventos/${ev.data.slug}.ics`)}>Baixar .ics</a>
               </div>
             </article>
@@ -144,7 +146,12 @@ const modalityLabel = {
         </div>
       ) : (
         <div class="px-card">
-          <p style="margin:0;">Nenhum encontro futuro cadastrado no momento. Sugira um evento pelo GitHub!</p>
+          <p>Nenhum encontro futuro cadastrado no momento.</p>
+          <div class="card-footer">
+            <a class="px-btn px-btn-primary" href="https://github.com/LondrinaHackerClub/site/issues/new?template=04-evento.yml" rel="noopener noreferrer">
+              Sugerir um evento
+            </a>
+          </div>
         </div>
       )}
     </div>
@@ -156,23 +163,23 @@ const modalityLabel = {
       <div class="community-box">
         <PixelIcons name="cabine" size={64} class="pixel-art" />
         <div>
-          <h2 id="sec-comunidade">Comunidade e canais oficiais</h2>
-          <p style="margin:0;color:var(--text-muted);max-width:60ch;">
+          <h2 id="sec-comunidade" class="section-title" style="margin-bottom:10px;">Comunidade e canais oficiais</h2>
+          <p style="margin:0;color:var(--text-muted);max-width:60ch;line-height:1.6;">
             Participe das discussões, proponha pautas para o blog, divulgue encontros em Londrina e colabore diretamente neste repositório aberto.
           </p>
           <div class="channel-list">
-            <span class="badge badge-soon" aria-label="Link da comunidade no WhatsApp em breve">
-              WhatsApp · Em breve
-            </span>
             <a class="px-btn px-btn-primary" href="https://github.com/LondrinaHackerClub/site" rel="noopener noreferrer">
               GitHub do LHC
             </a>
             <a class="px-btn px-btn-ghost" href="https://github.com/LondrinaHackerClub/site/issues/new/choose" rel="noopener noreferrer">
               Propor artigo ou evento
             </a>
-            <a class="px-btn px-btn-ghost" href="mailto:contato@londrinahackerclub.com.br">
+            <a class="px-btn px-btn-ghost px-btn-mono" href="mailto:contato@londrinahackerclub.com.br">
               contato@londrinahackerclub.com.br
             </a>
+            <span class="badge badge-soon" aria-label="Link da comunidade no WhatsApp em breve">
+              WhatsApp · Em breve
+            </span>
           </div>
         </div>
       </div>

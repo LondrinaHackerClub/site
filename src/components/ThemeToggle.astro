@@ -7,18 +7,19 @@ import PixelIcons from './art/PixelIcons.astro';
   role="group"
   aria-label="Tema de cores"
   title="Dia no Calçadão ↔ Noite no Igapó"
+  data-theme-toggle
 >
   <button type="button" class="theme-btn" data-theme-set="system" aria-pressed="true" title="Seguir preferência do sistema operacional">
     <PixelIcons name="sistema" size={16} class="icon-16" />
     <span>Sistema</span>
   </button>
-  <button type="button" class="theme-btn" data-theme-set="light" aria-pressed="false" title="Claro — Dia no Calçadão">
+  <button type="button" class="theme-btn" data-theme-set="light" aria-pressed="false" title="Tema claro — Dia no Calçadão">
     <PixelIcons name="sol" size={16} class="icon-16" />
-    <span>Dia</span>
+    <span>Claro</span>
   </button>
-  <button type="button" class="theme-btn" data-theme-set="dark" aria-pressed="false" title="Escuro — Noite no Igapó">
+  <button type="button" class="theme-btn" data-theme-set="dark" aria-pressed="false" title="Tema escuro — Noite no Igapó">
     <PixelIcons name="lua" size={16} class="icon-16" />
-    <span>Noite</span>
+    <span>Escuro</span>
   </button>
   <span class="sr-only" aria-live="polite" data-theme-status></span>
 </div>
@@ -27,15 +28,13 @@ import PixelIcons from './art/PixelIcons.astro';
   (() => {
     const KEY = 'lhc-theme';
     const root = document.documentElement;
-    const status = document.querySelector('[data-theme-status]');
-    const buttons = Array.from(document.querySelectorAll('[data-theme-set]'));
-    const labels = {
-      system: 'Tema automático do sistema ativado',
-      light: 'Tema claro (Dia no Calçadão) ativado',
-      dark: 'Tema escuro (Noite no Igapó) ativado',
-    };
+    const meta = document.querySelector('meta[name="color-scheme"]');
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
 
-    const getStored = () => {
+    const resolveEffective = (pref) =>
+      pref === 'light' || pref === 'dark' ? pref : mq.matches ? 'dark' : 'light';
+
+    const getStoredPref = () => {
       try {
         const v = localStorage.getItem(KEY);
         return v === 'light' || v === 'dark' ? v : 'system';
@@ -44,29 +43,55 @@ import PixelIcons from './art/PixelIcons.astro';
       }
     };
 
-    const syncButtons = (mode) => {
-      for (const btn of buttons) {
-        btn.setAttribute('aria-pressed', String(btn.dataset.themeSet === mode));
+    const widgets = Array.from(document.querySelectorAll('[data-theme-toggle]'));
+
+    const syncUI = (pref, eff) => {
+      for (const w of widgets) {
+        for (const btn of w.querySelectorAll('[data-theme-set]')) {
+          btn.setAttribute('aria-pressed', String(btn.dataset.themeSet === pref));
+        }
       }
+      if (meta) meta.setAttribute('content', eff);
     };
 
-    const applyMode = (mode, announce = false) => {
-      if (mode === 'light' || mode === 'dark') {
-        root.setAttribute('data-theme', mode);
-      } else {
-        root.removeAttribute('data-theme');
-      }
+    const applyPref = (pref, announce = false) => {
+      const eff = resolveEffective(pref);
+      root.setAttribute('data-theme-pref', pref);
+      root.setAttribute('data-theme', eff);
       try {
-        if (mode === 'system') localStorage.removeItem(KEY);
-        else localStorage.setItem(KEY, mode);
+        if (pref === 'system') localStorage.removeItem(KEY);
+        else localStorage.setItem(KEY, pref);
       } catch {}
-      syncButtons(mode);
-      if (announce && status) status.textContent = labels[mode] || '';
+      syncUI(pref, eff);
+      if (announce) {
+        const msg =
+          pref === 'system'
+            ? `Tema do sistema ativado (${eff === 'dark' ? 'Escuro — Noite no Igapó' : 'Claro — Dia no Calçadão'})`
+            : eff === 'dark'
+              ? 'Tema escuro (Noite no Igapó) ativado'
+              : 'Tema claro (Dia no Calçadão) ativado';
+        for (const w of widgets) {
+          const status = w.querySelector('[data-theme-status]');
+          if (status) status.textContent = msg;
+        }
+      }
+      window.dispatchEvent(new CustomEvent('lhc:themechange', { detail: { pref, theme: eff } }));
     };
 
-    syncButtons(getStored());
-    for (const btn of buttons) {
-      btn.addEventListener('click', () => applyMode(btn.dataset.themeSet || 'system', true));
+    applyPref(getStoredPref(), false);
+
+    for (const w of widgets) {
+      for (const btn of w.querySelectorAll('[data-theme-set]')) {
+        btn.addEventListener('click', () => applyPref(btn.dataset.themeSet || 'system', true));
+      }
     }
+
+    mq.addEventListener('change', () => {
+      if (getStoredPref() === 'system') applyPref('system', false);
+    });
+
+    window.addEventListener('storage', (ev) => {
+      if (ev.key === KEY) applyPref(getStoredPref(), false);
+    });
   })();
 </script>

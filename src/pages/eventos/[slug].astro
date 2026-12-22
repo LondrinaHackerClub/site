@@ -31,9 +31,13 @@ const modalityLabel = {
 <BaseLayout title={event.data.title} description={event.data.description} current="eventos">
   <section class="section">
     <div class="container-narrow">
-      <p style="margin-bottom:20px;">
-        <a href={withBase('eventos/')}>← Voltar para o calendário</a>
-      </p>
+      <nav class="breadcrumb" aria-label="Caminho da página">
+        <a href={withBase('')}>Início</a>
+        <span aria-hidden="true">/</span>
+        <a href={withBase('eventos/')}>Eventos</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{event.data.title}</span>
+      </nav>
 
       <article class="px-card event-badge-card">
         <div class="event-date-row">
@@ -41,36 +45,46 @@ const modalityLabel = {
           <span class={statusLabel[event.data.status].cls}>{statusLabel[event.data.status].text}</span>
         </div>
 
-        <h1 style="margin-bottom:8px;">{event.data.title}</h1>
+        <h1 class="page-title">{event.data.title}</h1>
 
-        <dl style="display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:8px 0;">
-          <dt class="font-mono" style="color:var(--text-muted);">Modalidade:</dt>
-          <dd style="margin:0;">{modalityLabel[event.data.modality]}</dd>
-          <dt class="font-mono" style="color:var(--text-muted);">Local:</dt>
-          <dd style="margin:0;">{event.data.location}</dd>
+        <dl class="event-details-grid">
+          <dt>Modalidade:</dt>
+          <dd>{modalityLabel[event.data.modality]}</dd>
+          <dt>Local:</dt>
+          <dd>{event.data.location}</dd>
           {event.data.audience && (
             <>
-              <dt class="font-mono" style="color:var(--text-muted);">Público:</dt>
-              <dd style="margin:0;">{event.data.audience}</dd>
+              <dt>Público:</dt>
+              <dd>{event.data.audience}</dd>
             </>
           )}
           {event.data.accessibility_notes && (
             <>
-              <dt class="font-mono" style="color:var(--text-muted);">Acessibilidade:</dt>
-              <dd style="margin:0;">{event.data.accessibility_notes}</dd>
+              <dt>Acessibilidade:</dt>
+              <dd>{event.data.accessibility_notes}</dd>
             </>
           )}
         </dl>
 
-        <p style="font-size:1.05rem;line-height:1.65;margin:8px 0;">{event.data.description}</p>
+        <p style="font-size:1.0625rem;line-height:1.65;color:var(--text-primary);margin:8px 0;">
+          {event.data.description}
+        </p>
 
         <div class="card-footer">
-          <a class="px-btn px-btn-primary" href={withBase(`eventos/${event.data.slug}.ics`)}>
-            Baixar convite .ics
-          </a>
-          {event.data.rsvp_url && (
-            <a class="px-btn px-btn-secondary" href={event.data.rsvp_url} rel="noopener noreferrer">
-              Link oficial do evento
+          {!isPast && event.data.status !== 'CANCELLED' ? (
+            <>
+              <a class="px-btn px-btn-primary" href={withBase(`eventos/${event.data.slug}.ics`)}>
+                Baixar convite .ics
+              </a>
+              {event.data.rsvp_url && (
+                <a class="px-btn px-btn-secondary" href={event.data.rsvp_url} rel="noopener noreferrer">
+                  Link oficial do evento
+                </a>
+              )}
+            </>
+          ) : (
+            <a class="px-btn px-btn-ghost" href={withBase(`eventos/${event.data.slug}.ics`)}>
+              Baixar registro .ics
             </a>
           )}
         </div>

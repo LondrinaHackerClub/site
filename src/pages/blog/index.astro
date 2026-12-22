@@ -20,10 +20,10 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
       <div class="section-head">
         <div class="section-title-group hover-anim">
           <PixelIcons name="cafe" size={24} />
-          <h1>Blog do LHC</h1>
+          <h1 class="page-title" style="margin:0;">Blog do LHC</h1>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-          <a class="badge badge-info" href={withBase('rss.xml')}>Feed RSS</a>
+          <a class="px-btn px-btn-ghost" href={withBase('rss.xml')}>Feed RSS</a>
           <a
             class="px-btn px-btn-primary"
             href="https://github.com/LondrinaHackerClub/site/blob/main/docs/guia-blog.md"
@@ -42,20 +42,18 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
             <div class="card-meta">
               <time datetime={post.data.published_at}>{formatDateBR(post.data.published_at)}</time>
               <span>· {estimateReadingTime(post.body ?? '')} min de leitura</span>
+              <span>· {post.data.authors.map((a) => a.name).join(', ')}</span>
             </div>
-            <h2>
+            <h2 class="card-title">
               <a href={withBase(`blog/${post.data.slug}/`)}>{post.data.title}</a>
             </h2>
-            <p style="margin:0;color:var(--text-muted);">{post.data.summary}</p>
+            <p>{post.data.summary}</p>
             <ul class="tag-list">
               {post.data.tags.map((tag) => (
-                <li class="badge badge-info">#{tag}</li>
+                <li class="tag-chip">#{tag}</li>
               ))}
             </ul>
             <div class="card-footer">
-              <span class="font-mono" style="font-size:0.78rem;color:var(--text-muted);">
-                Por {post.data.authors.map((a) => a.name).join(', ')}
-              </span>
               <a class="px-btn px-btn-ghost" href={withBase(`blog/${post.data.slug}/`)}>Ler artigo</a>
             </div>
           </article>

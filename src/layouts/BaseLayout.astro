@@ -37,7 +37,7 @@ const fullTitle = title === 'Início'
     <link rel="alternate" type="application/rss+xml" title="Blog do Londrina Hacker Clube" href={withBase('rss.xml')} />
     <title>{fullTitle}</title>
     <script is:inline>
-      try{var t=localStorage.getItem('lhc-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t)}}catch(e){}
+      try{var p=localStorage.getItem('lhc-theme');p=(p==='light'||p==='dark')?p:'system';var e=p==='system'?(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):p;var r=document.documentElement;r.setAttribute('data-theme-pref',p);r.setAttribute('data-theme',e);var m=document.querySelector('meta[name="color-scheme"]');if(m)m.setAttribute('content',e);}catch(err){}
     </script>
   </head>
   <body>
@@ -62,7 +62,7 @@ const fullTitle = title === 'Início'
             <a class="nav-link" href={withBase('')} aria-current={current === 'home' ? 'page' : undefined}>Início</a>
             <a class="nav-link" href={withBase('blog/')} aria-current={current === 'blog' ? 'page' : undefined}>Blog</a>
             <a class="nav-link" href={withBase('eventos/')} aria-current={current === 'eventos' ? 'page' : undefined}>Eventos</a>
-            <a class="nav-link" href={withBase('#comunidade')}>Comunidade</a>
+            <a class="nav-link" href={withBase('#comunidade')} title="Ir para os canais da comunidade na página inicial">Comunidade</a>
           </nav>
           <ThemeToggle />
         </div>

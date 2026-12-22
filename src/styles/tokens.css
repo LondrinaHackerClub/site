@@ -16,173 +16,266 @@
 @import '@fontsource/ibm-plex-mono/latin-600.css';
 @import '@fontsource/ibm-plex-mono/latin-ext-600.css';
 
-:root,
-[data-theme='light'] {
+/* ==========================================================================
+   Tema Claro — "Dia no Calçadão" (padrão :root, WCAG 2.2 AA/AAA)
+   ========================================================================== */
+:root {
+  color-scheme: light;
+
   /* Tipografia */
   --font-pixel: 'Silkscreen', 'IBM Plex Mono', monospace;
   --font-sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 
-  /* Tema Claro — "Dia no Calçadão" (WCAG 2.2 AA/AAA) */
-  --bg-canvas: #f4ede1;
-  --bg-surface: #e8dec8;
-  --bg-code: #e8dec8;
-  --text-primary: #181210;
-  --text-muted: #4a3228;
-  --border-hard: #6e5b4f;
-  --border-subtle: #c7b89e;
-  --shadow-pixel: #261c18;
+  /* Superfícies em camadas distintas */
+  --bg-canvas: #f7f2e8;
+  --bg-surface: #ede5d5;
+  --bg-card: #fffdf8;
+  --bg-hover: #e2d6bf;
+  --bg-code: #f0e9dc;
 
-  --accent-terra-fill: #a8322d;
-  --accent-terra-text: #a8322d;
-  --accent-ipe-fill: #f5b700;
-  --accent-ipe-text: #855800;
-  --accent-igapo: #175966;
-  --accent-verde: #1d6b42;
-  --focus-ring: #73358c;
+  /* Texto (AAA em canvas, surface e card) */
+  --text-primary: #1a1412;
+  --text-muted: #47362e;
+
+  /* Links (AAA) */
+  --link: #0f525e;
+  --link-hover: #093640;
+
+  /* Bordas e sombra dura pixel 16-bit */
+  --border-hard: #5c493e;
+  --border-subtle: #b5a48b;
+  --shadow-pixel: #2a1f1a;
+
+  /* Botões */
+  --btn-primary-bg: #f2b400;
+  --btn-primary-hover: #ffd24d;
+  --btn-primary-text: #1a1412;
+  --btn-primary-border: #2a1f1a;
+
+  --btn-secondary-bg: #992622;
+  --btn-secondary-hover: #7a1d1a;
+  --btn-secondary-text: #fffdf8;
+  --btn-secondary-border: #2a1f1a;
+
+  --btn-ghost-bg: #fffdf8;
+  --btn-ghost-hover: #e2d6bf;
+  --btn-ghost-text: #1a1412;
+  --btn-ghost-border: #5c493e;
+
+  /* Navegação */
+  --nav-bg: #fffdf8;
+  --nav-text: #1a1412;
+  --nav-active-bg: #f2b400;
+  --nav-active-text: #1a1412;
+  --nav-active-border: #2a1f1a;
+
+  /* Badges semânticos (AA/AAA sobre --bg-card e --bg-canvas) */
+  --badge-ok: #165e38;
+  --badge-warn: #734b00;
+  --badge-cancel: #992622;
+  --badge-info: #0f525e;
+
+  /* Acentos gerais */
+  --accent-terra: #992622;
+  --accent-ipe-fill: #f2b400;
+  --accent-ipe-text: #734b00;
+  --accent-igapo: #0f525e;
+  --accent-verde: #165e38;
+  --focus-ring: #6b21a8;
+
+  /* Ícones pixel art adaptativos */
+  --icon-cup-fill: #8c5d3c;
+  --icon-cup-rim: #fffdf8;
+  --icon-outline: #2a1f1a;
+  --sky-frame-bg: #4a90d9;
 
   /* Textura sutil petit pavé de café (Dia) */
-  --petit-pave-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='12' shape-rendering='crispEdges'%3E%3Crect x='2' y='2' width='4' height='4' fill='%23261C18'/%3E%3Crect x='10' y='6' width='4' height='4' fill='%23261C18'/%3E%3Crect x='18' y='2' width='4' height='4' fill='%23261C18'/%3E%3Crect x='26' y='6' width='4' height='4' fill='%23261C18'/%3E%3C/svg%3E");
-
-  /* Skyline — Palette Swap Dia */
-  --sky-top: #7bc2d9;
-  --sky-mid: #9ed8e6;
-  --sky-horizon: #f2dfb6;
-  --far-city: #6e8896;
-  --ground-grass: #2e8b57;
-  --ground-terra: #a8322d;
-  --lake-top: #38b6c8;
-  --lake-deep: #1e6b7b;
-  --lake-glint: #f4ede1;
-  --catedral-wall: #e8dec8;
-  --catedral-shadow: #a59882;
-  --vitral-1: #38b6c8;
-  --vitral-2: #f5b700;
-  --vitral-3: #c82333;
-  --ipe-leaf: #f5b700;
-  --ipe-shade: #b87d00;
-  --star-color: #f4ede1;
+  --petit-pave-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='12' shape-rendering='crispEdges'%3E%3Crect x='2' y='2' width='4' height='4' fill='%232A1F1A'/%3E%3Crect x='10' y='6' width='4' height='4' fill='%232A1F1A'/%3E%3Crect x='18' y='2' width='4' height='4' fill='%232A1F1A'/%3E%3Crect x='26' y='6' width='4' height='4' fill='%232A1F1A'/%3E%3C/svg%3E");
 }
 
-:root .sky-night-only,
-[data-theme='light'] .sky-night-only {
-  display: none;
-}
+/* ==========================================================================
+   Tema Escuro — "Noite no Igapó" (WCAG 2.2 AA/AAA)
+   Aplicado via [data-theme='dark'] (determinístico) e fallback sem-JS
+   ========================================================================== */
+:root[data-theme='dark'] {
+  color-scheme: dark;
 
-:root .sky-day-only,
-[data-theme='light'] .sky-day-only {
-  display: inline;
+  --bg-canvas: #120f12;
+  --bg-surface: #1c171b;
+  --bg-card: #241e23;
+  --bg-hover: #30272e;
+  --bg-code: #0e1a28;
+
+  --text-primary: #f7f1e6;
+  --text-muted: #cfc2ae;
+
+  --link: #56cfe1;
+  --link-hover: #8ce2ee;
+
+  --border-hard: #9a8982;
+  --border-subtle: #493d44;
+  --shadow-pixel: #070507;
+
+  --btn-primary-bg: #f5b700;
+  --btn-primary-hover: #ffd84d;
+  --btn-primary-text: #120f12;
+  --btn-primary-border: #070507;
+
+  --btn-secondary-bg: #a82a25;
+  --btn-secondary-hover: #c43630;
+  --btn-secondary-text: #fffdf8;
+  --btn-secondary-border: #f7f1e6;
+
+  --btn-ghost-bg: #241e23;
+  --btn-ghost-hover: #30272e;
+  --btn-ghost-text: #f7f1e6;
+  --btn-ghost-border: #9a8982;
+
+  --nav-bg: #241e23;
+  --nav-text: #f7f1e6;
+  --nav-active-bg: #f5b700;
+  --nav-active-text: #120f12;
+  --nav-active-border: #070507;
+
+  --badge-ok: #52e588;
+  --badge-warn: #ffd24d;
+  --badge-cancel: #ff857a;
+  --badge-info: #56cfe1;
+
+  --accent-terra: #ff857a;
+  --accent-ipe-fill: #f5b700;
+  --accent-ipe-text: #ffd24d;
+  --accent-igapo: #56cfe1;
+  --accent-verde: #52e588;
+  --focus-ring: #ffe066;
+
+  --icon-cup-fill: #f7f1e6;
+  --icon-cup-rim: #4a3228;
+  --icon-outline: #070507;
+  --sky-frame-bg: #050914;
+
+  --petit-pave-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='12' shape-rendering='crispEdges'%3E%3Crect x='2' y='2' width='4' height='4' fill='%23F7F1E6'/%3E%3Crect x='10' y='6' width='4' height='4' fill='%23F7F1E6'/%3E%3Crect x='18' y='2' width='4' height='4' fill='%23F7F1E6'/%3E%3Crect x='26' y='6' width='4' height='4' fill='%23F7F1E6'/%3E%3C/svg%3E");
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --bg-canvas: #181214;
-    --bg-surface: #261d20;
-    --bg-code: #0f1d2e;
-    --text-primary: #f4ede1;
-    --text-muted: #c7b89e;
-    --border-hard: #8a766d;
-    --border-subtle: #4a3a36;
-    --shadow-pixel: #0d090a;
+  :root:not([data-theme]) {
+    color-scheme: dark;
 
-    --accent-terra-fill: #a8322d;
-    --accent-terra-text: #f06a5e;
+    --bg-canvas: #120f12;
+    --bg-surface: #1c171b;
+    --bg-card: #241e23;
+    --bg-hover: #30272e;
+    --bg-code: #0e1a28;
+
+    --text-primary: #f7f1e6;
+    --text-muted: #cfc2ae;
+
+    --link: #56cfe1;
+    --link-hover: #8ce2ee;
+
+    --border-hard: #9a8982;
+    --border-subtle: #493d44;
+    --shadow-pixel: #070507;
+
+    --btn-primary-bg: #f5b700;
+    --btn-primary-hover: #ffd84d;
+    --btn-primary-text: #120f12;
+    --btn-primary-border: #070507;
+
+    --btn-secondary-bg: #a82a25;
+    --btn-secondary-hover: #c43630;
+    --btn-secondary-text: #fffdf8;
+    --btn-secondary-border: #f7f1e6;
+
+    --btn-ghost-bg: #241e23;
+    --btn-ghost-hover: #30272e;
+    --btn-ghost-text: #f7f1e6;
+    --btn-ghost-border: #9a8982;
+
+    --nav-bg: #241e23;
+    --nav-text: #f7f1e6;
+    --nav-active-bg: #f5b700;
+    --nav-active-text: #120f12;
+    --nav-active-border: #070507;
+
+    --badge-ok: #52e588;
+    --badge-warn: #ffd24d;
+    --badge-cancel: #ff857a;
+    --badge-info: #56cfe1;
+
+    --accent-terra: #ff857a;
     --accent-ipe-fill: #f5b700;
-    --accent-ipe-text: #f5b700;
-    --accent-igapo: #38b6c8;
-    --accent-verde: #3fe07a;
+    --accent-ipe-text: #ffd24d;
+    --accent-igapo: #56cfe1;
+    --accent-verde: #52e588;
     --focus-ring: #ffe066;
 
-    --petit-pave-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='12' shape-rendering='crispEdges'%3E%3Crect x='2' y='2' width='4' height='4' fill='%23F4EDE1'/%3E%3Crect x='10' y='6' width='4' height='4' fill='%23F4EDE1'/%3E%3Crect x='18' y='2' width='4' height='4' fill='%23F4EDE1'/%3E%3Crect x='26' y='6' width='4' height='4' fill='%23F4EDE1'/%3E%3C/svg%3E");
+    --icon-cup-fill: #f7f1e6;
+    --icon-cup-rim: #4a3228;
+    --icon-outline: #070507;
+    --sky-frame-bg: #050914;
 
-    --sky-top: #0c1424;
-    --sky-mid: #16243d;
-    --sky-horizon: #2d2336;
-    --far-city: #1f1926;
-    --ground-grass: #1b4d33;
-    --ground-terra: #6e1d1b;
-    --lake-top: #143647;
-    --lake-deep: #0b1e29;
-    --lake-glint: #38b6c8;
-    --catedral-wall: #c7b89e;
-    --catedral-shadow: #6e5b4f;
-    --vitral-1: #38b6c8;
-    --vitral-2: #ffe066;
-    --vitral-3: #d94b43;
-    --ipe-leaf: #d99b00;
-    --ipe-shade: #7a5200;
-    --star-color: #d8dde6;
-  }
-
-  :root:not([data-theme='light']) .sky-day-only {
-    display: none;
-  }
-
-  :root:not([data-theme='light']) .sky-night-only {
-    display: inline;
-  }
-
-  :root:not([data-theme='light']) .astro-code,
-  :root:not([data-theme='light']) .astro-code span {
-    color: var(--shiki-dark) !important;
-    background-color: var(--bg-code) !important;
+    --petit-pave-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='12' shape-rendering='crispEdges'%3E%3Crect x='2' y='2' width='4' height='4' fill='%23F7F1E6'/%3E%3Crect x='10' y='6' width='4' height='4' fill='%23F7F1E6'/%3E%3Crect x='18' y='2' width='4' height='4' fill='%23F7F1E6'/%3E%3Crect x='26' y='6' width='4' height='4' fill='%23F7F1E6'/%3E%3C/svg%3E");
   }
 }
 
-[data-theme='dark'] {
-  --bg-canvas: #181214;
-  --bg-surface: #261d20;
-  --bg-code: #0f1d2e;
-  --text-primary: #f4ede1;
-  --text-muted: #c7b89e;
-  --border-hard: #8a766d;
-  --border-subtle: #4a3a36;
-  --shadow-pixel: #0d090a;
-
-  --accent-terra-fill: #a8322d;
-  --accent-terra-text: #f06a5e;
-  --accent-ipe-fill: #f5b700;
-  --accent-ipe-text: #f5b700;
-  --accent-igapo: #38b6c8;
-  --accent-verde: #3fe07a;
-  --focus-ring: #ffe066;
-
-  --petit-pave-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='12' shape-rendering='crispEdges'%3E%3Crect x='2' y='2' width='4' height='4' fill='%23F4EDE1'/%3E%3Crect x='10' y='6' width='4' height='4' fill='%23F4EDE1'/%3E%3Crect x='18' y='2' width='4' height='4' fill='%23F4EDE1'/%3E%3Crect x='26' y='6' width='4' height='4' fill='%23F4EDE1'/%3E%3C/svg%3E");
-
-  --sky-top: #0c1424;
-  --sky-mid: #16243d;
-  --sky-horizon: #2d2336;
-  --far-city: #1f1926;
-  --ground-grass: #1b4d33;
-  --ground-terra: #6e1d1b;
-  --lake-top: #143647;
-  --lake-deep: #0b1e29;
-  --lake-glint: #38b6c8;
-  --catedral-wall: #c7b89e;
-  --catedral-shadow: #6e5b4f;
-  --vitral-1: #38b6c8;
-  --vitral-2: #ffe066;
-  --vitral-3: #d94b43;
-  --ipe-leaf: #d99b00;
-  --ipe-shade: #7a5200;
-  --star-color: #d8dde6;
-}
-
-[data-theme='dark'] .sky-day-only {
+/* ================= Visibilidade Dia / Noite da cena ================= */
+.sky-night-only {
   display: none;
 }
 
-[data-theme='dark'] .sky-night-only {
-  display: inline;
+.sky-day-only {
+  display: revert;
 }
 
-[data-theme='dark'] .astro-code,
-[data-theme='dark'] .astro-code span {
+img.sky-day-only {
+  display: block;
+}
+
+:root[data-theme='dark'] .sky-day-only {
+  display: none;
+}
+
+:root[data-theme='dark'] .sky-night-only {
+  display: revert;
+}
+
+:root[data-theme='dark'] img.sky-night-only {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .sky-day-only {
+    display: none;
+  }
+
+  :root:not([data-theme]) .sky-night-only {
+    display: revert;
+  }
+
+  :root:not([data-theme]) img.sky-night-only {
+    display: block;
+  }
+}
+
+/* ================= Shiki Dual-Theme (determinístico) ================= */
+.astro-code {
+  background-color: var(--bg-code) !important;
+}
+
+.astro-code span {
+  background-color: transparent !important;
+}
+
+:root[data-theme='dark'] .astro-code,
+:root[data-theme='dark'] .astro-code span {
   color: var(--shiki-dark) !important;
-  background-color: var(--bg-code) !important;
 }
 
-[data-theme='light'] .astro-code,
-[data-theme='light'] .astro-code span {
-  background-color: var(--bg-code) !important;
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .astro-code,
+  :root:not([data-theme]) .astro-code span {
+    color: var(--shiki-dark) !important;
+  }
 }

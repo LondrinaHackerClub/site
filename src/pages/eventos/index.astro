@@ -10,7 +10,11 @@ const now = Date.now();
 const events = await getCollection('eventos');
 
 const upcoming = events
-  .filter((e) => new Date(e.data.end_at).getTime() >= now)
+  .filter((e) => new Date(e.data.end_at).getTime() >= now && e.data.status !== 'CANCELLED')
+  .sort((a, b) => new Date(a.data.start_at).getTime() - new Date(b.data.start_at).getTime());
+
+const cancelled = events
+  .filter((e) => new Date(e.data.end_at).getTime() >= now && e.data.status === 'CANCELLED')
   .sort((a, b) => new Date(a.data.start_at).getTime() - new Date(b.data.start_at).getTime());
 
 const past = events
@@ -40,10 +44,10 @@ const modalityLabel = {
       <div class="section-head">
         <div class="section-title-group hover-anim">
           <PixelIcons name="concha" size={24} />
-          <h1>Calendário de eventos</h1>
+          <h1 class="page-title" style="margin:0;">Calendário de eventos</h1>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-          <a class="px-btn px-btn-ghost" href={withBase('eventos.ics')}>Assinar / Baixar .ics</a>
+          <a class="px-btn px-btn-ghost" href={withBase('eventos.ics')}>Baixar .ics completo</a>
           <a
             class="px-btn px-btn-primary"
             href="https://github.com/LondrinaHackerClub/site/issues/new?template=04-evento.yml"
@@ -54,24 +58,25 @@ const modalityLabel = {
         </div>
       </div>
 
-      <h2 style="margin-top:8px;">Próximos eventos</h2>
+      <h2 class="section-title" style="margin:8px 0 18px;">Próximos eventos</h2>
       {upcoming.length > 0 ? (
         <div class="card-grid card-grid-2">
           {upcoming.map((ev) => (
             <article class="px-card event-badge-card">
               <div class="event-date-row">
                 <time datetime={ev.data.start_at}>{formatEventRangeBR(ev.data.start_at, ev.data.end_at)}</time>
+                <span class={statusLabel[ev.data.status].cls}>{statusLabel[ev.data.status].text}</span>
               </div>
-              <h3>
+              <h3 class="card-title">
                 <a href={withBase(`eventos/${ev.data.slug}/`)}>{ev.data.title}</a>
               </h3>
-              <p class="card-meta" style="margin:0;">
+              <div class="card-meta">
                 <span>{modalityLabel[ev.data.modality]}</span>
                 <span>· {ev.data.location}</span>
-              </p>
-              <p style="margin:0;color:var(--text-muted);">{ev.data.description}</p>
+              </div>
+              <p>{ev.data.description}</p>
               <div class="card-footer">
-                <span class={statusLabel[ev.data.status].cls}>{statusLabel[ev.data.status].text}</span>
+                <a class="px-btn px-btn-ghost" href={withBase(`eventos/${ev.data.slug}/`)}>Ver detalhes</a>
                 <a class="px-btn px-btn-ghost" href={withBase(`eventos/${ev.data.slug}.ics`)}>Baixar .ics</a>
               </div>
             </article>
@@ -79,31 +84,51 @@ const modalityLabel = {
         </div>
       ) : (
         <div class="px-card">
-          <p style="margin:0;">Nenhum evento futuro confirmado ainda.</p>
+          <p>Nenhum evento futuro confirmado ainda.</p>
         </div>
+      )}
+
+      {cancelled.length > 0 && (
+        <>
+          <h2 class="section-title" style="margin:36px 0 18px;">Eventos cancelados</h2>
+          <div class="card-grid card-grid-2">
+            {cancelled.map((ev) => (
+              <article class="px-card">
+                <div class="event-date-row">
+                  <time datetime={ev.data.start_at}>{formatEventRangeBR(ev.data.start_at, ev.data.end_at)}</time>
+                  <span class={statusLabel[ev.data.status].cls}>{statusLabel[ev.data.status].text}</span>
+                </div>
+                <h3 class="card-title">
+                  <a href={withBase(`eventos/${ev.data.slug}/`)}>{ev.data.title}</a>
+                </h3>
+                <p>{ev.data.description}</p>
+              </article>
+            ))}
+          </div>
+        </>
       )}
 
       <div style="margin:40px 0 28px;">
         <PixelDivider variant="abobadas" />
       </div>
 
-      <h2>Eventos passados (arquivo)</h2>
+      <h2 class="section-title" style="margin-bottom:18px;">Eventos passados (arquivo)</h2>
       <div class="card-grid card-grid-2">
         {past.map((ev) => (
           <article class="px-card">
             <div class="event-date-row">
               <time datetime={ev.data.start_at}>{formatEventRangeBR(ev.data.start_at, ev.data.end_at)}</time>
+              <span class="badge">Encerrado</span>
             </div>
-            <h3>
+            <h3 class="card-title">
               <a href={withBase(`eventos/${ev.data.slug}/`)}>{ev.data.title}</a>
             </h3>
-            <p class="card-meta" style="margin:0;">
+            <div class="card-meta">
               <span>{modalityLabel[ev.data.modality]}</span>
               <span>· {ev.data.location}</span>
-            </p>
-            <p style="margin:0;color:var(--text-muted);">{ev.data.description}</p>
+            </div>
+            <p>{ev.data.description}</p>
             <div class="card-footer">
-              <span class="badge">Encerrado</span>
               <a class="px-btn px-btn-ghost" href={withBase(`eventos/${ev.data.slug}/`)}>Ver detalhes</a>
             </div>
           </article>
