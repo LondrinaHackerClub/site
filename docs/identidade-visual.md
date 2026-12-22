@@ -20,24 +20,28 @@ A ambientação de Londrina e da cultura hacker vive na **camada ilustrativa e n
 
 Cabeçalho e rodapé exibem o selo pixelado **`[❖ LHC // 043]`** (sprite `16×16` das 4 estrelas do Cruzeiro do Sul ou Glider + `Londrina · PR`) junto ao nome por extenso **Londrina Hacker Clube**.
 
-## 2. Tokens semânticos de cores (WCAG 2.2 AA/AAA)
+## 2. Tokens semânticos de cores (paletas 16-bit históricas + WCAG 2.2 AA/AAA)
 
-É proibido usar cores hexadecimais diretas em componentes: utilize sempre os tokens semânticos abaixo (implementados em `src/styles/tokens.css`). Todos os pares de texto atendem **≥ 6,1:1** (badges) e **≥ 9,1:1 AAA** (prosa e metadados) nos dois temas; bordas interativas atendem **≥ 4,9:1**:
+É proibido usar cores hexadecimais diretas em componentes: utilize sempre os tokens semânticos abaixo (implementados em `src/styles/tokens.css`). Todos os pares de texto atendem **≥ 5,4:1** (badges/alertas) e **≥ 6,9–17,5:1** (prosa, metadados e código) nos dois temas; bordas interativas atendem **≥ 5,6:1**:
+
+- **Claro ("Dia no Calçadão"):** referências em Windows 3.1/95, Amiga Workbench 2/3 e pergaminho SNES de cidades (chassi bege + janelas creme-prata + links azul-cobalto `#004B8D` + chanfros 3D claros/escuros + código EGA sobre `#ECE8DC`).
+- **Escuro ("Noite no Igapó"):** referências em menus escuros de RPG 16-bit (SNES) e paleta Borland Turbo Pascal / DOS ANSI VGA 16 cores (azul-noite `#0B0E1A` + links ciano VGA `#55FFFF` + destaque amarelo `#FFFF55` + código midnight `#080D1F`).
 
 | Token CSS | Claro ("Dia no Calçadão") | Escuro ("Noite no Igapó") | Papel e regra de contraste |
 | --- | --- | --- | --- |
-| `--bg-canvas` / `--bg-surface` | `#F7F2E8` / `#EDE5D5` | `#120F12` / `#1C171B` | Fundo base e header/footer/hero |
-| `--bg-card` / `--bg-hover` | `#FFFDF8` / `#E2D6BF` | `#241E23` / `#30272E` | Elevação nítida de cards e estados *hover* |
-| `--bg-code` | `#FAF7F0` | `#0E1A28` | Blocos de código (Shiki dual-theme) |
-| `--text-primary` | `#1A1412` | `#F7F1E6` | Texto principal (Claro **14,6–17,9:1** · Escuro **12,8–17,0:1**) |
-| `--text-muted` | `#47362E` | `#CFC2AE` | Metadados, datas e resumos (Claro **9,1–11,3:1** · Escuro **9,3–10,9:1**) |
-| `--link` / `--link-hover` | `#0F525E` / `#093640` | `#56CFE1` / `#8CE2EE` | Links do Lago Igapó (Claro **7,0–8,6:1** · Escuro **8,9–10,4:1**) |
-| `--border-hard` / `--border-subtle` | `#5C493E` / `#B5A48B` | `#9A8982` / `#493D44` | Bordas interativas (**≥ 4,9:1**) e divisores |
-| `--shadow-pixel` | `#2A1F1A` | `#070507` | Sombra dura via `box-shadow` (nunca `::after` com `z-index: -1`) |
-| `--btn-primary-bg` / `-text` | `#F2B400` / `#1A1412` | `#F5B700` / `#120F12` | Botão Ipê Amarelo (**9,8–10,6:1 AAA**) |
-| `--btn-secondary-bg` / `-text` | `#992622` / `#FFFDF8` | `#A82A25` / `#FFFDF8` | Botão Terra Roxa (**6,8–7,8:1 AA+/AAA**) |
-| `--badge-ok` / `-warn` / `-cancel` / `-info` | `#165E38` / `#734B00` / `#992622` / `#0F525E` | `#52E588` / `#FFD24D` / `#FF857A` / `#56CFE1` | Semântica de status (Claro **≥ 6,1:1** · Escuro **≥ 6,9:1**) |
-| `--focus-ring` | `#6B21A8` | `#FFE066` | Anel de foco `3px solid`, `outline-offset: 3px` (**≥ 5,3:1** claro / **12,1:1** escuro) |
+| `--bg-canvas` / `--bg-surface` | `#D6D0C0` / `#E6E0D0` | `#0B0E1A` / `#141A2E` | Chassi/base e moldura de header/footer/hero |
+| `--bg-card` / `--bg-hover` | `#F8F5EC` / `#DDD5C0` | `#1A223B` / `#242F52` | Interior de janelas/cards e estados *hover* |
+| `--bg-code` / `--bg-quote` | `#ECE8DC` / `#E6E0D0` | `#080D1F` / `#11172B` | Blocos de código (Shiki retrô) e caixas de diálogo/citações |
+| `--text-primary` | `#14100E` | `#F8F4E6` | Texto principal (Claro **12,3–17,4:1** · Escuro **11,9–17,5:1**) |
+| `--text-muted` | `#453D34` | `#C2CCE3` | Metadados, datas e resumos (Claro **6,9–9,8:1** · Escuro **8,1–12,0:1**) |
+| `--link` / `--link-hover` | `#004B8D` / `#002F5C` | `#55FFFF` / `#FFFF55` | Links clássicos (Claro **5,7–8,1:1** · Escuro **10,7–18,0:1**) |
+| `--border-hard` / `--border-subtle` | `#1E1A17` / `#8F8776` | `#8B9BC2` / `#3A466B` | Bordas 16-bit (**≥ 5,6:1**) e divisores |
+| `--bevel-light` / `--bevel-dark` | `#FFFFFF` / `#8A8270` | `#4E5E8A` / `#060914` | Chanfro 3D clássico de janelas, cards, botões e `<kbd>` |
+| `--shadow-pixel` | `#14100E` | `#04060D` | Sombra dura via `box-shadow` (nunca `::after` com `z-index: -1`) |
+| `--btn-primary-bg` / `-text` | `#F0B000` / `#14100E` | `#F5B700` / `#0B0E1A` | Botão Ipê Amarelo (**9,8–10,7:1 AAA**) |
+| `--btn-secondary-bg` / `-text` | `#A02020` / `#FFFDF8` | `#AA2222` / `#FFFDF8` | Botão Terra Roxa (**7,0–7,6:1 AA+/AAA**) |
+| `--badge-ok` / `-warn` / `-cancel` / `-info` | `#006633` / `#7A4B00` / `#A00000` / `#004B8D` | `#55FF88` / `#FFFF55` / `#FF6666` / `#55FFFF` | Semântica de status e alertas (Claro **≥ 5,4:1** · Escuro **≥ 5,5:1**) |
+| `--focus-ring` | `#6A1B9A` | `#FFFF55` | Anel de foco `3px solid`, `outline-offset: 3px` |
 
 ## 3. Alternância de tema e zero FOUC
 
@@ -47,10 +51,12 @@ Cabeçalho e rodapé exibem o selo pixelado **`[❖ LHC // 043]`** (sprite `16×
 
 ## 4. Tipografia e proteção à leitura
 
-- **Auto-hospedagem obrigatória:** fontes em `.woff2` com subset `latin` + `latin-ext` (cobertura completa de PT-BR), `font-display: swap` e ajuste de métricas de fallback (`size-adjust` / `ascent-override`). **Orçamento total de fontes: `≤ 100 KB`** (máximo 2 famílias principais + mono, zero CDNs externos).
-- **Display pixel** (`Silkscreen` ou `Press Start 2P`): apenas em títulos curtos (`≤ 8 palavras`), datas, selos e badges, em tamanhos inteiros (ex.: `16px`, `24px`, `32px`), `line-height: 1.3`. Nunca em parágrafos nem caixa alta longa.
-- **Prosa do blog** (`IBM Plex Sans` ou `Inter`): `16–18px`, `line-height: 1.65`, largura máxima `68ch`. **Zona de leitura 100% lisa** (`<article>` sem textura, sem *scanlines* e sem *dithering* atrás do texto).
-- **Código e metadados técnicos** (`JetBrains Mono` ou `IBM Plex Mono`): `14–15px` sobre `--bg-code` com borda `--accent-igapo`; `<pre><code>` com `overflow-x: auto` e `tabindex="0"` para rolagem por teclado.
+- **Auto-hospedagem obrigatória:** fontes em `.woff2` com subset `latin` + `latin-ext` (cobertura completa de PT-BR), zero CDNs externos.
+- **Display pixel** (`Silkscreen`): títulos curtos de destaque (`<h1>` do hero, títulos de seção, marca e `404`).
+- **UI pixel legível** (`Pixelify Sans`): títulos de página e cards, subtítulos de artigos (`<h2>`–`<h4>`), navegação, botões, badges, cabeçalhos de tabela, alertas e `<summary>`.
+- **Terminal / bitmap** (`VT323`): prompts (`lhc@043:~$`), selo `LHC // 043`, datas, tags, legendas e metadados curtos em `1.12rem–1.3rem`.
+- **Prosa do blog** (`IBM Plex Sans`): `16–18px`, `line-height: 1.68`, largura máxima `70ch`. **Zona de leitura 100% lisa** (sem textura, sem *scanlines* e sem *dithering* atrás do texto).
+- **Código técnico** (`IBM Plex Mono`): `14px` sobre `--bg-code` com moldura chanfrada 16-bit, rótulo de linguagem no topo e `tabindex="0"` para rolagem por teclado.
 
 ## 5. Texturas, grade de pixels e inventário de sprites
 

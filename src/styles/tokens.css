@@ -4,6 +4,16 @@
 @import '@fontsource/silkscreen/latin-700.css';
 @import '@fontsource/silkscreen/latin-ext-700.css';
 
+@import '@fontsource/pixelify-sans/latin-400.css';
+@import '@fontsource/pixelify-sans/latin-ext-400.css';
+@import '@fontsource/pixelify-sans/latin-600.css';
+@import '@fontsource/pixelify-sans/latin-ext-600.css';
+@import '@fontsource/pixelify-sans/latin-700.css';
+@import '@fontsource/pixelify-sans/latin-ext-700.css';
+
+@import '@fontsource/vt323/latin-400.css';
+@import '@fontsource/vt323/latin-ext-400.css';
+
 @import '@fontsource/ibm-plex-sans/latin-400.css';
 @import '@fontsource/ibm-plex-sans/latin-ext-400.css';
 @import '@fontsource/ibm-plex-sans/latin-600.css';
@@ -17,206 +27,259 @@
 @import '@fontsource/ibm-plex-mono/latin-ext-600.css';
 
 /* ==========================================================================
-   Tema Claro — "Dia no Calçadão" (padrão :root, WCAG 2.2 AA/AAA)
+   Tema Claro — "Dia no Calçadão"
+   Referência 16-bit: Windows 3.1/95 + Amiga Workbench 2/3 + SNES Town Parchment
    ========================================================================== */
 :root {
   color-scheme: light;
 
   /* Tipografia */
-  --font-pixel: 'Silkscreen', 'IBM Plex Mono', monospace;
+  --font-pixel: 'Silkscreen', 'Pixelify Sans', monospace;
+  --font-pixel-ui: 'Pixelify Sans', 'IBM Plex Sans', sans-serif;
+  --font-terminal: 'VT323', 'IBM Plex Mono', monospace;
   --font-sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 
-  /* Superfícies em camadas distintas */
-  --bg-canvas: #f7f2e8;
-  --bg-surface: #ede5d5;
-  --bg-card: #fffdf8;
-  --bg-hover: #e2d6bf;
-  --bg-code: #faf7f0;
+  /* Superfícies 16-bit (chassi bege + janela creme-prata + pergaminho Win3.1) */
+  --bg-canvas: #d6d0c0;
+  --bg-surface: #e6e0d0;
+  --bg-card: #f8f5ec;
+  --bg-hover: #ddd5c0;
+  --bg-code: #ece8dc;
+  --bg-quote: #e6e0d0;
 
-  /* Texto (AAA em canvas, surface e card) */
-  --text-primary: #1a1412;
-  --text-muted: #47362e;
+  /* Texto (AAA sobre todas as superfícies) */
+  --text-primary: #14100e;
+  --text-muted: #453d34;
 
-  /* Links (AAA) */
-  --link: #0f525e;
-  --link-hover: #093640;
+  /* Links (azul-cobalto clássico 16-bit / early web) */
+  --link: #004b8d;
+  --link-hover: #002f5c;
 
-  /* Bordas e sombra dura pixel 16-bit */
-  --border-hard: #5c493e;
-  --border-subtle: #b5a48b;
-  --shadow-pixel: #2a1f1a;
+  /* Bordas, chanfro 3D e sombra dura pixel */
+  --border-hard: #1e1a17;
+  --border-subtle: #8f8776;
+  --shadow-pixel: #14100e;
+  --bevel-light: #ffffff;
+  --bevel-dark: #8a8270;
 
   /* Botões */
-  --btn-primary-bg: #f2b400;
+  --btn-primary-bg: #f0b000;
   --btn-primary-hover: #ffd24d;
-  --btn-primary-text: #1a1412;
-  --btn-primary-border: #2a1f1a;
+  --btn-primary-text: #14100e;
+  --btn-primary-border: #14100e;
+  --btn-primary-bevel-light: #ffe680;
+  --btn-primary-bevel-dark: #a87300;
 
-  --btn-secondary-bg: #992622;
-  --btn-secondary-hover: #7a1d1a;
+  --btn-secondary-bg: #a02020;
+  --btn-secondary-hover: #7f1717;
   --btn-secondary-text: #fffdf8;
-  --btn-secondary-border: #2a1f1a;
+  --btn-secondary-border: #14100e;
+  --btn-secondary-bevel-light: #d95b5b;
+  --btn-secondary-bevel-dark: #5c1010;
 
-  --btn-ghost-bg: #fffdf8;
-  --btn-ghost-hover: #e2d6bf;
-  --btn-ghost-text: #1a1412;
-  --btn-ghost-border: #5c493e;
+  --btn-ghost-bg: #f2ede0;
+  --btn-ghost-hover: #ddd5c0;
+  --btn-ghost-text: #14100e;
+  --btn-ghost-border: #1e1a17;
 
   /* Navegação */
-  --nav-bg: #fffdf8;
-  --nav-text: #1a1412;
-  --nav-active-bg: #f2b400;
-  --nav-active-text: #1a1412;
-  --nav-active-border: #2a1f1a;
+  --nav-bg: #f2ede0;
+  --nav-text: #14100e;
+  --nav-active-bg: #f0b000;
+  --nav-active-text: #14100e;
+  --nav-active-border: #14100e;
 
-  /* Badges semânticos (AA/AAA sobre --bg-card e --bg-canvas) */
-  --badge-ok: #165e38;
-  --badge-warn: #734b00;
-  --badge-cancel: #992622;
-  --badge-info: #0f525e;
+  /* Badges semânticos */
+  --badge-ok: #006633;
+  --badge-warn: #7a4b00;
+  --badge-cancel: #a00000;
+  --badge-info: #004b8d;
+
+  /* Alertas GitHub Markdown */
+  --alert-note: #004b8d;
+  --alert-tip: #006633;
+  --alert-important: #6a1b9a;
+  --alert-warning: #7a4b00;
+  --alert-caution: #a00000;
+
+  /* Destaque de texto (<mark>) */
+  --mark-bg: #ffe066;
+  --mark-text: #14100e;
 
   /* Acentos gerais */
-  --accent-terra: #992622;
-  --accent-ipe-fill: #f2b400;
-  --accent-ipe-text: #734b00;
-  --accent-igapo: #0f525e;
-  --accent-verde: #165e38;
-  --focus-ring: #6b21a8;
+  --accent-terra: #a02020;
+  --accent-ipe-fill: #f0b000;
+  --accent-ipe-text: #7a4b00;
+  --accent-igapo: #004b8d;
+  --accent-verde: #006633;
+  --focus-ring: #6a1b9a;
 
   /* Ícones pixel art adaptativos */
   --icon-cup-fill: #8c5d3c;
-  --icon-cup-rim: #fffdf8;
-  --icon-outline: #2a1f1a;
-  --sky-frame-bg: #4a90d9;
+  --icon-cup-rim: #f8f5ec;
+  --icon-outline: #14100e;
+  --sky-frame-bg: #3b82d6;
 
   /* Textura sutil petit pavé de café (Dia) */
-  --petit-pave-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='12' shape-rendering='crispEdges'%3E%3Crect x='2' y='2' width='4' height='4' fill='%232A1F1A'/%3E%3Crect x='10' y='6' width='4' height='4' fill='%232A1F1A'/%3E%3Crect x='18' y='2' width='4' height='4' fill='%232A1F1A'/%3E%3Crect x='26' y='6' width='4' height='4' fill='%232A1F1A'/%3E%3C/svg%3E");
+  --petit-pave-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='12' shape-rendering='crispEdges'%3E%3Crect x='2' y='2' width='4' height='4' fill='%2314100E'/%3E%3Crect x='10' y='6' width='4' height='4' fill='%2314100E'/%3E%3Crect x='18' y='2' width='4' height='4' fill='%2314100E'/%3E%3Crect x='26' y='6' width='4' height='4' fill='%2314100E'/%3E%3C/svg%3E");
 }
 
 /* ==========================================================================
-   Tema Escuro — "Noite no Igapó" (WCAG 2.2 AA/AAA)
-   Aplicado via [data-theme='dark'] (determinístico) e fallback sem-JS
+   Tema Escuro — "Noite no Igapó"
+   Referência 16-bit: SNES JRPG Dark Menus + Borland Turbo Pascal / DOS VGA 16
    ========================================================================== */
 :root[data-theme='dark'] {
   color-scheme: dark;
 
-  --bg-canvas: #120f12;
-  --bg-surface: #1c171b;
-  --bg-card: #241e23;
-  --bg-hover: #30272e;
-  --bg-code: #0e1a28;
+  --bg-canvas: #0b0e1a;
+  --bg-surface: #141a2e;
+  --bg-card: #1a223b;
+  --bg-hover: #242f52;
+  --bg-code: #080d1f;
+  --bg-quote: #11172b;
 
-  --text-primary: #f7f1e6;
-  --text-muted: #cfc2ae;
+  --text-primary: #f8f4e6;
+  --text-muted: #c2cce3;
 
-  --link: #56cfe1;
-  --link-hover: #8ce2ee;
+  --link: #55ffff;
+  --link-hover: #ffff55;
 
-  --border-hard: #9a8982;
-  --border-subtle: #493d44;
-  --shadow-pixel: #070507;
+  --border-hard: #8b9bc2;
+  --border-subtle: #3a466b;
+  --shadow-pixel: #04060d;
+  --bevel-light: #4e5e8a;
+  --bevel-dark: #060914;
 
   --btn-primary-bg: #f5b700;
   --btn-primary-hover: #ffd84d;
-  --btn-primary-text: #120f12;
-  --btn-primary-border: #070507;
+  --btn-primary-text: #0b0e1a;
+  --btn-primary-border: #04060d;
+  --btn-primary-bevel-light: #fff099;
+  --btn-primary-bevel-dark: #9e6e00;
 
-  --btn-secondary-bg: #a82a25;
-  --btn-secondary-hover: #c43630;
+  --btn-secondary-bg: #aa2222;
+  --btn-secondary-hover: #cc3333;
   --btn-secondary-text: #fffdf8;
-  --btn-secondary-border: #f7f1e6;
+  --btn-secondary-border: #f8f4e6;
+  --btn-secondary-bevel-light: #ff6666;
+  --btn-secondary-bevel-dark: #661111;
 
-  --btn-ghost-bg: #241e23;
-  --btn-ghost-hover: #30272e;
-  --btn-ghost-text: #f7f1e6;
-  --btn-ghost-border: #9a8982;
+  --btn-ghost-bg: #1a223b;
+  --btn-ghost-hover: #242f52;
+  --btn-ghost-text: #f8f4e6;
+  --btn-ghost-border: #8b9bc2;
 
-  --nav-bg: #241e23;
-  --nav-text: #f7f1e6;
+  --nav-bg: #1a223b;
+  --nav-text: #f8f4e6;
   --nav-active-bg: #f5b700;
-  --nav-active-text: #120f12;
-  --nav-active-border: #070507;
+  --nav-active-text: #0b0e1a;
+  --nav-active-border: #04060d;
 
-  --badge-ok: #52e588;
-  --badge-warn: #ffd24d;
-  --badge-cancel: #ff857a;
-  --badge-info: #56cfe1;
+  --badge-ok: #55ff88;
+  --badge-warn: #ffff55;
+  --badge-cancel: #ff6666;
+  --badge-info: #55ffff;
 
-  --accent-terra: #ff857a;
+  --alert-note: #55ffff;
+  --alert-tip: #55ff88;
+  --alert-important: #d48cff;
+  --alert-warning: #ffff55;
+  --alert-caution: #ff6666;
+
+  --mark-bg: #ffff55;
+  --mark-text: #0b0e1a;
+
+  --accent-terra: #ff6666;
   --accent-ipe-fill: #f5b700;
-  --accent-ipe-text: #ffd24d;
-  --accent-igapo: #56cfe1;
-  --accent-verde: #52e588;
-  --focus-ring: #ffe066;
+  --accent-ipe-text: #ffff55;
+  --accent-igapo: #55ffff;
+  --accent-verde: #55ff88;
+  --focus-ring: #ffff55;
 
-  --icon-cup-fill: #f7f1e6;
+  --icon-cup-fill: #f8f4e6;
   --icon-cup-rim: #4a3228;
-  --icon-outline: #070507;
+  --icon-outline: #04060d;
   --sky-frame-bg: #050914;
 
-  --petit-pave-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='12' shape-rendering='crispEdges'%3E%3Crect x='2' y='2' width='4' height='4' fill='%23F7F1E6'/%3E%3Crect x='10' y='6' width='4' height='4' fill='%23F7F1E6'/%3E%3Crect x='18' y='2' width='4' height='4' fill='%23F7F1E6'/%3E%3Crect x='26' y='6' width='4' height='4' fill='%23F7F1E6'/%3E%3C/svg%3E");
+  --petit-pave-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='12' shape-rendering='crispEdges'%3E%3Crect x='2' y='2' width='4' height='4' fill='%23F8F4E6'/%3E%3Crect x='10' y='6' width='4' height='4' fill='%23F8F4E6'/%3E%3Crect x='18' y='2' width='4' height='4' fill='%23F8F4E6'/%3E%3Crect x='26' y='6' width='4' height='4' fill='%23F8F4E6'/%3E%3C/svg%3E");
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     color-scheme: dark;
 
-    --bg-canvas: #120f12;
-    --bg-surface: #1c171b;
-    --bg-card: #241e23;
-    --bg-hover: #30272e;
-    --bg-code: #0e1a28;
+    --bg-canvas: #0b0e1a;
+    --bg-surface: #141a2e;
+    --bg-card: #1a223b;
+    --bg-hover: #242f52;
+    --bg-code: #080d1f;
+    --bg-quote: #11172b;
 
-    --text-primary: #f7f1e6;
-    --text-muted: #cfc2ae;
+    --text-primary: #f8f4e6;
+    --text-muted: #c2cce3;
 
-    --link: #56cfe1;
-    --link-hover: #8ce2ee;
+    --link: #55ffff;
+    --link-hover: #ffff55;
 
-    --border-hard: #9a8982;
-    --border-subtle: #493d44;
-    --shadow-pixel: #070507;
+    --border-hard: #8b9bc2;
+    --border-subtle: #3a466b;
+    --shadow-pixel: #04060d;
+    --bevel-light: #4e5e8a;
+    --bevel-dark: #060914;
 
     --btn-primary-bg: #f5b700;
     --btn-primary-hover: #ffd84d;
-    --btn-primary-text: #120f12;
-    --btn-primary-border: #070507;
+    --btn-primary-text: #0b0e1a;
+    --btn-primary-border: #04060d;
+    --btn-primary-bevel-light: #fff099;
+    --btn-primary-bevel-dark: #9e6e00;
 
-    --btn-secondary-bg: #a82a25;
-    --btn-secondary-hover: #c43630;
+    --btn-secondary-bg: #aa2222;
+    --btn-secondary-hover: #cc3333;
     --btn-secondary-text: #fffdf8;
-    --btn-secondary-border: #f7f1e6;
+    --btn-secondary-border: #f8f4e6;
+    --btn-secondary-bevel-light: #ff6666;
+    --btn-secondary-bevel-dark: #661111;
 
-    --btn-ghost-bg: #241e23;
-    --btn-ghost-hover: #30272e;
-    --btn-ghost-text: #f7f1e6;
-    --btn-ghost-border: #9a8982;
+    --btn-ghost-bg: #1a223b;
+    --btn-ghost-hover: #242f52;
+    --btn-ghost-text: #f8f4e6;
+    --btn-ghost-border: #8b9bc2;
 
-    --nav-bg: #241e23;
-    --nav-text: #f7f1e6;
+    --nav-bg: #1a223b;
+    --nav-text: #f8f4e6;
     --nav-active-bg: #f5b700;
-    --nav-active-text: #120f12;
-    --nav-active-border: #070507;
+    --nav-active-text: #0b0e1a;
+    --nav-active-border: #04060d;
 
-    --badge-ok: #52e588;
-    --badge-warn: #ffd24d;
-    --badge-cancel: #ff857a;
-    --badge-info: #56cfe1;
+    --badge-ok: #55ff88;
+    --badge-warn: #ffff55;
+    --badge-cancel: #ff6666;
+    --badge-info: #55ffff;
 
-    --accent-terra: #ff857a;
+    --alert-note: #55ffff;
+    --alert-tip: #55ff88;
+    --alert-important: #d48cff;
+    --alert-warning: #ffff55;
+    --alert-caution: #ff6666;
+
+    --mark-bg: #ffff55;
+    --mark-text: #0b0e1a;
+
+    --accent-terra: #ff6666;
     --accent-ipe-fill: #f5b700;
-    --accent-ipe-text: #ffd24d;
-    --accent-igapo: #56cfe1;
-    --accent-verde: #52e588;
-    --focus-ring: #ffe066;
+    --accent-ipe-text: #ffff55;
+    --accent-igapo: #55ffff;
+    --accent-verde: #55ff88;
+    --focus-ring: #ffff55;
 
-    --icon-cup-fill: #f7f1e6;
+    --icon-cup-fill: #f8f4e6;
     --icon-cup-rim: #4a3228;
-    --icon-outline: #070507;
+    --icon-outline: #04060d;
     --sky-frame-bg: #050914;
 
-    --petit-pave-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='12' shape-rendering='crispEdges'%3E%3Crect x='2' y='2' width='4' height='4' fill='%23F7F1E6'/%3E%3Crect x='10' y='6' width='4' height='4' fill='%23F7F1E6'/%3E%3Crect x='18' y='2' width='4' height='4' fill='%23F7F1E6'/%3E%3Crect x='26' y='6' width='4' height='4' fill='%23F7F1E6'/%3E%3C/svg%3E");
+    --petit-pave-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='12' shape-rendering='crispEdges'%3E%3Crect x='2' y='2' width='4' height='4' fill='%23F8F4E6'/%3E%3Crect x='10' y='6' width='4' height='4' fill='%23F8F4E6'/%3E%3Crect x='18' y='2' width='4' height='4' fill='%23F8F4E6'/%3E%3Crect x='26' y='6' width='4' height='4' fill='%23F8F4E6'/%3E%3C/svg%3E");
   }
 }
 
@@ -259,9 +322,10 @@ img.sky-day-only {
   }
 }
 
-/* ================= Shiki Dual-Theme (determinístico) ================= */
+/* ================= Shiki Dual-Theme Retrô 16-bit ================= */
 .astro-code {
   background-color: var(--bg-code) !important;
+  color: var(--shiki-light, var(--text-primary));
 }
 
 .astro-code span {
@@ -271,11 +335,15 @@ img.sky-day-only {
 :root[data-theme='dark'] .astro-code,
 :root[data-theme='dark'] .astro-code span {
   color: var(--shiki-dark) !important;
+  font-style: var(--shiki-dark-font-style, inherit) !important;
+  font-weight: var(--shiki-dark-font-weight, inherit) !important;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) .astro-code,
   :root:not([data-theme]) .astro-code span {
     color: var(--shiki-dark) !important;
+    font-style: var(--shiki-dark-font-style, inherit) !important;
+    font-weight: var(--shiki-dark-font-weight, inherit) !important;
   }
 }
