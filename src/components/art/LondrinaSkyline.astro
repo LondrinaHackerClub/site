@@ -103,14 +103,10 @@ const nightSrc = withBase('art/londrina-skyline-noite.png');
     let timer = null;
     let visible = true;
 
-    const getWaterLeft = (y, isDark) => {
+    const getWaterLeft = (y) => {
       // Diagonal shoreline mask on left side so foreground railing stays crisp
-      if (isDark) {
-        if (y < 140) return 200;
-        return Math.max(92, Math.floor(200 - (y - 140) * 1.1));
-      }
-      if (y < 134) return 184;
-      return Math.max(82, Math.floor(184 - (y - 134) * 1.4));
+      if (y < 140) return 200;
+      return Math.max(92, Math.floor(200 - (y - 140) * 1.1));
     };
 
     const drawFrame = () => {
@@ -121,10 +117,10 @@ const nightSrc = withBase('art/londrina-skyline-noite.png');
       ctx.clearRect(0, 0, W, H);
 
       // 1. Scanline reflection ripple over Lago Igapó II (2px bands, quantized -1/0/+1 px)
-      const waterStart = isDark ? 140 : 134;
+      const waterStart = 140;
       for (let y = waterStart; y < H; y += 2) {
         const shift = Math.round(Math.sin(tick * 0.55 + y * 0.34));
-        const left = getWaterLeft(y, isDark);
+        const left = getWaterLeft(y);
         const spanW = W - left;
         if (spanW > 4 && shift !== 0) {
           ctx.drawImage(plate, left, y, spanW, 2, left + shift, y, spanW, 2);
@@ -178,21 +174,23 @@ const nightSrc = withBase('art/londrina-skyline-noite.png');
         ctx.fillStyle = 'rgba(255, 209, 102, 0.65)';
         ctx.fillRect(122 + ((tick * 3) % 28), 152 + ((tick * 4) % 20), 2, 1);
       } else {
-        // Day: drifting golden Ipê Amarelo petals (integer coordinates)
+        // Day: drifting golden Ipê Amarelo petals from the canopy (integer coordinates)
         for (let i = 0; i < petals.length; i++) {
           const p = petals[i];
           const drift = Math.floor(Math.sin(tick * 0.4 + i) * 3);
-          const px = (p.x + tick * p.vx + drift + 120) % 120;
-          const py = 46 + ((p.y - 46 + tick * p.vy) % 116);
+          const px = 6 + ((p.x - 6 + tick * p.vx + drift + 88) % 88);
+          const py = 42 + ((p.y - 42 + tick * p.vy) % 124);
           ctx.fillStyle = p.color;
           ctx.fillRect(Math.floor(px), Math.floor(py), 2, 1);
         }
 
-        // Day: subtle white sun glints on Lago Igapó II
+        // Day: subtle white sun glints strictly inside Lago Igapó II
         ctx.fillStyle = 'rgba(255, 253, 248, 0.78)';
         for (let i = 0; i < 4; i++) {
-          const gx = 170 + ((tick * 9 + i * 37) % 136);
-          const gy = 138 + ((i * 11 + tick * 2) % 36);
+          const gy = 142 + ((i * 9 + tick * 2) % 34);
+          const minX = getWaterLeft(gy) + 2;
+          const span = Math.max(10, W - minX - 4);
+          const gx = minX + ((tick * 9 + i * 37) % span);
           ctx.fillRect(gx, gy, 3, 1);
         }
       }
