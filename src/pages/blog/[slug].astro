@@ -2,7 +2,6 @@
 import { render } from 'astro:content';
 import 'katex/dist/katex.min.css';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PixelIcons from '../../components/art/PixelIcons.astro';
 import { estimateReadingTime, formatDateTimeBR } from '../../utils/date';
 import { getPublishedPosts } from '../../utils/blog';
 import { withBase } from '../../utils/url';
@@ -15,35 +14,9 @@ export async function getStaticPaths() {
   }));
 }
 
-interface TocItem {
-  depth: number;
-  slug: string;
-  text: string;
-  children: TocItem[];
-}
-
 const { post } = Astro.props;
-const { Content, headings } = await render(post);
+const { Content } = await render(post);
 const readingMinutes = estimateReadingTime(post.body ?? '');
-
-const tocHeadings = headings
-  .filter((h) => (h.depth === 2 || h.depth === 3) && h.slug !== 'footnote-label')
-  .map((h) => ({
-    depth: h.depth,
-    slug: h.slug,
-    text: h.text.replace(/\s*#$/, '').trim(),
-  }))
-  .filter((h) => h.text.length > 0);
-
-const tocTree: TocItem[] = [];
-for (const item of tocHeadings) {
-  if (item.depth === 2 || tocTree.length === 0) {
-    tocTree.push({ ...item, children: [] });
-  } else {
-    tocTree[tocTree.length - 1].children.push({ ...item, children: [] });
-  }
-}
-const showToc = tocHeadings.length >= 2;
 ---
 
 <BaseLayout title={post.data.title} description={post.data.summary} current="blog">
@@ -77,34 +50,6 @@ const showToc = tocHeadings.length >= 2;
             <span>· {readingMinutes} min de leitura</span>
           </p>
         </header>
-
-        {showToc && (
-          <nav class="article-toc" aria-labelledby="article-toc-title">
-            <details class="article-toc-details" open>
-              <summary class="article-toc-summary">
-                <PixelIcons name="indice" size={16} />
-                <span id="article-toc-title">Índice do artigo</span>
-                <span class="article-toc-count">({tocHeadings.length})</span>
-              </summary>
-              <ol class="article-toc-list">
-                {tocTree.map((item) => (
-                  <li>
-                    <a href={`#${item.slug}`}>{item.text}</a>
-                    {item.children.length > 0 && (
-                      <ol class="article-toc-sublist">
-                        {item.children.map((sub) => (
-                          <li>
-                            <a href={`#${sub.slug}`}>{sub.text}</a>
-                          </li>
-                        ))}
-                      </ol>
-                    )}
-                  </li>
-                ))}
-              </ol>
-            </details>
-          </nav>
-        )}
 
         <div class="prose">
           <Content />

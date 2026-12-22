@@ -75,7 +75,7 @@ status: "CONFIRMED"
 
 A partir do arquivo YAML, o build estático do Astro gera automaticamente (sem depender de trabalho manual):
 
-1. **Páginas e listagem cronológica:** `/eventos/<slug>/`, grade em `/eventos/` e destaque na Home, sempre em ordem **mais atual → mais velho**.
+1. **Páginas e listagem cronológica:** `/eventos/<slug>/`, grade em `/eventos/` e destaque na Home (em `https://lhc.seg.br/eventos/`), sempre em ordem **mais atual → mais velho**. Quando não houver eventos cadastrados, a página exibe um estado vazio limpo sem a barra de filtros.
 2. **Filtros e busca no `/eventos/`:** busca por texto (sem diferenciar acentos), status (`Confirmado`, `A confirmar`, `Cancelado`, `Encerrado`), modalidade (`Presencial`, `Online`, `Híbrido`) e tag — com *progressive enhancement* (sem JS a lista completa continua visível).
 3. **Arquivos `.ics` (RFC 5545):** `/eventos.ics` (calendário completo em ordem mais atual → mais velho) e `/eventos/<slug>.ics`, com CRLF estrito, *line folding* UTF-8 em `<= 75` octetos, `URL` canônica, `CONFERENCE` (apenas em eventos ativos), `CATEGORIES` e `TRANSP`.
 4. **Atalhos diretos para Google Agenda e Outlook Web/Live:** links pré-preenchidos com título, data/hora UTC, fuso `America/Sao_Paulo`, local e descrição enriquecida (exibidos apenas em eventos ativos).

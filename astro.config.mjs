@@ -7,9 +7,10 @@ import rehypeSlug from 'rehype-slug';
 import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 import remarkMermaidStatic from './src/plugins/remark-mermaid-static.mjs';
 import rehypeCodeFrame from './src/plugins/rehype-code-frame.mjs';
+import rehypeArticleToc from './src/plugins/rehype-article-toc.mjs';
 import { lhcRetroLight, lhcRetroDark } from './src/styles/shiki-retro-themes.mjs';
 
-const siteUrl = process.env.SITE_URL || 'https://londrinahackerclub.github.io';
+const siteUrl = process.env.SITE_URL || 'https://lhc.seg.br';
 const basePath = process.env.BASE_PATH || '/';
 
 export default defineConfig({
@@ -45,6 +46,7 @@ export default defineConfig({
       ],
       rehypeKatex,
       rehypeCodeFrame,
+      rehypeArticleToc,
     ],
     shikiConfig: {
       themes: {

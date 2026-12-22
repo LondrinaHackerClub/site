@@ -323,6 +323,7 @@ const distDir = path.join(root, 'dist');
 if (fs.existsSync(distDir)) {
   const expectedBase = normalizeBasePath();
   const required = [
+    'CNAME',
     'index.html',
     'blog/index.html',
     'eventos/index.html',
@@ -339,6 +340,14 @@ if (fs.existsSync(distDir)) {
   for (const rel of required) {
     if (!fs.existsSync(path.join(distDir, rel))) {
       errors.push(`dist/: artefato obrigatório ausente (${rel})`);
+    }
+  }
+
+  const cnamePath = path.join(distDir, 'CNAME');
+  if (fs.existsSync(cnamePath)) {
+    const cname = fs.readFileSync(cnamePath, 'utf8').trim();
+    if (cname !== 'lhc.seg.br') {
+      errors.push(`dist/CNAME: esperado "lhc.seg.br", encontrado "${cname}"`);
     }
   }
 
@@ -458,6 +467,33 @@ if (fs.existsSync(distDir)) {
       if (!html.includes('calendar.google.com/calendar/render')) errors.push(`dist/eventos/${ev.slug}/index.html: link do Google Agenda ausente`);
       if (!html.includes('outlook.live.com/calendar/0/deeplink/compose')) errors.push(`dist/eventos/${ev.slug}/index.html: link do Outlook ausente`);
       if (!html.includes(`eventos/${ev.slug}.ics`)) errors.push(`dist/eventos/${ev.slug}/index.html: link .ics ausente`);
+    }
+  }
+
+  // Verify TOC placement after intro summary (and before first non-Resumo <h2>)
+  for (const post of publishedPosts) {
+    const articleHtmlPath = path.join(distDir, `blog/${post.slug}/index.html`);
+    if (!fs.existsSync(articleHtmlPath)) continue;
+    const html = fs.readFileSync(articleHtmlPath, 'utf8');
+    const tocIdx = html.indexOf('class="article-toc"');
+    if (tocIdx !== -1) {
+      const proseIdx = html.indexOf('<div class="prose">');
+      if (proseIdx === -1 || tocIdx < proseIdx) {
+        errors.push(`dist/blog/${post.slug}/index.html: article-toc deve estar dentro de .prose (após o resumo inicial)`);
+      } else {
+        const between = html.slice(proseIdx, tocIdx);
+        if (!/<p\b/.test(between)) {
+          errors.push(`dist/blog/${post.slug}/index.html: article-toc apareceu antes do resumo/parágrafo inicial`);
+        }
+        const afterToc = html.slice(tocIdx);
+        const h2Idx = afterToc.indexOf('<h2');
+        if (h2Idx === -1) {
+          errors.push(`dist/blog/${post.slug}/index.html: nenhum <h2> encontrado após article-toc`);
+        }
+      }
+      if (/>\s*Resumo\s*</i.test(html.slice(tocIdx, html.indexOf('</nav>', tocIdx)))) {
+        errors.push(`dist/blog/${post.slug}/index.html: item "Resumo" não deve aparecer dentro do índice`);
+      }
     }
   }
 

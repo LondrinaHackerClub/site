@@ -114,14 +114,21 @@ const nowMs = Date.now();
         </div>
       ) : (
         <div class="px-card">
-          <p>Nenhum encontro cadastrado no momento.</p>
-          <div class="card-footer">
+          <p>Nenhum encontro cadastrado no momento. Que tal propor o próximo encontro do LHC em Londrina ou online?</p>
+          <div class="card-footer" style="display:flex;flex-wrap:wrap;gap:10px;">
             <a
               class="px-btn px-btn-primary"
               href="https://github.com/LondrinaHackerClub/site/issues/new?template=04-evento.yml"
               rel="noopener noreferrer"
             >
-              Sugerir um evento
+              Sugerir evento (Issue)
+            </a>
+            <a
+              class="px-btn px-btn-ghost"
+              href="https://github.com/LondrinaHackerClub/site/blob/main/docs/guia-eventos.md"
+              rel="noopener noreferrer"
+            >
+              Enviar via PR
             </a>
           </div>
         </div>

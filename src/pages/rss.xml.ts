@@ -18,7 +18,7 @@ function escapeXml(value: string): string {
 
 export async function GET(context: APIContext) {
   const posts = await getPublishedPosts();
-  const siteOrigin = new URL(context.site ?? 'https://londrinahackerclub.github.io').origin;
+  const siteOrigin = new URL(context.site ?? 'https://lhc.seg.br').origin;
   const normalizedBase = normalizeBasePath(import.meta.env.BASE_URL || '/');
   const siteUrl = new URL(normalizedBase, siteOrigin).href;
   const feedUrl = new URL(`${normalizedBase}rss.xml`, siteOrigin).href;
