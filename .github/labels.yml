@@ -1,0 +1,78 @@
+# Fonte de verdade declarativa das labels do repositório LondrinaHackerClub/site.
+# Aplicar no GitHub somente após revisão e aprovação do PR.
+
+- name: "tipo: bug"
+  color: "D73A4A"
+  description: "Algo não está funcionando como esperado"
+
+- name: "tipo: melhoria"
+  color: "0E8A16"
+  description: "Novo recurso ou aprimoramento no site"
+
+- name: "tipo: blog"
+  color: "1D76DB"
+  description: "Novo artigo, pauta ou revisão de texto do blog"
+
+- name: "tipo: evento"
+  color: "5319E7"
+  description: "Novo evento ou atualização no calendário"
+
+- name: "tipo: documentação"
+  color: "0075CA"
+  description: "Melhorias ou correções em guias e documentação"
+
+- name: "tipo: manutenção"
+  color: "BFD4F2"
+  description: "Governança, CI/CD, dependências ou refatoração"
+
+- name: "área: tema-ui"
+  color: "FBCA04"
+  description: "Identidade Pixel Art 16-bit, layout e temas claro/escuro"
+
+- name: "área: acessibilidade"
+  color: "F9D0C4"
+  description: "Contraste, teclado, leitor de tela e acessibilidade web"
+
+- name: "área: conteúdo"
+  color: "C2E0C6"
+  description: "Páginas institucionais, textos fixos e revisão em PT-BR"
+
+- name: "área: segurança"
+  color: "B60205"
+  description: "Hardening, privacidade e correções de segurança"
+
+- name: "status: triagem"
+  color: "D4C5F9"
+  description: "Aguardando análise inicial da equipe mantenedora"
+
+- name: "status: aguardando resposta"
+  color: "E99695"
+  description: "Precisa de mais informações da pessoa autora"
+
+- name: "status: em revisão"
+  color: "FEF2C0"
+  description: "Em revisão técnica ou editorial"
+
+- name: "status: bloqueada"
+  color: "D93F0B"
+  description: "Depende de outra demanda ou definição técnica"
+
+- name: "status: duplicada"
+  color: "CFD3D7"
+  description: "Demanda já registrada em outra issue ou PR"
+
+- name: "status: não planejada"
+  color: "CCCCCC"
+  description: "Fora de escopo ou não será implementada agora"
+
+- name: "boa primeira issue"
+  color: "7057FF"
+  description: "Boa porta de entrada para primeiras contribuições"
+
+- name: "ajuda bem-vinda"
+  color: "008672"
+  description: "Contribuições da comunidade são muito bem-vindas"
+
+- name: "dúvida"
+  color: "CC317C"
+  description: "Pergunta sobre o projeto, fluxo ou contribuição"

@@ -1,0 +1,31 @@
+name: Melhorar documentação
+description: Corrija erros, clareza ou lacunas no README, políticas do GitHub ou guias em docs/.
+title: "[Docs]: "
+labels: ["tipo: documentação", "status: triagem"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **Aviso de privacidade:** Issues são **públicas e indexáveis**. Não inclua dados pessoais privados ou credenciais.
+
+  - type: input
+    id: documento
+    attributes:
+      label: Documento e seção
+      placeholder: "Ex.: docs/guia-blog.md — seção Imagens e mídia"
+    validations:
+      required: true
+
+  - type: textarea
+    id: problema
+    attributes:
+      label: O que melhorar ou corrigir
+      description: Explique a informação ausente, ambígua ou desatualizada.
+    validations:
+      required: true
+
+  - type: textarea
+    id: sugestao
+    attributes:
+      label: Sugestão de texto (opcional)
+      description: Se já tiver uma proposta em PT-BR, cole aqui.

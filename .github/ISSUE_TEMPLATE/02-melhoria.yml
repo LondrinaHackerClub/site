@@ -1,0 +1,48 @@
+name: Sugerir melhoria ou recurso
+description: Proponha uma melhoria funcional, visual, de acessibilidade ou de desempenho para o site.
+title: "[Melhoria]: "
+labels: ["tipo: melhoria", "status: triagem"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **Aviso de privacidade:** Issues são **públicas, indexáveis** e mantêm histórico de edições. Não compartilhe dados pessoais privados, tokens ou informações confidenciais.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Área relacionada
+      options:
+        - "Página inicial"
+        - "Blog"
+        - "Calendário de eventos"
+        - "Tema Pixel Art (claro/escuro)"
+        - "Acessibilidade"
+        - "Comunidade / canais oficiais"
+        - "Documentação"
+        - "Outro"
+    validations:
+      required: true
+
+  - type: textarea
+    id: problema
+    attributes:
+      label: Problema ou necessidade
+      description: Qual dificuldade ou oportunidade motiva esta sugestão?
+      placeholder: "Ex.: Facilitar o filtro de eventos passados vs. próximos no calendário."
+    validations:
+      required: true
+
+  - type: textarea
+    id: solucao
+    attributes:
+      label: Solução proposta
+      description: Descreva como você imagina que isso deveria funcionar (mantendo o site 100% estático e em PT-BR).
+    validations:
+      required: true
+
+  - type: textarea
+    id: contexto
+    attributes:
+      label: Contexto adicional ou referências (opcional)
+      description: Links úteis, esboços ou considerações de tema claro/escuro e acessibilidade.

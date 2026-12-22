@@ -1,0 +1,82 @@
+name: Propor artigo para o blog
+description: Sugira uma pauta ou envie um rascunho em Markdown para o blog do Londrina Hacker Clube.
+title: "[Blog]: "
+labels: ["tipo: blog", "status: triagem"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **Aviso de privacidade:** Issues são **públicas e indexáveis**. Não informe nome civil nem e-mail pessoal se não quiser expô-los — prefira apelido ou `@handle`.
+        >
+        > Antes de enviar, consulte o **[Guia do Blog](https://github.com/LondrinaHackerClub/site/blob/main/docs/guia-blog.md)** (regras editoriais, formato de metadados, imagens e fluxo de PR).
+
+  - type: input
+    id: titulo
+    attributes:
+      label: Título provisório do artigo
+      placeholder: "Ex.: Primeiros passos com análise de firmware em bancada"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: categoria
+    attributes:
+      label: Categoria principal
+      options:
+        - "Segurança da Informação / CTF"
+        - "Hardware Hacking e Eletrônica"
+        - "Software Livre e Linux"
+        - "Redes e RF / LoRa"
+        - "Desenvolvimento e Sistemas"
+        - "Comunidade e Relatos de Encontros"
+        - "Outro"
+    validations:
+      required: true
+
+  - type: textarea
+    id: resumo
+    attributes:
+      label: Resumo (1 a 2 frases)
+      description: Descrição curta que poderá ser usada na listagem do blog e no feed.
+      placeholder: "Ex.: Um guia prático para identificar interfaces seriais e extrair firmware de forma segura."
+    validations:
+      required: true
+
+  - type: input
+    id: autoria
+    attributes:
+      label: Autoria (nome público, apelido ou @handle)
+      description: Nome civil e e-mail pessoal são opcionais e não devem ser expostos se você preferir pseudonimato.
+      placeholder: "Ex.: @seu-usuario"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: forma_envio
+    attributes:
+      label: Como prefere enviar o artigo?
+      options:
+        - "Vou abrir um Pull Request com o template artigo-blog.md"
+        - "Quero enviar o rascunho em Markdown aqui para apoio na abertura do PR"
+    validations:
+      required: true
+
+  - type: textarea
+    id: rascunho
+    attributes:
+      label: Tópicos ou rascunho em Markdown (opcional)
+      description: Estruture com tópicos curtos ou cole seu rascunho sem HTML bruto nem dados privados.
+
+  - type: checkboxes
+    id: confirmacoes
+    attributes:
+      label: Confirmações obrigatórias
+      options:
+        - label: "O conteúdo será escrito em português do Brasil (PT-BR)."
+          required: true
+        - label: "O texto é original ou possui autorização explícita, com fontes e créditos atribuídos."
+          required: true
+        - label: "Não incluí dados pessoais de terceiros sem consentimento nem segredos."
+          required: true
+        - label: "Concordo com o Código de Conduta e com a licença GNU AGPLv3 do repositório."
+          required: true
