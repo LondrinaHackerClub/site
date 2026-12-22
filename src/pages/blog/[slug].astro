@@ -1,11 +1,13 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
+import 'katex/dist/katex.min.css';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { estimateReadingTime, formatDateTimeBR } from '../../utils/date';
+import { getPublishedPosts } from '../../utils/blog';
 import { withBase } from '../../utils/url';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  const posts = await getPublishedPosts();
   return posts.map((post) => ({
     params: { slug: post.data.slug },
     props: { post },
@@ -42,6 +44,9 @@ const readingMinutes = estimateReadingTime(post.body ?? '');
               Por {post.data.authors.map((a) => (a.handle ? `${a.name} (${a.handle})` : a.name)).join(', ')}
             </span>
             <span>· <time datetime={post.data.published_at}>{formatDateTimeBR(post.data.published_at)}</time></span>
+            {post.data.updated_at && (
+              <span>· Atualizado em <time datetime={post.data.updated_at}>{formatDateTimeBR(post.data.updated_at)}</time></span>
+            )}
             <span>· {readingMinutes} min de leitura</span>
           </p>
         </header>

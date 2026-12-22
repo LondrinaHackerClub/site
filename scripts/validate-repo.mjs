@@ -63,16 +63,34 @@ for (const f of formFiles) {
   }
 }
 
-// 3. Validate blog Markdown security (no raw HTML, <script>, <iframe>, javascript:, data:, bidi chars)
+// 3. Validate blog Markdown security (blocks dangerous HTML/scripts/events/schemes/bidi chars;
+// allows safe structural GitHub Markdown tags like <details>, <summary>, <kbd>, <mark>, <sub>, <sup>, <abbr>, <figure>, <figcaption>)
 const blogFiles = walk(path.join(root, 'src/content/blog'), (f) => f.endsWith('.md'));
-const unsafeContentRe = /<\s*(script|iframe|object|embed|style)\b|javascript:|vbscript:|[\u202A-\u202E\u2066-\u2069]/i;
+const unsafeContentRe = /<\s*(script|iframe|object|embed|style|svg|form|input|button|textarea|select|link|meta|base)\b|\bon[a-z]+\s*=|javascript:|vbscript:|data\s*:\s*text\/html|[\u202A-\u202E\u2066-\u2069]/i;
+const publishedPosts = [];
 for (const f of blogFiles) {
   const raw = fs.readFileSync(f, 'utf8');
   const withoutCodeFences = raw.replace(/```[\s\S]*?```/g, '');
   if (unsafeContentRe.test(withoutCodeFences)) {
-    errors.push(`${path.relative(root, f)}: contém padrão potencialmente inseguro (HTML/script/scheme/bidi)`);
+    errors.push(`${path.relative(root, f)}: contém padrão potencialmente inseguro (HTML/evento/script/scheme/bidi)`);
+  }
+  const fmMatch = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  if (fmMatch) {
+    const fm = yaml.load(fmMatch[1]);
+    if (fm && fm.draft !== true && fm.slug && fm.published_at) {
+      publishedPosts.push({
+        slug: String(fm.slug),
+        publishedAt: Date.parse(String(fm.published_at)),
+        updatedAt: Date.parse(String(fm.updated_at || fm.published_at)),
+      });
+    }
   }
 }
+publishedPosts.sort((a, b) => {
+  if (b.publishedAt !== a.publishedAt) return b.publishedAt - a.publishedAt;
+  if (b.updatedAt !== a.updatedAt) return b.updatedAt - a.updatedAt;
+  return a.slug.localeCompare(b.slug);
+});
 
 // 4. Zero-leak exclusive reference check across repository docs, templates, src, public, scripts
 const scanTargets = [
@@ -115,6 +133,39 @@ if (fs.existsSync(distDir)) {
   const rss = fs.readFileSync(path.join(distDir, 'rss.xml'), 'utf8');
   if (!rss.includes('<rss') || !rss.includes('<item>')) {
     errors.push('dist/rss.xml: formato RSS inválido');
+  }
+
+  // Verify newest-first blog ordering across Home, Blog index and RSS
+  if (publishedPosts.length >= 2) {
+    const targets = [
+      { label: 'dist/index.html', content: fs.readFileSync(path.join(distDir, 'index.html'), 'utf8'), limit: 2 },
+      { label: 'dist/blog/index.html', content: fs.readFileSync(path.join(distDir, 'blog/index.html'), 'utf8'), limit: publishedPosts.length },
+      { label: 'dist/rss.xml', content: rss, limit: publishedPosts.length },
+    ];
+    for (const t of targets) {
+      const subset = publishedPosts.slice(0, t.limit);
+      let prevIdx = -1;
+      for (const post of subset) {
+        const needle = `blog/${post.slug}/`;
+        const idx = t.content.indexOf(needle);
+        if (idx === -1) {
+          errors.push(`${t.label}: artigo "${post.slug}" ausente`);
+        } else if (idx < prevIdx) {
+          errors.push(`${t.label}: ordenação fora do padrão mais novo primeiro em "${post.slug}"`);
+        } else {
+          prevIdx = idx;
+        }
+      }
+    }
+  }
+
+  // Verify zero external font CDNs (fonts.googleapis.com / cdn.jsdelivr.net) in rendered blog pages
+  const distBlogHtml = walk(path.join(distDir, 'blog'), (f) => f.endsWith('.html'));
+  for (const f of distBlogHtml) {
+    const html = fs.readFileSync(f, 'utf8');
+    if (/fonts\.googleapis\.com|fonts\.gstatic\.com/i.test(html)) {
+      errors.push(`${path.relative(root, f)}: referência externa a Google Fonts encontrada`);
+    }
   }
 }
 

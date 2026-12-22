@@ -50,21 +50,33 @@ lang: "pt-BR"
 - **`summary`:** texto puro (1 a 2 frases) usado em listagens, compartilhamento e feeds.
 - **`authors`:** aceita apelido ou `@handle`; **nome civil e e-mail pessoal não são exigidos**.
 
-## 3. Regras de escrita, acessibilidade e segurança
+## 3. Extensões Markdown suportadas (padrão GitHub)
+
+O blog utiliza Markdown estático enriquecido no build (sem JS no navegador e sem CDNs externos):
+
+- **GitHub Flavored Markdown (GFM):** tabelas, listas de tarefas (`- [x]` / `- [ ]`), texto riscado (`~~texto~~`), autolinks e notas de rodapé (`[^1]`).
+- **Alertas do GitHub:** `> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`, `> [!WARNING]` e `> [!CAUTION]` (títulos localizados automaticamente para PT-BR).
+- **Diagramas Mermaid estáticos:** blocos `` ```mermaid `` são compilados em SVG no build via `beautiful-mermaid` (zero Playwright, zero JS no cliente, adaptando-se aos temas Claro e Escuro).
+- **Fórmulas matemáticas (KaTeX):** `$inline$` e `$$bloco$$` com CSS auto-hospedado.
+- **Emojis e links de seção:** shortcodes (`:coffee:`, `:rocket:`) e âncoras `#` automáticas em títulos.
+- **Tags HTML seguras permitidas:** `<details>`/`<summary>`, `<kbd>`, `<mark>`, `<sub>`, `<sup>`, `<abbr>`, `<figure>` e `<figcaption>`.
+- **Blocos de código retrô:** realce de sintaxe via Shiki com temas 16-bit customizados (Claro EGA sobre creme / Escuro Borland Turbo Pascal sobre azul-noite), rótulo de linguagem no topo e `tabindex="0"` para rolagem por teclado.
+
+## 4. Regras de escrita, acessibilidade e segurança
 
 - **Idioma e tom:** **PT-BR** claro, técnico e acolhedor, sem jargões excludentes e sem piadas internas que afastem iniciantes.
 - **Semântica Markdown:**
-  - Comece o corpo do artigo em **`##`** (o `<h1>` é renderizado pelo layout da página), sem pular níveis de título.
+  - Comece o texto em **`##`** (o `<h1>` é renderizado pelo layout da página), sem pular níveis de título.
   - Use texto descritivo em links (evite *"clique aqui"*).
   - Declare sempre a linguagem em blocos de código (ex.: `` ```bash ``, `` ```python ``, `` ```c ``).
 - **Segurança de conteúdo (obrigatório):**
-  - **Proibido** HTML bruto (`<script>`, `<iframe>`, `<style>`, atributos `on*`).
-  - **Proibido** esquemas `javascript:`, `data:` ou `vbscript:` em links/imagens.
+  - **Proibido** HTML ativo/perigoso (`<script>`, `<iframe>`, `<object>`, `<embed>`, `<style>`, `<svg>`, `<form>`, `<input>`, atributos `on*`).
+  - **Proibido** esquemas `javascript:`, `vbscript:` ou `data:text/html` em links/imagens.
   - Use URLs `https://` diretas e verificáveis (sem encurtadores opacos).
   - Proibido incluir caracteres Unicode invisíveis ou bidi (mitigação contra *Trojan Source*).
   - Nunca publique segredos, credenciais, IPs internos sensíveis ou informações privadas de terceiros.
 
-## 4. Imagens, mídia, desempenho e privacidade
+## 5. Imagens, mídia, desempenho e privacidade
 
 - **Sem *hotlinking* externo:** toda imagem deve ser versionada localmente no repositório.
 - **Formatos e orçamentos:**
@@ -82,6 +94,6 @@ lang: "pt-BR"
   - Mascare e-mails, tokens, abas pessoais e caminhos locais (`/home/<usuário>`) em capturas de tela e logs.
   - Garanta consentimento prévio caso haja pessoas identificáveis em fotos (e autorização de responsável legal para menores — LGPD Art. 14).
 
-## 5. Licenciamento
+## 6. Licenciamento
 
 Enquanto não houver decisão formal em ADR para licenciamento dual (por exemplo, código sob GNU AGPLv3 e artigos/mídia sob CC BY-SA 4.0), todo artigo e mídia versionados neste repositório ficam cobertos pela licença vigente em [`LICENSE`](../LICENSE) (**GNU AGPLv3**). Ao abrir o PR, confirme que o conteúdo é de autoria própria ou possui autorização explícita e créditos documentados.

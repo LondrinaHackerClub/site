@@ -1,4 +1,13 @@
 import { defineConfig } from 'astro/config';
+import { remarkAlert } from 'remark-github-blockquote-alert';
+import remarkMath from 'remark-math';
+import remarkEmoji from 'remark-emoji';
+import rehypeKatex from 'rehype-katex';
+import rehypeSlug from 'rehype-slug';
+import rehypeAutolinkHeadings from 'rehype-autolink-headings';
+import remarkMermaidStatic from './src/plugins/remark-mermaid-static.mjs';
+import rehypeCodeFrame from './src/plugins/rehype-code-frame.mjs';
+import { lhcRetroLight, lhcRetroDark } from './src/styles/shiki-retro-themes.mjs';
 
 const siteUrl = process.env.SITE_URL || 'https://londrinahackerclub.github.io';
 const basePath = process.env.BASE_PATH || '/';
@@ -9,10 +18,38 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'ignore',
   markdown: {
+    gfm: true,
+    remarkRehype: {
+      footnoteLabel: 'Notas de rodapé',
+      footnoteBackLabel: 'Voltar ao conteúdo',
+      footnoteLabelTagName: 'h2',
+    },
+    remarkPlugins: [remarkMermaidStatic, remarkAlert, remarkMath, remarkEmoji],
+    rehypePlugins: [
+      rehypeSlug,
+      [
+        rehypeAutolinkHeadings,
+        {
+          behavior: 'append',
+          properties: {
+            className: ['heading-anchor'],
+            ariaLabel: 'Link direto para esta seção',
+          },
+          content: {
+            type: 'element',
+            tagName: 'span',
+            properties: { ariaHidden: 'true' },
+            children: [{ type: 'text', value: '#' }],
+          },
+        },
+      ],
+      rehypeKatex,
+      rehypeCodeFrame,
+    ],
     shikiConfig: {
       themes: {
-        light: 'github-light',
-        dark: 'github-dark',
+        light: lhcRetroLight,
+        dark: lhcRetroDark,
       },
       wrap: false,
     },

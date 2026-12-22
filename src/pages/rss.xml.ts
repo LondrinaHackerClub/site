@@ -1,11 +1,9 @@
 import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
-import { getCollection } from 'astro:content';
+import { getPublishedPosts } from '../utils/blog';
 
 export async function GET(context: APIContext) {
-  const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
-    (a, b) => new Date(b.data.published_at).getTime() - new Date(a.data.published_at).getTime()
-  );
+  const posts = await getPublishedPosts();
   const site = context.site ?? new URL('https://londrinahackerclub.github.io');
   const base = import.meta.env.BASE_URL || '/';
   const normalizedBase = base.endsWith('/') ? base : `${base}/`;

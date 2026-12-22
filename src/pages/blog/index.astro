@@ -1,13 +1,11 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PixelIcons from '../../components/art/PixelIcons.astro';
 import { estimateReadingTime, formatDateBR } from '../../utils/date';
+import { getPublishedPosts } from '../../utils/blog';
 import { withBase } from '../../utils/url';
 
-const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
-  (a, b) => new Date(b.data.published_at).getTime() - new Date(a.data.published_at).getTime()
-);
+const posts = await getPublishedPosts();
 ---
 
 <BaseLayout

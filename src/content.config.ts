@@ -2,10 +2,13 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-const isoWithOffset = z.string().regex(
-  /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?([+-]\d{2}:\d{2}|Z)$/,
-  'Use ISO-8601 com offset explícito (ex.: 2027-01-23T14:00-03:00).'
-);
+const isoWithOffset = z
+  .string()
+  .regex(
+    /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?([+-]\d{2}:\d{2}|Z)$/,
+    'Use ISO-8601 com offset explícito (ex.: 2027-01-23T14:00-03:00).'
+  )
+  .refine((v) => !Number.isNaN(Date.parse(v)), 'Data ISO-8601 inválida.');
 
 const slugSchema = z.string().regex(
   /^[a-z0-9]+(?:-[a-z0-9]+)*$/,
