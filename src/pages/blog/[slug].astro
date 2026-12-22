@@ -1,0 +1,62 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { estimateReadingTime, formatDateTimeBR } from '../../utils/date';
+import { withBase } from '../../utils/url';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.data.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const readingMinutes = estimateReadingTime(post.body ?? '');
+---
+
+<BaseLayout title={post.data.title} description={post.data.summary} current="blog">
+  <div class="article-surface">
+    <div class="container-narrow">
+      <p style="margin-bottom:20px;">
+        <a href={withBase('blog/')}>← Voltar para o blog</a>
+      </p>
+
+      <article>
+        <header class="article-header">
+          <ul class="tag-list" style="margin-bottom:12px;">
+            {post.data.tags.map((tag) => (
+              <li class="badge badge-info">#{tag}</li>
+            ))}
+          </ul>
+          <h1>{post.data.title}</h1>
+          <p class="card-meta" style="margin:0;">
+            <span>
+              Por {post.data.authors.map((a) => (a.handle ? `${a.name} (${a.handle})` : a.name)).join(', ')}
+            </span>
+            <span>· <time datetime={post.data.published_at}>{formatDateTimeBR(post.data.published_at)}</time></span>
+            <span>· {readingMinutes} min de leitura</span>
+          </p>
+        </header>
+
+        <div class="prose">
+          <Content />
+        </div>
+      </article>
+
+      <hr style="border:0;border-top:3px solid var(--border-subtle);margin:40px 0 24px;" />
+      <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;">
+        <a class="px-btn px-btn-ghost" href={withBase('blog/')}>← Mais artigos</a>
+        <a
+          class="px-btn px-btn-primary"
+          href="https://github.com/LondrinaHackerClub/site/blob/main/docs/guia-blog.md"
+          rel="noopener noreferrer"
+        >
+          Escrever um artigo via PR
+        </a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

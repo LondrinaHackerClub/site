@@ -1,0 +1,181 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LondrinaSkyline from '../components/art/LondrinaSkyline.astro';
+import PixelIcons from '../components/art/PixelIcons.astro';
+import PixelDivider from '../components/art/PixelDivider.astro';
+import { formatDateBR, formatEventRangeBR } from '../utils/date';
+import { withBase } from '../utils/url';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => new Date(b.data.published_at).getTime() - new Date(a.data.published_at).getTime())
+  .slice(0, 3);
+
+const now = Date.now();
+const allEvents = await getCollection('eventos');
+const upcomingEvents = allEvents
+  .filter((e) => new Date(e.data.end_at).getTime() >= now && e.data.status !== 'CANCELLED')
+  .sort((a, b) => new Date(a.data.start_at).getTime() - new Date(b.data.start_at).getTime())
+  .slice(0, 3);
+
+const statusLabel = {
+  CONFIRMED: { text: 'Confirmado', cls: 'badge badge-ok' },
+  TENTATIVE: { text: 'A confirmar', cls: 'badge badge-warn' },
+  CANCELLED: { text: 'Cancelado', cls: 'badge badge-cancel' },
+} as const;
+
+const modalityLabel = {
+  presencial: 'Presencial',
+  online: 'Online',
+  hibrido: 'Híbrido',
+} as const;
+---
+
+<BaseLayout title="Início" current="home">
+  <!-- Hero -->
+  <section class="section">
+    <div class="container">
+      <div class="hero-frame">
+        <div class="hero-grid">
+          <div>
+            <p class="hero-kicker">
+              <PixelIcons name="cruzeiro" size={16} />
+              <span>lhc@043:~$ cat /etc/sobre.txt</span>
+            </p>
+            <h1>Londrina Hacker Clube — Londrina/PR (043)</h1>
+            <p class="hero-lead">
+              Comunidade aberta de segurança da informação, hardware hacking, redes, software livre e cultura maker na terra roxa.
+            </p>
+            <div class="hero-actions">
+              <a class="px-btn px-btn-primary" href={withBase('blog/')}>
+                <PixelIcons name="disquete" size={16} />
+                <span>Ler Blog</span>
+              </a>
+              <a class="px-btn px-btn-secondary" href={withBase('eventos/')}>
+                <span>Ver Eventos</span>
+              </a>
+              <a class="px-btn px-btn-ghost" href={withBase('#comunidade')}>
+                <span>Comunidade</span>
+              </a>
+            </div>
+          </div>
+          <LondrinaSkyline />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <PixelDivider variant="bayer" />
+  </div>
+
+  <!-- Últimos Artigos -->
+  <section class="section" aria-labelledby="sec-blog">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-title-group hover-anim">
+          <PixelIcons name="cafe" size={24} />
+          <h2 id="sec-blog">Últimos artigos do blog</h2>
+        </div>
+        <a href={withBase('blog/')}>Ver todos →</a>
+      </div>
+
+      <div class="card-grid card-grid-2">
+        {posts.map((post) => (
+          <article class="px-card">
+            <div class="card-meta">
+              <time datetime={post.data.published_at}>{formatDateBR(post.data.published_at)}</time>
+              <span>· {post.data.authors.map((a) => a.name).join(', ')}</span>
+            </div>
+            <h3>
+              <a href={withBase(`blog/${post.data.slug}/`)}>{post.data.title}</a>
+            </h3>
+            <p style="margin:0;color:var(--text-muted);">{post.data.summary}</p>
+            <ul class="tag-list">
+              {post.data.tags.map((tag) => (
+                <li class="badge badge-info">#{tag}</li>
+              ))}
+            </ul>
+            <div class="card-footer">
+              <a class="px-btn px-btn-ghost" href={withBase(`blog/${post.data.slug}/`)}>Ler artigo</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <PixelDivider variant="pcb" />
+  </div>
+
+  <!-- Próximos Eventos -->
+  <section class="section" aria-labelledby="sec-eventos">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-title-group hover-anim">
+          <PixelIcons name="concha" size={24} />
+          <h2 id="sec-eventos">Próximos eventos</h2>
+        </div>
+        <a href={withBase('eventos/')}>Calendário completo →</a>
+      </div>
+
+      {upcomingEvents.length > 0 ? (
+        <div class="card-grid card-grid-2">
+          {upcomingEvents.map((ev) => (
+            <article class="px-card event-badge-card">
+              <div class="event-date-row">
+                <time datetime={ev.data.start_at}>{formatEventRangeBR(ev.data.start_at, ev.data.end_at)}</time>
+              </div>
+              <h3>
+                <a href={withBase(`eventos/${ev.data.slug}/`)}>{ev.data.title}</a>
+              </h3>
+              <p class="card-meta" style="margin:0;">
+                <span>{modalityLabel[ev.data.modality]}</span>
+                <span>· {ev.data.location}</span>
+              </p>
+              <p style="margin:0;color:var(--text-muted);">{ev.data.description}</p>
+              <div class="card-footer">
+                <span class={statusLabel[ev.data.status].cls}>{statusLabel[ev.data.status].text}</span>
+                <a class="px-btn px-btn-ghost" href={withBase(`eventos/${ev.data.slug}.ics`)}>Baixar .ics</a>
+              </div>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <div class="px-card">
+          <p style="margin:0;">Nenhum encontro futuro cadastrado no momento. Sugira um evento pelo GitHub!</p>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- Comunidade / Canais -->
+  <section id="comunidade" class="section" aria-labelledby="sec-comunidade">
+    <div class="container">
+      <div class="community-box">
+        <PixelIcons name="cabine" size={64} class="pixel-art" />
+        <div>
+          <h2 id="sec-comunidade">Comunidade e canais oficiais</h2>
+          <p style="margin:0;color:var(--text-muted);max-width:60ch;">
+            Participe das discussões, proponha pautas para o blog, divulgue encontros em Londrina e colabore diretamente neste repositório aberto.
+          </p>
+          <div class="channel-list">
+            <span class="badge badge-soon" aria-label="Link da comunidade no WhatsApp em breve">
+              WhatsApp · Em breve
+            </span>
+            <a class="px-btn px-btn-primary" href="https://github.com/LondrinaHackerClub/site" rel="noopener noreferrer">
+              GitHub do LHC
+            </a>
+            <a class="px-btn px-btn-ghost" href="https://github.com/LondrinaHackerClub/site/issues/new/choose" rel="noopener noreferrer">
+              Propor artigo ou evento
+            </a>
+            <a class="px-btn px-btn-ghost" href="mailto:contato@londrinahackerclub.com.br">
+              contato@londrinahackerclub.com.br
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

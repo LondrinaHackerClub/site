@@ -1,0 +1,80 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatEventRangeBR } from '../../utils/date';
+import { withBase } from '../../utils/url';
+
+export async function getStaticPaths() {
+  const events = await getCollection('eventos');
+  return events.map((event) => ({
+    params: { slug: event.data.slug },
+    props: { event },
+  }));
+}
+
+const { event } = Astro.props;
+const isPast = new Date(event.data.end_at).getTime() < Date.now();
+
+const statusLabel = {
+  CONFIRMED: { text: isPast ? 'Encerrado' : 'Confirmado', cls: isPast ? 'badge' : 'badge badge-ok' },
+  TENTATIVE: { text: 'A confirmar', cls: 'badge badge-warn' },
+  CANCELLED: { text: 'Cancelado', cls: 'badge badge-cancel' },
+} as const;
+
+const modalityLabel = {
+  presencial: 'Presencial',
+  online: 'Online',
+  hibrido: 'Híbrido',
+} as const;
+---
+
+<BaseLayout title={event.data.title} description={event.data.description} current="eventos">
+  <section class="section">
+    <div class="container-narrow">
+      <p style="margin-bottom:20px;">
+        <a href={withBase('eventos/')}>← Voltar para o calendário</a>
+      </p>
+
+      <article class="px-card event-badge-card">
+        <div class="event-date-row">
+          <time datetime={event.data.start_at}>{formatEventRangeBR(event.data.start_at, event.data.end_at)}</time>
+          <span class={statusLabel[event.data.status].cls}>{statusLabel[event.data.status].text}</span>
+        </div>
+
+        <h1 style="margin-bottom:8px;">{event.data.title}</h1>
+
+        <dl style="display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:8px 0;">
+          <dt class="font-mono" style="color:var(--text-muted);">Modalidade:</dt>
+          <dd style="margin:0;">{modalityLabel[event.data.modality]}</dd>
+          <dt class="font-mono" style="color:var(--text-muted);">Local:</dt>
+          <dd style="margin:0;">{event.data.location}</dd>
+          {event.data.audience && (
+            <>
+              <dt class="font-mono" style="color:var(--text-muted);">Público:</dt>
+              <dd style="margin:0;">{event.data.audience}</dd>
+            </>
+          )}
+          {event.data.accessibility_notes && (
+            <>
+              <dt class="font-mono" style="color:var(--text-muted);">Acessibilidade:</dt>
+              <dd style="margin:0;">{event.data.accessibility_notes}</dd>
+            </>
+          )}
+        </dl>
+
+        <p style="font-size:1.05rem;line-height:1.65;margin:8px 0;">{event.data.description}</p>
+
+        <div class="card-footer">
+          <a class="px-btn px-btn-primary" href={withBase(`eventos/${event.data.slug}.ics`)}>
+            Baixar convite .ics
+          </a>
+          {event.data.rsvp_url && (
+            <a class="px-btn px-btn-secondary" href={event.data.rsvp_url} rel="noopener noreferrer">
+              Link oficial do evento
+            </a>
+          )}
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>
