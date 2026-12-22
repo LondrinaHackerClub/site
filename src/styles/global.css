@@ -1065,6 +1065,45 @@ main {
   border-left: 2px solid var(--border-subtle);
 }
 
+.prose .article-toc {
+  margin: 24px 0 28px;
+}
+
+.prose .article-toc details {
+  margin: 0;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+.prose .article-toc summary {
+  padding: 12px 16px;
+  display: flex;
+}
+
+.prose .article-toc summary::before,
+.prose .article-toc details[open] > summary::before {
+  content: none;
+}
+
+.prose .article-toc ol {
+  margin: 0;
+}
+
+.prose .article-toc > .article-toc-details > .article-toc-list {
+  margin: 0;
+  padding: 12px 18px 14px 18px;
+}
+
+.prose .article-toc .article-toc-sublist {
+  margin: 4px 0 8px;
+  padding: 0 0 0 18px;
+}
+
+.prose .article-toc li {
+  margin: 4px 0;
+}
+
 /* ================= Área de Leitura do Blog (100% lisa) ================= */
 .breadcrumb {
   display: flex;

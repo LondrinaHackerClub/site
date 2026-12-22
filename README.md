@@ -4,7 +4,7 @@
 
 Repositório oficial do site principal do **Londrina Hacker Clube (LHC)** — comunidade aberta de segurança da informação, hardware hacking, redes, software livre e cultura maker em Londrina, Paraná.
 
-O site é **100% estático**, hospedado no **GitHub Pages**, sem servidor próprio, sem banco de dados, sem formulários dinâmicos, sem cookies e sem rastreadores de terceiros.
+O site é **100% estático**, publicado em **[lhc.seg.br](https://lhc.seg.br)** via **GitHub Pages**, sem servidor próprio, sem banco de dados, sem formulários dinâmicos, sem cookies e sem rastreadores de terceiros.
 
 ## Escopo inicial
 
@@ -47,7 +47,7 @@ Quem estiver dando os primeiros passos no Git ou no GitHub pode contribuir diret
 
 ## Status do projeto
 
-O site estático em **Astro 7** está ativo com identidade Pixel Art 16-bit (**Claro SNES/GBA** e **Escuro SNES/DOS VGA 16**), blog com índice automático, busca/filtros, Markdown estendido (GFM, alertas, KaTeX e 21 tipos de diagrama Mermaid), feed **RSS 2.0** estilizado (`rss.xsl`), calendário de eventos com filtros, exportação `.ics`, atalhos para **Google Agenda** e **Outlook**, links clicáveis de local/sala online e suíte de validação automatizada. Veja a [ADR 0002](docs/adr/0002-stack-astro-conteudo.md) e os comandos locais em [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md).
+O site estático em **Astro 7** está publicado em **`https://lhc.seg.br`** (configurado via `public/CNAME` e GitHub Pages) com identidade Pixel Art 16-bit (**Claro SNES/GBA** e **Escuro SNES/DOS VGA 16**), blog com índice automático após o resumo inicial, busca/filtros, Markdown estendido (GFM, alertas, KaTeX e 21 tipos de diagrama Mermaid), feed **RSS 2.0** estilizado (`rss.xsl`), calendário de eventos com filtros, exportação `.ics`, atalhos para **Google Agenda** e **Outlook**, links clicáveis de local/sala online e suíte de validação automatizada. Veja a [ADR 0002](docs/adr/0002-stack-astro-conteudo.md) e os comandos locais em [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md).
 
 ## Contato
 

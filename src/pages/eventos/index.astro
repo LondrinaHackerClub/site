@@ -50,77 +50,95 @@ const allTags = Array.from(new Set(events.flatMap((e) => e.data.tags ?? []))).so
 
       <p class="prompt-line" aria-hidden="true">lhc@043:~$ ls -lt ./eventos/</p>
 
-      <form class="filter-bar" role="search" aria-label="Filtrar eventos" data-filter-bar="eventos">
-        <div class="filter-grid filter-grid-events">
-          <div class="filter-field">
-            <label class="filter-label" for="filtro-evento-q">
-              <PixelIcons name="busca" size={16} />
-              <span>Buscar</span>
-            </label>
-            <input
-              id="filtro-evento-q"
-              class="filter-input"
-              type="search"
-              name="q"
-              placeholder="Título, local, público ou assunto…"
-              autocomplete="off"
-            />
-          </div>
-
-          <div class="filter-field">
-            <label class="filter-label" for="filtro-evento-status">Status</label>
-            <select id="filtro-evento-status" class="filter-select" name="status">
-              <option value="">Todos os status</option>
-              <option value="CONFIRMED">Confirmado</option>
-              <option value="TENTATIVE">A confirmar</option>
-              <option value="CANCELLED">Cancelado</option>
-              <option value="ENDED">Encerrado</option>
-            </select>
-          </div>
-
-          <div class="filter-field">
-            <label class="filter-label" for="filtro-evento-modalidade">Modalidade</label>
-            <select id="filtro-evento-modalidade" class="filter-select" name="modalidade">
-              <option value="">Todas</option>
-              <option value="presencial">Presencial</option>
-              <option value="online">Online</option>
-              <option value="hibrido">Híbrido</option>
-            </select>
-          </div>
-
-          {allTags.length > 0 && (
-            <div class="filter-field">
-              <label class="filter-label" for="filtro-evento-tag">Tag</label>
-              <select id="filtro-evento-tag" class="filter-select" name="tag">
-                <option value="">Todas as tags</option>
-                {allTags.map((tag) => (
-                  <option value={tag}>#{tag}</option>
-                ))}
-              </select>
-            </div>
-          )}
-
-        </div>
-
-        <div class="filter-footer">
-          <p class="filter-status" role="status" aria-live="polite" aria-atomic="true" data-filter-status>
-            Exibindo {events.length} de {events.length} evento(s) — ordem cronológica (mais atual primeiro).
-          </p>
-          <button type="button" class="px-btn px-btn-ghost" data-filter-reset hidden>
-            Limpar filtros
-          </button>
-        </div>
-      </form>
-
       {events.length > 0 ? (
-        <div class="card-grid card-grid-2" data-filter-list>
-          {events.map((ev) => (
-            <EventCard event={ev} headingTag="h2" site={Astro.site} filterable nowMs={nowMs} />
-          ))}
-        </div>
+        <>
+          <form class="filter-bar" role="search" aria-label="Filtrar eventos" data-filter-bar="eventos">
+            <div class="filter-grid filter-grid-events">
+              <div class="filter-field">
+                <label class="filter-label" for="filtro-evento-q">
+                  <PixelIcons name="busca" size={16} />
+                  <span>Buscar</span>
+                </label>
+                <input
+                  id="filtro-evento-q"
+                  class="filter-input"
+                  type="search"
+                  name="q"
+                  placeholder="Título, local, público ou assunto…"
+                  autocomplete="off"
+                />
+              </div>
+
+              <div class="filter-field">
+                <label class="filter-label" for="filtro-evento-status">Status</label>
+                <select id="filtro-evento-status" class="filter-select" name="status">
+                  <option value="">Todos os status</option>
+                  <option value="CONFIRMED">Confirmado</option>
+                  <option value="TENTATIVE">A confirmar</option>
+                  <option value="CANCELLED">Cancelado</option>
+                  <option value="ENDED">Encerrado</option>
+                </select>
+              </div>
+
+              <div class="filter-field">
+                <label class="filter-label" for="filtro-evento-modalidade">Modalidade</label>
+                <select id="filtro-evento-modalidade" class="filter-select" name="modalidade">
+                  <option value="">Todas</option>
+                  <option value="presencial">Presencial</option>
+                  <option value="online">Online</option>
+                  <option value="hibrido">Híbrido</option>
+                </select>
+              </div>
+
+              {allTags.length > 0 && (
+                <div class="filter-field">
+                  <label class="filter-label" for="filtro-evento-tag">Tag</label>
+                  <select id="filtro-evento-tag" class="filter-select" name="tag">
+                    <option value="">Todas as tags</option>
+                    {allTags.map((tag) => (
+                      <option value={tag}>#{tag}</option>
+                    ))}
+                  </select>
+                </div>
+              )}
+
+            </div>
+
+            <div class="filter-footer">
+              <p class="filter-status" role="status" aria-live="polite" aria-atomic="true" data-filter-status>
+                Exibindo {events.length} de {events.length} evento(s) — ordem cronológica (mais atual primeiro).
+              </p>
+              <button type="button" class="px-btn px-btn-ghost" data-filter-reset hidden>
+                Limpar filtros
+              </button>
+            </div>
+          </form>
+
+          <div class="card-grid card-grid-2" data-filter-list>
+            {events.map((ev) => (
+              <EventCard event={ev} headingTag="h2" site={Astro.site} filterable nowMs={nowMs} />
+            ))}
+          </div>
+        </>
       ) : (
         <div class="px-card">
-          <p>Nenhum evento cadastrado no momento.</p>
+          <p>Nenhum evento cadastrado no momento. Proponha um encontro presencial em Londrina, sessão online ou oficina aberta pela comunidade.</p>
+          <div class="card-footer" style="display:flex;flex-wrap:wrap;gap:10px;">
+            <a
+              class="px-btn px-btn-primary"
+              href="https://github.com/LondrinaHackerClub/site/issues/new?template=04-evento.yml"
+              rel="noopener noreferrer"
+            >
+              Propor via Issue
+            </a>
+            <a
+              class="px-btn px-btn-ghost"
+              href="https://github.com/LondrinaHackerClub/site/blob/main/docs/guia-eventos.md"
+              rel="noopener noreferrer"
+            >
+              Enviar evento via PR
+            </a>
+          </div>
         </div>
       )}
 

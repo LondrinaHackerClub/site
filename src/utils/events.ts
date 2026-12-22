@@ -26,7 +26,7 @@ export function normalizeBasePath(base: string = import.meta.env.BASE_URL || '/'
 }
 
 export function buildCanonicalUrl(relativePath: string, site?: URL | string): string {
-  const origin = new URL(site ?? 'https://londrinahackerclub.github.io').origin;
+  const origin = new URL(site ?? 'https://lhc.seg.br').origin;
   const base = normalizeBasePath();
   const clean = relativePath.replace(/^\/+/, '');
   return new URL(`${base}${clean}`, origin).href;
