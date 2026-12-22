@@ -1,0 +1,188 @@
+/* Fontes auto-hospedadas em .woff2 (zero CDNs externos) — apenas latin + latin-ext */
+@import '@fontsource/silkscreen/latin-400.css';
+@import '@fontsource/silkscreen/latin-ext-400.css';
+@import '@fontsource/silkscreen/latin-700.css';
+@import '@fontsource/silkscreen/latin-ext-700.css';
+
+@import '@fontsource/ibm-plex-sans/latin-400.css';
+@import '@fontsource/ibm-plex-sans/latin-ext-400.css';
+@import '@fontsource/ibm-plex-sans/latin-600.css';
+@import '@fontsource/ibm-plex-sans/latin-ext-600.css';
+@import '@fontsource/ibm-plex-sans/latin-700.css';
+@import '@fontsource/ibm-plex-sans/latin-ext-700.css';
+
+@import '@fontsource/ibm-plex-mono/latin-400.css';
+@import '@fontsource/ibm-plex-mono/latin-ext-400.css';
+@import '@fontsource/ibm-plex-mono/latin-600.css';
+@import '@fontsource/ibm-plex-mono/latin-ext-600.css';
+
+:root,
+[data-theme='light'] {
+  /* Tipografia */
+  --font-pixel: 'Silkscreen', 'IBM Plex Mono', monospace;
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* Tema Claro — "Dia no Calçadão" (WCAG 2.2 AA/AAA) */
+  --bg-canvas: #f4ede1;
+  --bg-surface: #e8dec8;
+  --bg-code: #e8dec8;
+  --text-primary: #181210;
+  --text-muted: #4a3228;
+  --border-hard: #6e5b4f;
+  --border-subtle: #c7b89e;
+  --shadow-pixel: #261c18;
+
+  --accent-terra-fill: #a8322d;
+  --accent-terra-text: #a8322d;
+  --accent-ipe-fill: #f5b700;
+  --accent-ipe-text: #855800;
+  --accent-igapo: #175966;
+  --accent-verde: #1d6b42;
+  --focus-ring: #73358c;
+
+  /* Textura sutil petit pavé de café (Dia) */
+  --petit-pave-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='12' shape-rendering='crispEdges'%3E%3Crect x='2' y='2' width='4' height='4' fill='%23261C18'/%3E%3Crect x='10' y='6' width='4' height='4' fill='%23261C18'/%3E%3Crect x='18' y='2' width='4' height='4' fill='%23261C18'/%3E%3Crect x='26' y='6' width='4' height='4' fill='%23261C18'/%3E%3C/svg%3E");
+
+  /* Skyline — Palette Swap Dia */
+  --sky-top: #7bc2d9;
+  --sky-mid: #9ed8e6;
+  --sky-horizon: #f2dfb6;
+  --far-city: #6e8896;
+  --ground-grass: #2e8b57;
+  --ground-terra: #a8322d;
+  --lake-top: #38b6c8;
+  --lake-deep: #1e6b7b;
+  --lake-glint: #f4ede1;
+  --catedral-wall: #e8dec8;
+  --catedral-shadow: #a59882;
+  --vitral-1: #38b6c8;
+  --vitral-2: #f5b700;
+  --vitral-3: #c82333;
+  --ipe-leaf: #f5b700;
+  --ipe-shade: #b87d00;
+  --star-color: #f4ede1;
+}
+
+:root .sky-night-only,
+[data-theme='light'] .sky-night-only {
+  display: none;
+}
+
+:root .sky-day-only,
+[data-theme='light'] .sky-day-only {
+  display: inline;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg-canvas: #181214;
+    --bg-surface: #261d20;
+    --bg-code: #0f1d2e;
+    --text-primary: #f4ede1;
+    --text-muted: #c7b89e;
+    --border-hard: #8a766d;
+    --border-subtle: #4a3a36;
+    --shadow-pixel: #0d090a;
+
+    --accent-terra-fill: #a8322d;
+    --accent-terra-text: #f06a5e;
+    --accent-ipe-fill: #f5b700;
+    --accent-ipe-text: #f5b700;
+    --accent-igapo: #38b6c8;
+    --accent-verde: #3fe07a;
+    --focus-ring: #ffe066;
+
+    --petit-pave-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='12' shape-rendering='crispEdges'%3E%3Crect x='2' y='2' width='4' height='4' fill='%23F4EDE1'/%3E%3Crect x='10' y='6' width='4' height='4' fill='%23F4EDE1'/%3E%3Crect x='18' y='2' width='4' height='4' fill='%23F4EDE1'/%3E%3Crect x='26' y='6' width='4' height='4' fill='%23F4EDE1'/%3E%3C/svg%3E");
+
+    --sky-top: #0c1424;
+    --sky-mid: #16243d;
+    --sky-horizon: #2d2336;
+    --far-city: #1f1926;
+    --ground-grass: #1b4d33;
+    --ground-terra: #6e1d1b;
+    --lake-top: #143647;
+    --lake-deep: #0b1e29;
+    --lake-glint: #38b6c8;
+    --catedral-wall: #c7b89e;
+    --catedral-shadow: #6e5b4f;
+    --vitral-1: #38b6c8;
+    --vitral-2: #ffe066;
+    --vitral-3: #d94b43;
+    --ipe-leaf: #d99b00;
+    --ipe-shade: #7a5200;
+    --star-color: #d8dde6;
+  }
+
+  :root:not([data-theme='light']) .sky-day-only {
+    display: none;
+  }
+
+  :root:not([data-theme='light']) .sky-night-only {
+    display: inline;
+  }
+
+  :root:not([data-theme='light']) .astro-code,
+  :root:not([data-theme='light']) .astro-code span {
+    color: var(--shiki-dark) !important;
+    background-color: var(--bg-code) !important;
+  }
+}
+
+[data-theme='dark'] {
+  --bg-canvas: #181214;
+  --bg-surface: #261d20;
+  --bg-code: #0f1d2e;
+  --text-primary: #f4ede1;
+  --text-muted: #c7b89e;
+  --border-hard: #8a766d;
+  --border-subtle: #4a3a36;
+  --shadow-pixel: #0d090a;
+
+  --accent-terra-fill: #a8322d;
+  --accent-terra-text: #f06a5e;
+  --accent-ipe-fill: #f5b700;
+  --accent-ipe-text: #f5b700;
+  --accent-igapo: #38b6c8;
+  --accent-verde: #3fe07a;
+  --focus-ring: #ffe066;
+
+  --petit-pave-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='12' shape-rendering='crispEdges'%3E%3Crect x='2' y='2' width='4' height='4' fill='%23F4EDE1'/%3E%3Crect x='10' y='6' width='4' height='4' fill='%23F4EDE1'/%3E%3Crect x='18' y='2' width='4' height='4' fill='%23F4EDE1'/%3E%3Crect x='26' y='6' width='4' height='4' fill='%23F4EDE1'/%3E%3C/svg%3E");
+
+  --sky-top: #0c1424;
+  --sky-mid: #16243d;
+  --sky-horizon: #2d2336;
+  --far-city: #1f1926;
+  --ground-grass: #1b4d33;
+  --ground-terra: #6e1d1b;
+  --lake-top: #143647;
+  --lake-deep: #0b1e29;
+  --lake-glint: #38b6c8;
+  --catedral-wall: #c7b89e;
+  --catedral-shadow: #6e5b4f;
+  --vitral-1: #38b6c8;
+  --vitral-2: #ffe066;
+  --vitral-3: #d94b43;
+  --ipe-leaf: #d99b00;
+  --ipe-shade: #7a5200;
+  --star-color: #d8dde6;
+}
+
+[data-theme='dark'] .sky-day-only {
+  display: none;
+}
+
+[data-theme='dark'] .sky-night-only {
+  display: inline;
+}
+
+[data-theme='dark'] .astro-code,
+[data-theme='dark'] .astro-code span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--bg-code) !important;
+}
+
+[data-theme='light'] .astro-code,
+[data-theme='light'] .astro-code span {
+  background-color: var(--bg-code) !important;
+}

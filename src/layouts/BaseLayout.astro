@@ -1,0 +1,100 @@
+---
+import '../styles/tokens.css';
+import '../styles/global.css';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import PixelIcons from '../components/art/PixelIcons.astro';
+import { withBase } from '../utils/url';
+
+interface Props {
+  title: string;
+  description?: string;
+  current?: 'home' | 'blog' | 'eventos' | '404';
+}
+
+const {
+  title,
+  description = 'Londrina Hacker Clube (LHC — Londrina/PR · 043): blog comunitário, calendário de eventos e cultura hacker.',
+  current = 'home',
+} = Astro.props;
+
+const fullTitle = title === 'Início'
+  ? 'Londrina Hacker Clube (LHC) — Londrina/PR (043)'
+  : `${title} · Londrina Hacker Clube (LHC)`;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
+    <link rel="alternate" type="application/rss+xml" title="Blog do Londrina Hacker Clube" href={withBase('rss.xml')} />
+    <title>{fullTitle}</title>
+    <script is:inline>
+      try{var t=localStorage.getItem('lhc-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t)}}catch(e){}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="site-header">
+      <div class="petit-pave-strip" aria-hidden="true"></div>
+      <div class="container header-inner">
+        <a class="brand-link" href={withBase('')}>
+          <span class="brand-pill" aria-hidden="true">
+            <PixelIcons name="cruzeiro" size={16} />
+            <span>LHC // 043</span>
+          </span>
+          <span>
+            <span class="brand-name">Londrina Hacker Clube</span>
+            <span class="brand-city">Londrina · PR</span>
+          </span>
+        </a>
+
+        <div class="header-controls">
+          <nav class="site-nav" aria-label="Navegação principal">
+            <a class="nav-link" href={withBase('')} aria-current={current === 'home' ? 'page' : undefined}>Início</a>
+            <a class="nav-link" href={withBase('blog/')} aria-current={current === 'blog' ? 'page' : undefined}>Blog</a>
+            <a class="nav-link" href={withBase('eventos/')} aria-current={current === 'eventos' ? 'page' : undefined}>Eventos</a>
+            <a class="nav-link" href={withBase('#comunidade')}>Comunidade</a>
+          </nav>
+          <ThemeToggle />
+        </div>
+      </div>
+    </header>
+
+    <main id="conteudo">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="petit-pave-strip" aria-hidden="true"></div>
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <PixelIcons name="glider" />
+          <div>
+            <strong>Londrina Hacker Clube</strong> · Londrina/PR (043)
+            <p class="footer-note">
+              Site estático · Sem cookies ou rastreadores · Licença GNU AGPLv3
+            </p>
+          </div>
+        </div>
+        <ul class="footer-links">
+          <li><a href={withBase('blog/')}>Blog</a></li>
+          <li><a href={withBase('eventos/')}>Eventos</a></li>
+          <li><a href={withBase('rss.xml')}>RSS</a></li>
+          <li><a href={withBase('eventos.ics')}>Calendário .ics</a></li>
+          <li><a href="https://github.com/LondrinaHackerClub/site" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://github.com/LondrinaHackerClub/site/blob/main/.github/CODE_OF_CONDUCT.md" rel="noopener noreferrer">Código de Conduta</a></li>
+        </ul>
+      </div>
+      <!-- LHC{p3_v3rm3lh0_16b1t_043} -->
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,72 @@
+---
+import PixelIcons from './art/PixelIcons.astro';
+---
+
+<div
+  class="theme-toggle"
+  role="group"
+  aria-label="Tema de cores"
+  title="Dia no Calçadão ↔ Noite no Igapó"
+>
+  <button type="button" class="theme-btn" data-theme-set="system" aria-pressed="true" title="Seguir preferência do sistema operacional">
+    <PixelIcons name="sistema" size={16} class="icon-16" />
+    <span>Sistema</span>
+  </button>
+  <button type="button" class="theme-btn" data-theme-set="light" aria-pressed="false" title="Claro — Dia no Calçadão">
+    <PixelIcons name="sol" size={16} class="icon-16" />
+    <span>Dia</span>
+  </button>
+  <button type="button" class="theme-btn" data-theme-set="dark" aria-pressed="false" title="Escuro — Noite no Igapó">
+    <PixelIcons name="lua" size={16} class="icon-16" />
+    <span>Noite</span>
+  </button>
+  <span class="sr-only" aria-live="polite" data-theme-status></span>
+</div>
+
+<script is:inline>
+  (() => {
+    const KEY = 'lhc-theme';
+    const root = document.documentElement;
+    const status = document.querySelector('[data-theme-status]');
+    const buttons = Array.from(document.querySelectorAll('[data-theme-set]'));
+    const labels = {
+      system: 'Tema automático do sistema ativado',
+      light: 'Tema claro (Dia no Calçadão) ativado',
+      dark: 'Tema escuro (Noite no Igapó) ativado',
+    };
+
+    const getStored = () => {
+      try {
+        const v = localStorage.getItem(KEY);
+        return v === 'light' || v === 'dark' ? v : 'system';
+      } catch {
+        return 'system';
+      }
+    };
+
+    const syncButtons = (mode) => {
+      for (const btn of buttons) {
+        btn.setAttribute('aria-pressed', String(btn.dataset.themeSet === mode));
+      }
+    };
+
+    const applyMode = (mode, announce = false) => {
+      if (mode === 'light' || mode === 'dark') {
+        root.setAttribute('data-theme', mode);
+      } else {
+        root.removeAttribute('data-theme');
+      }
+      try {
+        if (mode === 'system') localStorage.removeItem(KEY);
+        else localStorage.setItem(KEY, mode);
+      } catch {}
+      syncButtons(mode);
+      if (announce && status) status.textContent = labels[mode] || '';
+    };
+
+    syncButtons(getStored());
+    for (const btn of buttons) {
+      btn.addEventListener('click', () => applyMode(btn.dataset.themeSet || 'system', true));
+    }
+  })();
+</script>
