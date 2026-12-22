@@ -79,4 +79,235 @@ const readingMinutes = estimateReadingTime(post.body ?? '');
       </article>
     </div>
   </section>
+
+  <script>
+    const clientNodes = Array.from(
+      document.querySelectorAll<HTMLElement>('.mermaid-client[data-mermaid-source]')
+    );
+
+    if (clientNodes.length > 0) {
+      const resolveTheme = () => {
+        const attr = document.documentElement.getAttribute('data-theme');
+        if (attr === 'light' || attr === 'dark') return attr;
+        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      };
+
+      const getMermaidConfig = (isDark: boolean) => ({
+        startOnLoad: false,
+        securityLevel: 'strict' as const,
+        theme: 'base' as const,
+        fontFamily: "'Pixelify Sans', 'IBM Plex Mono', monospace",
+        flowchart: { htmlLabels: false, curve: 'linear' as const },
+        themeVariables: isDark
+          ? {
+              darkMode: true,
+              background: '#080D1F',
+              primaryColor: '#1A223B',
+              primaryTextColor: '#F8F4E6',
+              primaryBorderColor: '#55FFFF',
+              secondaryColor: '#232A48',
+              secondaryTextColor: '#F8F4E6',
+              secondaryBorderColor: '#F5B700',
+              tertiaryColor: '#141A2E',
+              tertiaryTextColor: '#C2CCE3',
+              tertiaryBorderColor: '#8B9BC2',
+              lineColor: '#55FFFF',
+              textColor: '#F8F4E6',
+              mainBkg: '#1A223B',
+              nodeBorder: '#55FFFF',
+              clusterBkg: '#11172B',
+              clusterBorder: '#8B9BC2',
+              edgeLabelBackground: '#080D1F',
+              noteBkgColor: '#232A48',
+              noteTextColor: '#F8F4E6',
+              noteBorderColor: '#F5B700',
+              gridColor: '#3A466B',
+              taskBkgColor: '#1A223B',
+              taskTextColor: '#F8F4E6',
+              taskBorderColor: '#55FFFF',
+              activeTaskBkgColor: '#F5B700',
+              activeTaskBorderColor: '#FFFF55',
+              sectionBkgColor: '#11172B',
+              altSectionBkgColor: '#141A2E',
+              pie1: '#F5B700',
+              pie2: '#55FFFF',
+              pie3: '#55FF88',
+              pie4: '#FF77FF',
+              pie5: '#FFB84D',
+              pie6: '#FF6666',
+              pieStrokeColor: '#04060D',
+              pieStrokeWidth: '2px',
+              pieOuterStrokeColor: '#8B9BC2',
+              pieOuterStrokeWidth: '2px',
+              pieSectionTextColor: '#0B0E1A',
+              pieTitleTextColor: '#FFFF55',
+              pieLegendTextColor: '#F8F4E6',
+              git0: '#F5B700',
+              git1: '#55FFFF',
+              git2: '#55FF88',
+              git3: '#FF77FF',
+              git4: '#FF6666',
+              gitBranchLabel0: '#0B0E1A',
+              gitBranchLabel1: '#0B0E1A',
+              gitBranchLabel2: '#0B0E1A',
+              commitLabelColor: '#F8F4E6',
+              commitLabelBackground: '#141A2E',
+              cScale0: '#1A223B',
+              cScale1: '#232A48',
+              cScale2: '#143038',
+              cScale3: '#2E2244',
+              cScale4: '#3A2328',
+              cScale5: '#1A3429',
+              cScaleLabel0: '#F8F4E6',
+              cScaleLabel1: '#F8F4E6',
+              cScaleLabel2: '#F8F4E6',
+              cScaleLabel3: '#F8F4E6',
+              cScaleLabel4: '#F8F4E6',
+              cScaleLabel5: '#F8F4E6',
+              quadrant1Fill: '#1A223B',
+              quadrant2Fill: '#141A2E',
+              quadrant3Fill: '#11172B',
+              quadrant4Fill: '#232A48',
+              quadrant1TextFill: '#FFFF55',
+              quadrant2TextFill: '#55FFFF',
+              quadrant3TextFill: '#C2CCE3',
+              quadrant4TextFill: '#55FF88',
+              quadrantPointFill: '#F5B700',
+              quadrantPointTextFill: '#F8F4E6',
+              quadrantInternalBorderStrokeFill: '#8B9BC2',
+              quadrantExternalBorderStrokeFill: '#55FFFF',
+              quadrantTitleFill: '#FFFF55',
+            }
+          : {
+              darkMode: false,
+              background: '#EBF3FC',
+              primaryColor: '#F7FBFF',
+              primaryTextColor: '#122038',
+              primaryBorderColor: '#0B4F9E',
+              secondaryColor: '#FFF3C4',
+              secondaryTextColor: '#122038',
+              secondaryBorderColor: '#9A5B00',
+              tertiaryColor: '#E2EEF9',
+              tertiaryTextColor: '#122038',
+              tertiaryBorderColor: '#183A6E',
+              lineColor: '#183A6E',
+              textColor: '#122038',
+              mainBkg: '#F7FBFF',
+              nodeBorder: '#0B4F9E',
+              clusterBkg: '#E2EEF9',
+              clusterBorder: '#183A6E',
+              edgeLabelBackground: '#EBF3FC',
+              noteBkgColor: '#FFF3C4',
+              noteTextColor: '#122038',
+              noteBorderColor: '#9A5B00',
+              gridColor: '#8CAAD0',
+              taskBkgColor: '#F7FBFF',
+              taskTextColor: '#122038',
+              taskBorderColor: '#0B4F9E',
+              activeTaskBkgColor: '#F5B700',
+              activeTaskBorderColor: '#102447',
+              sectionBkgColor: '#DCEBF7',
+              altSectionBkgColor: '#E6F1FC',
+              pie1: '#F5B700',
+              pie2: '#0B4F9E',
+              pie3: '#006633',
+              pie4: '#B82222',
+              pie5: '#6A1B9A',
+              pie6: '#2E7DB5',
+              pieStrokeColor: '#102447',
+              pieStrokeWidth: '2px',
+              pieOuterStrokeColor: '#183A6E',
+              pieOuterStrokeWidth: '2px',
+              pieSectionTextColor: '#FFFFFF',
+              pieTitleTextColor: '#122038',
+              pieLegendTextColor: '#122038',
+              git0: '#0B4F9E',
+              git1: '#B82222',
+              git2: '#006633',
+              git3: '#9A5B00',
+              git4: '#6A1B9A',
+              gitBranchLabel0: '#FFFFFF',
+              gitBranchLabel1: '#FFFFFF',
+              gitBranchLabel2: '#FFFFFF',
+              commitLabelColor: '#122038',
+              commitLabelBackground: '#F7FBFF',
+              cScale0: '#DCEBF7',
+              cScale1: '#FFF3C4',
+              cScale2: '#D8F2E4',
+              cScale3: '#F2E0FA',
+              cScale4: '#FADADA',
+              cScale5: '#E6F1FC',
+              cScaleLabel0: '#122038',
+              cScaleLabel1: '#122038',
+              cScaleLabel2: '#122038',
+              cScaleLabel3: '#122038',
+              cScaleLabel4: '#122038',
+              cScaleLabel5: '#122038',
+              quadrant1Fill: '#FFF3C4',
+              quadrant2Fill: '#DCEBF7',
+              quadrant3Fill: '#E6F1FC',
+              quadrant4Fill: '#D8F2E4',
+              quadrant1TextFill: '#122038',
+              quadrant2TextFill: '#122038',
+              quadrant3TextFill: '#122038',
+              quadrant4TextFill: '#122038',
+              quadrantPointFill: '#B82222',
+              quadrantPointTextFill: '#122038',
+              quadrantInternalBorderStrokeFill: '#183A6E',
+              quadrantExternalBorderStrokeFill: '#102447',
+              quadrantTitleFill: '#122038',
+            },
+      });
+
+      let renderSeq = 0;
+      let rendering = false;
+      let queued = false;
+
+      const renderAll = async () => {
+        if (rendering) {
+          queued = true;
+          return;
+        }
+        rendering = true;
+        const { default: mermaid } = await import('mermaid');
+        const isDark = resolveTheme() === 'dark';
+        mermaid.initialize(getMermaidConfig(isDark));
+        renderSeq += 1;
+
+        for (let i = 0; i < clientNodes.length; i += 1) {
+          const el = clientNodes[i];
+          const source = el.getAttribute('data-mermaid-source') || '';
+          const id = `lhc-mermaid-${renderSeq}-${i}`;
+          try {
+            const { svg } = await mermaid.render(id, source);
+            el.innerHTML = svg;
+            el.classList.remove('mermaid-error');
+            el.setAttribute('data-mermaid-ready', 'true');
+          } catch (err) {
+            const msg = err instanceof Error ? err.message : 'erro de renderização';
+            el.classList.add('mermaid-error');
+            el.setAttribute('data-mermaid-ready', 'error');
+            const cap = document.createElement('figcaption');
+            cap.textContent = `Erro ao renderizar diagrama Mermaid: ${msg}`;
+            const pre = document.createElement('pre');
+            const code = document.createElement('code');
+            code.textContent = source;
+            pre.appendChild(code);
+            el.replaceChildren(cap, pre);
+          }
+        }
+
+        rendering = false;
+        if (queued) {
+          queued = false;
+          void renderAll();
+        }
+      };
+
+      void renderAll();
+      window.addEventListener('lhc:themechange', () => {
+        void renderAll();
+      });
+    }
+  </script>
 </BaseLayout>

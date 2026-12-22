@@ -1228,6 +1228,28 @@ main {
   stroke: var(--mermaid-node-accent);
 }
 
+.prose .mermaid-diagram.mermaid-client pre.mermaid {
+  margin: 0;
+  width: 100%;
+  border: 0;
+  box-shadow: none;
+  padding: 8px 4px;
+  background: transparent;
+  font-size: 0.85rem;
+}
+
+.prose .mermaid-diagram.mermaid-client svg {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+
+.prose .mermaid-diagram.mermaid-error figcaption {
+  color: var(--badge-cancel);
+  margin-bottom: 10px;
+}
+
 /* Fórmulas matemáticas (KaTeX) */
 .prose .katex-display {
   margin: 1.5em 0;
