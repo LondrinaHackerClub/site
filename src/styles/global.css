@@ -740,11 +740,15 @@ main {
   margin: 0 0 18px;
 }
 
-.article-surface {
+.article-card {
   background: var(--bg-card);
-  border-top: 4px solid var(--border-hard);
-  border-bottom: 4px solid var(--border-hard);
-  padding: 32px 0 48px;
+  color: var(--text-primary);
+  border: 4px solid var(--border-hard);
+  box-shadow:
+    inset 3px 3px 0 0 var(--bevel-light),
+    inset -3px -3px 0 0 var(--bevel-dark),
+    6px 6px 0 0 var(--shadow-pixel);
+  padding: clamp(20px, 4vw, 36px);
 }
 
 .article-header {
@@ -865,7 +869,7 @@ main {
   top: 1px;
   width: 5px;
   height: 10px;
-  border: solid #fffdf8;
+  border: solid var(--check-ink);
   border-width: 0 3px 3px 0;
   transform: rotate(42deg);
 }
@@ -1169,9 +1173,12 @@ main {
 }
 
 .prose .mermaid-diagram {
+  position: relative;
   margin: 1.6em 0;
-  padding: 18px;
-  background: var(--bg-code);
+  padding: 46px 18px 20px;
+  background-color: var(--bg-code);
+  background-image: radial-gradient(var(--mermaid-grid) 1.5px, transparent 1.5px);
+  background-size: 16px 16px;
   border: 3px solid var(--border-hard);
   box-shadow:
     inset 2px 2px 0 0 var(--bevel-dark),
@@ -1183,10 +1190,64 @@ main {
   align-items: center;
 }
 
+.prose .mermaid-diagram::before {
+  content: attr(data-diagram);
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 3px 12px;
+  background: var(--bg-surface);
+  color: var(--accent-ipe-text);
+  border-bottom: 2px solid var(--border-hard);
+  font-family: var(--font-terminal);
+  font-size: 1.05rem;
+  line-height: 1.15;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
 .prose .mermaid-diagram svg {
+  background: transparent !important;
   max-width: 100%;
   height: auto;
   display: block;
+}
+
+.prose .mermaid-diagram svg text {
+  font-family: var(--font-pixel-ui), 'Pixelify Sans', monospace !important;
+}
+
+.prose .mermaid-diagram svg .px-node-shadow {
+  fill: var(--mermaid-shadow);
+  stroke: none;
+}
+
+.prose .mermaid-diagram svg .node[data-node-role='endpoint'] rect:not(.px-node-shadow) {
+  fill: var(--mermaid-node-accent-bg);
+  stroke: var(--mermaid-node-accent);
+}
+
+.prose .mermaid-diagram.mermaid-client pre.mermaid {
+  margin: 0;
+  width: 100%;
+  border: 0;
+  box-shadow: none;
+  padding: 8px 4px;
+  background: transparent;
+  font-size: 0.85rem;
+}
+
+.prose .mermaid-diagram.mermaid-client svg {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+
+.prose .mermaid-diagram.mermaid-error figcaption {
+  color: var(--badge-cancel);
+  margin-bottom: 10px;
 }
 
 /* Fórmulas matemáticas (KaTeX) */
@@ -1303,7 +1364,7 @@ main {
   width: 100%;
   background-image:
     linear-gradient(var(--border-subtle), var(--border-subtle)),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='4' shape-rendering='crispEdges'%3E%3Crect x='0' y='0' width='2' height='2' fill='%238F8776'/%3E%3Crect x='4' y='2' width='2' height='2' fill='%238F8776'/%3E%3C/svg%3E"),
+    var(--bayer-dot-bg),
     linear-gradient(var(--accent-terra), var(--accent-terra));
   background-size: 100% 2px, 8px 4px, 100% 2px;
   background-position: 0 0, 0 4px, 0 10px;

@@ -56,7 +56,7 @@ O blog utiliza Markdown estático enriquecido no build (sem JS no navegador e se
 
 - **GitHub Flavored Markdown (GFM):** tabelas, listas de tarefas (`- [x]` / `- [ ]`), texto riscado (`~~texto~~`), autolinks e notas de rodapé (`[^1]`).
 - **Alertas do GitHub:** `> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`, `> [!WARNING]` e `> [!CAUTION]` (títulos localizados automaticamente para PT-BR).
-- **Diagramas Mermaid estáticos:** blocos `` ```mermaid `` são compilados em SVG no build via `beautiful-mermaid` (zero Playwright, zero JS no cliente, adaptando-se aos temas Claro e Escuro).
+- **Diagramas Mermaid:** os 6 tipos principais (`flowchart`, `sequenceDiagram`, `stateDiagram-v2`, `classDiagram`, `erDiagram` e `xychart-beta`) compilam em SVG 100% estático no build via `beautiful-mermaid` (zero Playwright, zero JS). Os demais tipos oficiais do Mermaid (`pie`, `gantt`, `gitGraph`, `timeline`, `mindmap`, `journey`, `quadrantChart`, `requirementDiagram`, `sankey-beta`, `C4Context`, `kanban`, `packet-beta`, `block-beta`, `architecture-beta` e `radar-beta`) são renderizados localmente via `mermaid` v13 com carregamento *lazy* e troca automática entre Claro e Escuro (zero CDNs externos). Veja todos os elementos em ação no artigo [Guia completo de Markdown, extensões GitHub e diagramas Mermaid](../src/content/blog/guia-completo-markdown-e-diagramas-mermaid.md).
 - **Fórmulas matemáticas (KaTeX):** `$inline$` e `$$bloco$$` com CSS auto-hospedado.
 - **Emojis e links de seção:** shortcodes (`:coffee:`, `:rocket:`) e âncoras `#` automáticas em títulos.
 - **Tags HTML seguras permitidas:** `<details>`/`<summary>`, `<kbd>`, `<mark>`, `<sub>`, `<sup>`, `<abbr>`, `<figure>` e `<figcaption>`.
