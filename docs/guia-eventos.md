@@ -7,7 +7,7 @@ Este guia padroniza o cadastro e a divulgação de eventos no calendário do **L
 - **Pela interface do GitHub (recomendado):** preencha o formulário [`04-evento.yml`](../.github/ISSUE_TEMPLATE/04-evento.yml).
 - **Via Pull Request:** siga o fluxo de [`.github/CONTRIBUTING.md`](../.github/CONTRIBUTING.md), respeitando a regra de escopo único (não misture alterações de `.github/` ou configurações de build no PR de evento).
 
-> **Diretório físico:** a pasta de dados de eventos será definida na ADR de escolha da stack estática (`docs/adr/`). Os campos lógicos abaixo já orientam o cadastro e a futura geração automática de JSON estático e `.ics`.
+> **Diretório físico:** os eventos ficam em **`src/content/eventos/`** (ex.: `src/content/eventos/<slug>.yaml`), conforme a [ADR 0002](adr/0002-stack-astro-conteudo.md). Os campos abaixo são validados no build e geram automaticamente o JSON/páginas e os arquivos `.ics`.
 
 ## 2. Contrato de dados (compatível com RFC 5545 / `.ics`)
 

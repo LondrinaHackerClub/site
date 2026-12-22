@@ -64,7 +64,15 @@ Quando o código do site for adicionado (após a ADR de stack em `docs/adr/`), t
 
 ## Execução local
 
-Os comandos de instalação, desenvolvimento e validação local serão documentados aqui assim que a stack estática (SSG) for definida na ADR correspondente em [`docs/adr/README.md`](../docs/adr/README.md).
+Requer **Node.js `>= 22.23.4`** (veja a [ADR 0002](../docs/adr/0002-stack-astro-conteudo.md)):
+
+```bash
+npm ci            # instala dependências travadas pelo package-lock.json
+npm run dev       # servidor local de desenvolvimento
+npm run check     # checagem de tipos TypeScript e templates Astro
+npm run build     # gera o site estático em dist/
+npm run validate  # valida labels, Issue Forms, conteúdo e saída de build
+```
 
 ## Estratégia de revisão e merge
 

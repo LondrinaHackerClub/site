@@ -14,10 +14,10 @@ Este diretório guarda decisões técnicas, estruturais e de governança relevan
 | Nº | Título | Status | Data |
 | --- | --- | --- | --- |
 | [0001](0001-principios-solucao.md) | Princípios fundamentais da solução estática | Aceita | 2026-12-21 |
+| [0002](0002-stack-astro-conteudo.md) | Stack estática Astro e estrutura física de conteúdo | Aceita | 2026-12-21 |
 
 ## Próximas ADRs previstas
 
-- **0002 — Escolha da stack estática (SSG) e estrutura física de conteúdo:** definição do gerador estático, organização de diretórios (`content/`, `src/`, etc.), build e validação automática no CI.
 - **0003 — Licenciamento dual (código vs. conteúdo editorial):** avaliar manter o código sob GNU AGPLv3 e licenciar artigos/artes pixel art sob CC BY-SA 4.0.
 - **0004 — Política operacional do canal no WhatsApp:** regras de publicação, moderação, aprovação de entrada e rotação do link de convite.
 - **0005 — Governança de manutenção (`CODEOWNERS`):** adoção de `.github/CODEOWNERS` após confirmação dos times e mantenedores com permissão de escrita no repositório.
