@@ -1155,7 +1155,15 @@ main {
 
 /* Figuras, imagens e diagramas Mermaid estáticos */
 .prose figure {
-  margin: 1.6em 0;
+  margin: 1.6em auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.prose figure p {
+  margin: 0;
 }
 
 .prose figcaption {
@@ -1169,11 +1177,16 @@ main {
 .prose img {
   border: 3px solid var(--border-hard);
   box-shadow: 4px 4px 0 0 var(--shadow-pixel);
-  margin: 1.4em 0;
+  margin: 1.4em auto;
+}
+
+.prose figure img {
+  margin: 0 auto;
 }
 
 .prose .mermaid-diagram {
   position: relative;
+  width: 100%;
   margin: 1.6em 0;
   padding: 46px 18px 20px;
   background-color: var(--bg-code);
@@ -1223,11 +1236,90 @@ main {
   stroke: none;
 }
 
-.prose .mermaid-diagram svg .node[data-node-role='endpoint'] rect:not(.px-node-shadow) {
+.prose .mermaid-diagram svg .node[data-node-role='endpoint'] rect:not(.px-node-shadow),
+.prose .mermaid-diagram svg .node[data-node-role='endpoint'] polygon:not(.px-node-shadow) {
   fill: var(--mermaid-node-accent-bg);
   stroke: var(--mermaid-node-accent);
 }
 
+/* Rótulos de aresta dos diagramas estáticos (HUD 16-bit) */
+.prose .mermaid-diagram svg .edge-label rect {
+  fill: var(--bg-surface) !important;
+  stroke: var(--border-hard) !important;
+  stroke-width: 1.5 !important;
+  rx: 0;
+  ry: 0;
+}
+
+.prose .mermaid-diagram svg .edge-label text {
+  fill: var(--text-primary) !important;
+  font-size: 12px !important;
+}
+
+/* XYChart estático (beautiful-mermaid) */
+.prose .mermaid-diagram svg[data-xychart-colors] {
+  --xychart-color-0: var(--chart-series-0);
+  --xychart-color-1: var(--chart-series-1);
+  --xychart-bar-fill-0: color-mix(in srgb, var(--chart-series-0) 42%, var(--bg-code));
+  --xychart-bar-fill-1: color-mix(in srgb, var(--chart-series-1) 42%, var(--bg-code));
+}
+
+.prose .mermaid-diagram svg .xychart-grid {
+  fill: var(--border-subtle) !important;
+  opacity: 0.4 !important;
+}
+
+.prose .mermaid-diagram svg .xychart-title {
+  fill: var(--text-primary) !important;
+}
+
+.prose .mermaid-diagram svg .xychart-label,
+.prose .mermaid-diagram svg .xychart-axis-title {
+  fill: var(--text-muted) !important;
+}
+
+.prose .mermaid-diagram svg .xychart-bar {
+  stroke-width: 2 !important;
+  shape-rendering: crispEdges;
+}
+
+.prose .mermaid-diagram svg .xychart-bar.xychart-color-0 {
+  stroke: var(--chart-series-0) !important;
+  fill: color-mix(in srgb, var(--chart-series-0) 42%, var(--bg-code)) !important;
+}
+
+.prose .mermaid-diagram svg .xychart-bar.xychart-color-1 {
+  stroke: var(--chart-series-1) !important;
+  fill: color-mix(in srgb, var(--chart-series-1) 42%, var(--bg-code)) !important;
+}
+
+.prose .mermaid-diagram svg .xychart-line.xychart-color-0,
+.prose .mermaid-diagram svg path.xychart-color-0,
+.prose .mermaid-diagram svg line.xychart-color-0 {
+  stroke: var(--chart-series-0) !important;
+}
+
+.prose .mermaid-diagram svg .xychart-line.xychart-color-1,
+.prose .mermaid-diagram svg path.xychart-color-1,
+.prose .mermaid-diagram svg line.xychart-color-1 {
+  stroke: var(--chart-series-1) !important;
+}
+
+.prose .mermaid-diagram svg .xychart-line-shadow {
+  stroke-opacity: 0.16 !important;
+}
+
+.prose .mermaid-diagram svg circle.xychart-color-0 {
+  fill: var(--chart-series-0) !important;
+  stroke: var(--bg-code) !important;
+}
+
+.prose .mermaid-diagram svg circle.xychart-color-1 {
+  fill: var(--chart-series-1) !important;
+  stroke: var(--bg-code) !important;
+}
+
+/* ================= Diagramas Mermaid v13 no Tema 16-bit ================= */
 .prose .mermaid-diagram.mermaid-client pre.mermaid {
   margin: 0;
   width: 100%;
@@ -1243,6 +1335,515 @@ main {
   max-width: 100%;
   height: auto;
   margin-inline: auto;
+}
+
+/* Cantos retos 16-bit e texto nítido nos nós de Mermaid v13 */
+.prose .mermaid-diagram.mermaid-client svg .label,
+.prose .mermaid-diagram.mermaid-client svg .nodeLabel,
+.prose .mermaid-diagram.mermaid-client svg .edgeLabel {
+  color: var(--text-primary);
+  font-family: var(--font-pixel-ui), 'Pixelify Sans', monospace !important;
+}
+
+/* PIE (alta legibilidade no Claro e no Escuro) */
+.prose .mermaid-diagram.mermaid-client svg .pieCircle {
+  stroke: var(--mermaid-pie-stroke) !important;
+  stroke-width: 2px !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg .pieOuterCircle {
+  stroke: var(--border-hard) !important;
+  stroke-width: 2px !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg .slice {
+  fill: var(--mermaid-pie-text) !important;
+  font-weight: 700 !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg .pieTitleText {
+  fill: var(--text-primary) !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg .legend text {
+  fill: var(--text-primary) !important;
+}
+
+/* GANTT */
+.prose .mermaid-diagram.mermaid-client svg .task {
+  rx: 0;
+  ry: 0;
+  stroke-width: 2px !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg .done0,
+.prose .mermaid-diagram.mermaid-client svg .done1,
+.prose .mermaid-diagram.mermaid-client svg .done2,
+.prose .mermaid-diagram.mermaid-client svg .done3 {
+  fill: var(--mermaid-gantt-done-bg) !important;
+  stroke: var(--mermaid-gantt-done-border) !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg .active0,
+.prose .mermaid-diagram.mermaid-client svg .active1,
+.prose .mermaid-diagram.mermaid-client svg .active2,
+.prose .mermaid-diagram.mermaid-client svg .active3 {
+  fill: var(--mermaid-gantt-active-bg) !important;
+  stroke: var(--mermaid-gantt-active-border) !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg .crit0,
+.prose .mermaid-diagram.mermaid-client svg .crit1,
+.prose .mermaid-diagram.mermaid-client svg .crit2,
+.prose .mermaid-diagram.mermaid-client svg .crit3 {
+  fill: var(--mermaid-gantt-crit-bg) !important;
+  stroke: var(--mermaid-gantt-crit-border) !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg .doneText0,
+.prose .mermaid-diagram.mermaid-client svg .doneText1,
+.prose .mermaid-diagram.mermaid-client svg .doneText2,
+.prose .mermaid-diagram.mermaid-client svg .doneText3,
+.prose .mermaid-diagram.mermaid-client svg .taskText,
+.prose .mermaid-diagram.mermaid-client svg .taskTextOutsideRight,
+.prose .mermaid-diagram.mermaid-client svg .taskTextOutsideLeft,
+.prose .mermaid-diagram.mermaid-client svg .sectionTitle,
+.prose .mermaid-diagram.mermaid-client svg .titleText,
+.prose .mermaid-diagram.mermaid-client svg .tick text {
+  fill: var(--text-primary) !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg .activeText0,
+.prose .mermaid-diagram.mermaid-client svg .activeText1,
+.prose .mermaid-diagram.mermaid-client svg .activeText2,
+.prose .mermaid-diagram.mermaid-client svg .activeText3 {
+  fill: #122038 !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg .grid .tick line {
+  stroke: var(--border-subtle) !important;
+  opacity: 0.5;
+}
+
+.prose .mermaid-diagram.mermaid-client svg .today {
+  stroke: var(--accent-terra) !important;
+  stroke-width: 2px !important;
+}
+
+/* GITGRAPH */
+.prose .mermaid-diagram.mermaid-client svg .commit-label {
+  fill: var(--text-primary) !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg .commit-label-bkg {
+  fill: var(--bg-surface) !important;
+  stroke: var(--border-hard) !important;
+  opacity: 1 !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg .tag-label {
+  fill: var(--text-primary) !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg .tag-label-bkg {
+  fill: var(--mermaid-node-accent-bg) !important;
+  stroke: var(--mermaid-node-accent) !important;
+}
+
+/* TIMELINE & MINDMAP (remove cores hardcoded do Mermaid v13) */
+.prose .mermaid-diagram.mermaid-client svg .section--1 rect,
+.prose .mermaid-diagram.mermaid-client svg .section--1 path,
+.prose .mermaid-diagram.mermaid-client svg .section--1 polygon,
+.prose .mermaid-diagram.mermaid-client svg .section-0 rect,
+.prose .mermaid-diagram.mermaid-client svg .section-0 path,
+.prose .mermaid-diagram.mermaid-client svg .section-0 polygon {
+  fill: var(--mermaid-scale-0) !important;
+  stroke: var(--mermaid-node-border) !important;
+  stroke-width: 2px !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg .mindmap-node.section-root circle,
+.prose .mermaid-diagram.mermaid-client svg .mindmap-node.section-root rect,
+.prose .mermaid-diagram.mermaid-client svg .mindmap-node.section-root path,
+.prose .mermaid-diagram.mermaid-client svg .mindmap-node.section-root polygon {
+  fill: var(--mermaid-c4-person-bg) !important;
+  stroke: var(--mermaid-c4-person-border) !important;
+  stroke-width: 2.5px !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg .section-1 rect,
+.prose .mermaid-diagram.mermaid-client svg .section-1 path,
+.prose .mermaid-diagram.mermaid-client svg .section-1 polygon {
+  fill: var(--mermaid-scale-1) !important;
+  stroke: var(--chart-series-0) !important;
+  stroke-width: 2px !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg .section-2 rect,
+.prose .mermaid-diagram.mermaid-client svg .section-2 path,
+.prose .mermaid-diagram.mermaid-client svg .section-2 polygon {
+  fill: var(--mermaid-scale-2) !important;
+  stroke: var(--chart-series-2) !important;
+  stroke-width: 2px !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg .section-3 rect,
+.prose .mermaid-diagram.mermaid-client svg .section-3 path,
+.prose .mermaid-diagram.mermaid-client svg .section-3 polygon {
+  fill: var(--mermaid-scale-3) !important;
+  stroke: var(--chart-series-4) !important;
+  stroke-width: 2px !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg .section-4 rect,
+.prose .mermaid-diagram.mermaid-client svg .section-4 path,
+.prose .mermaid-diagram.mermaid-client svg .section-4 polygon {
+  fill: var(--mermaid-scale-4) !important;
+  stroke: var(--chart-series-1) !important;
+  stroke-width: 2px !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg .section-5 rect,
+.prose .mermaid-diagram.mermaid-client svg .section-5 path,
+.prose .mermaid-diagram.mermaid-client svg .section-5 polygon {
+  fill: var(--mermaid-scale-5) !important;
+  stroke: var(--chart-series-5) !important;
+  stroke-width: 2px !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg .node-bkg,
+.prose .mermaid-diagram.mermaid-client svg .timeline-node rect,
+.prose .mermaid-diagram.mermaid-client svg .timeline-node path {
+  stroke-width: 2px !important;
+  rx: 0;
+  ry: 0;
+}
+
+.prose .mermaid-diagram.mermaid-client svg .mindmap-node text,
+.prose .mermaid-diagram.mermaid-client svg .mindmap-node tspan,
+.prose .mermaid-diagram.mermaid-client svg .timeline-node text,
+.prose .mermaid-diagram.mermaid-client svg .timeline-node tspan,
+.prose .mermaid-diagram.mermaid-client svg .node-bkg + text,
+.prose .mermaid-diagram.mermaid-client svg .eventWrapper text,
+.prose .mermaid-diagram.mermaid-client svg .text-inner-tspan {
+  fill: var(--text-primary) !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg .mindmap-node.section-root text,
+.prose .mermaid-diagram.mermaid-client svg .mindmap-node.section-root tspan {
+  fill: #ffffff !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg.mermaid-timeline .timeline-node line {
+  stroke: var(--mermaid-node-border) !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg .edge,
+.prose .mermaid-diagram.mermaid-client svg .section-edge-0,
+.prose .mermaid-diagram.mermaid-client svg .section-edge-1,
+.prose .mermaid-diagram.mermaid-client svg .section-edge-2,
+.prose .mermaid-diagram.mermaid-client svg .section-edge-3,
+.prose .mermaid-diagram.mermaid-client svg .section-edge-4,
+.prose .mermaid-diagram.mermaid-client svg .lineWrapper line {
+  stroke: var(--mermaid-edge) !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg .timeline-node.section-root line,
+.prose .mermaid-diagram.mermaid-client svg line.node-line-0,
+.prose .mermaid-diagram.mermaid-client svg line.node-line-1,
+.prose .mermaid-diagram.mermaid-client svg line.node-line-2 {
+  stroke: var(--mermaid-edge) !important;
+}
+
+/* JOURNEY (remove #8FBC8F / #7CFC00 / #666 hardcoded) */
+.prose .mermaid-diagram.mermaid-client svg .journey-section rect {
+  fill: var(--mermaid-journey-section-bg) !important;
+  stroke: var(--border-hard) !important;
+  stroke-width: 2px !important;
+  rx: 0;
+  ry: 0;
+}
+
+.prose .mermaid-diagram.mermaid-client svg .task-type-0,
+.prose .mermaid-diagram.mermaid-client svg .task-type-1,
+.prose .mermaid-diagram.mermaid-client svg .task-type-2,
+.prose .mermaid-diagram.mermaid-client svg .task-type-3 {
+  fill: var(--mermaid-journey-task-bg) !important;
+  stroke: var(--mermaid-node-border) !important;
+  stroke-width: 2px !important;
+  rx: 0;
+  ry: 0;
+}
+
+.prose .mermaid-diagram.mermaid-client svg .actor-0 {
+  fill: var(--mermaid-journey-0) !important;
+  stroke: var(--shadow-pixel) !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg .actor-1 {
+  fill: var(--mermaid-journey-1) !important;
+  stroke: var(--shadow-pixel) !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg .actor-2 {
+  fill: var(--mermaid-journey-2) !important;
+  stroke: var(--shadow-pixel) !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg .journey-section text,
+.prose .mermaid-diagram.mermaid-client svg .task text,
+.prose .mermaid-diagram.mermaid-client svg .legend {
+  fill: var(--text-primary) !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg .face {
+  fill: var(--btn-primary-bg) !important;
+  stroke: var(--shadow-pixel) !important;
+  stroke-width: 1.5px !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg .mouth,
+.prose .mermaid-diagram.mermaid-client svg .face circle {
+  fill: #122038 !important;
+  stroke: #122038 !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg .task-line {
+  stroke: var(--border-subtle) !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg #arrow path {
+  fill: var(--mermaid-arrow) !important;
+  stroke: var(--mermaid-arrow) !important;
+}
+
+/* SANKEY (escopo exclusivo .mermaid-sankey para não vazar para Requirement!) */
+.prose .mermaid-diagram.mermaid-client svg.mermaid-sankey .nodes .node rect {
+  stroke: var(--border-hard) !important;
+  stroke-width: 1.5px !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg.mermaid-sankey .nodes .node:nth-of-type(6n + 1) rect {
+  fill: var(--chart-series-0) !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg.mermaid-sankey .nodes .node:nth-of-type(6n + 2) rect {
+  fill: var(--chart-series-1) !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg.mermaid-sankey .nodes .node:nth-of-type(6n + 3) rect {
+  fill: var(--chart-series-2) !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg.mermaid-sankey .nodes .node:nth-of-type(6n + 4) rect {
+  fill: var(--chart-series-3) !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg.mermaid-sankey .nodes .node:nth-of-type(6n + 5) rect {
+  fill: var(--chart-series-4) !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg.mermaid-sankey .nodes .node:nth-of-type(6n + 6) rect {
+  fill: var(--chart-series-5) !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg.mermaid-sankey .links .link {
+  mix-blend-mode: normal !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg.mermaid-sankey .links .link path {
+  fill: none !important;
+  stroke-opacity: 0.42 !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg.mermaid-sankey .links .link:nth-of-type(4n + 1) path {
+  stroke: var(--chart-series-0) !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg.mermaid-sankey .links .link:nth-of-type(4n + 2) path {
+  stroke: var(--chart-series-1) !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg.mermaid-sankey .links .link:nth-of-type(4n + 3) path {
+  stroke: var(--chart-series-2) !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg.mermaid-sankey .links .link:nth-of-type(4n + 4) path {
+  stroke: var(--chart-series-3) !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg.mermaid-sankey .node-labels text {
+  fill: var(--text-primary) !important;
+}
+
+/* ARCHITECTURE (grupo transparente para nunca cobrir serviços e arestas) */
+.prose .mermaid-diagram.mermaid-client svg.mermaid-architecture .architecture-groups rect,
+.prose .mermaid-diagram.mermaid-client svg.mermaid-architecture .architecture-group rect {
+  fill: transparent !important;
+  stroke: var(--border-hard) !important;
+  stroke-width: 2px !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg.mermaid-architecture svg.icon-shape rect,
+.prose .mermaid-diagram.mermaid-client svg.mermaid-architecture path[fill='#087ebf'],
+.prose .mermaid-diagram.mermaid-client svg.mermaid-architecture rect[fill='#087ebf'] {
+  fill: var(--mermaid-arch-icon-bg) !important;
+  stroke: var(--mermaid-node-border) !important;
+  stroke-width: 1.5px !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg.mermaid-architecture .architecture-edges path {
+  stroke: var(--mermaid-edge) !important;
+  stroke-width: 2.5px !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg.mermaid-architecture .architecture-service text,
+.prose .mermaid-diagram.mermaid-client svg.mermaid-architecture .architecture-groups text,
+.prose .mermaid-diagram.mermaid-client svg.mermaid-architecture .architecture-service-label text {
+  fill: var(--text-primary) !important;
+}
+
+/* RADAR (séries bem distintas no Claro e no Escuro) */
+.prose .mermaid-diagram.mermaid-client svg .radarCurve-0 {
+  stroke: var(--chart-series-0) !important;
+  fill: var(--mermaid-radar-fill-0) !important;
+  stroke-width: 2.5px !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg .radarCurve-1 {
+  stroke: var(--chart-series-1) !important;
+  fill: var(--mermaid-radar-fill-1) !important;
+  stroke-width: 2.5px !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg .radarCurve-2 {
+  stroke: var(--chart-series-2) !important;
+  fill: var(--mermaid-radar-fill-2) !important;
+  stroke-width: 2.5px !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg .radarLegendBox-0 {
+  fill: var(--chart-series-0) !important;
+  stroke: var(--shadow-pixel) !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg .radarLegendBox-1 {
+  fill: var(--chart-series-1) !important;
+  stroke: var(--shadow-pixel) !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg .radarLegendBox-2 {
+  fill: var(--chart-series-2) !important;
+  stroke: var(--shadow-pixel) !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg .radarTitle,
+.prose .mermaid-diagram.mermaid-client svg .radarAxisLabel,
+.prose .mermaid-diagram.mermaid-client svg .radarLegendText {
+  fill: var(--text-primary) !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg .radarGraticule,
+.prose .mermaid-diagram.mermaid-client svg .radarAxisLine {
+  stroke: var(--border-subtle) !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg .radarGraticule {
+  fill-opacity: 0.08 !important;
+}
+
+/* C4, REQUIREMENT, KANBAN, PACKET, BLOCK */
+.prose .mermaid-diagram.mermaid-client svg.mermaid-c4 .c4-person rect,
+.prose .mermaid-diagram.mermaid-client svg.mermaid-c4 .c4-person path,
+.prose .mermaid-diagram.mermaid-client svg.mermaid-c4 .c4-person circle {
+  fill: var(--mermaid-c4-person-bg) !important;
+  stroke: var(--mermaid-c4-person-border) !important;
+  stroke-width: 2px !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg.mermaid-c4 .c4-person text {
+  fill: #ffffff !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg.mermaid-c4 .c4-system rect {
+  fill: var(--mermaid-node-bg) !important;
+  stroke: var(--mermaid-node-border) !important;
+  stroke-width: 2px !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg.mermaid-c4 .c4-external_system rect {
+  fill: var(--bg-surface) !important;
+  stroke: var(--border-hard) !important;
+  stroke-width: 2px !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg.mermaid-c4 .c4-system text,
+.prose .mermaid-diagram.mermaid-client svg.mermaid-c4 .c4-external_system text,
+.prose .mermaid-diagram.mermaid-client svg.mermaid-c4 .c4-title {
+  fill: var(--text-primary) !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg.mermaid-c4 .c4-relation path {
+  stroke: var(--mermaid-edge) !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg.mermaid-c4 .edgeLabel rect {
+  fill: var(--bg-surface) !important;
+  stroke: var(--border-hard) !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg.mermaid-c4 .edgeLabel text {
+  fill: var(--text-primary) !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg.mermaid-packet .packetBlock {
+  fill: var(--mermaid-packet-bg) !important;
+  stroke: var(--mermaid-packet-border) !important;
+  stroke-width: 2px !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg.mermaid-packet .packetLabel,
+.prose .mermaid-diagram.mermaid-client svg.mermaid-packet .packetByte,
+.prose .mermaid-diagram.mermaid-client svg.mermaid-packet .packetTitle {
+  fill: var(--mermaid-packet-label) !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg.mermaid-requirement .node rect.outer-path,
+.prose .mermaid-diagram.mermaid-client svg.mermaid-requirement .node rect.basic {
+  fill: var(--mermaid-node-bg) !important;
+  stroke: var(--mermaid-node-border) !important;
+  stroke-width: 2px !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg.mermaid-requirement .divider path {
+  stroke: var(--border-subtle) !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg.mermaid-requirement text {
+  fill: var(--text-primary) !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg.mermaid-requirement .edgeLabel rect {
+  fill: var(--bg-surface) !important;
+  stroke: var(--border-hard) !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg .kanban-ticket-card {
+  rx: 0;
+  ry: 0;
+  fill: var(--mermaid-node-bg) !important;
+  stroke: var(--mermaid-node-border) !important;
+  stroke-width: 2px !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg .kanban-ticket-card text {
+  fill: var(--text-primary) !important;
+}
+
+.prose .mermaid-diagram.mermaid-client svg .node rect,
+.prose .mermaid-diagram.mermaid-client svg .cluster rect {
+  rx: 0;
+  ry: 0;
 }
 
 .prose .mermaid-diagram.mermaid-error figcaption {
