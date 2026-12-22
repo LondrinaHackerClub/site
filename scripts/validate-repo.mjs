@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import * as yaml from 'js-yaml';
@@ -528,7 +529,19 @@ if (fs.existsSync(distDir)) {
     }
   }
 
-  // Global HTML checks: zero-CDN and target="_blank" rel="noopener noreferrer"
+  // Global HTML checks: zero-CDN, target="_blank" rel="noopener noreferrer", and SRI
+  const relRe = /\brel\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))/i;
+  const hrefRe = /\bhref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))/i;
+  const srcRe = /\bsrc\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))/i;
+  const integrityRe = /\bintegrity\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))/i;
+  const crossoriginRe = /\bcrossorigin\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))/i;
+  const readTagAttr = (tag, re) => {
+    const m = tag.match(re);
+    return m ? (m[1] ?? m[2] ?? m[3] ?? '') : null;
+  };
+  const sriHashCache = new Map();
+  const resolvedDistDir = path.resolve(distDir);
+
   const distHtml = walk(distDir, (f) => f.endsWith('.html'));
   for (const f of distHtml) {
     const rel = path.relative(root, f);
@@ -541,6 +554,60 @@ if (fs.existsSync(distDir)) {
       if (!/\brel\s*=\s*["'][^"']*\bnoopener\b[^"']*\bnoreferrer\b[^"']*["']/i.test(tag) &&
           !/\brel\s*=\s*["'][^"']*\bnoreferrer\b[^"']*\bnoopener\b[^"']*["']/i.test(tag)) {
         errors.push(`${rel}: link target="_blank" sem rel="noopener noreferrer"`);
+      }
+    }
+
+    const subresourceTags = html.match(/<(?:link|script)\b[^>]*>/gi) || [];
+    for (const tag of subresourceTags) {
+      const isLink = /^<link\b/i.test(tag);
+      let rawUrl = null;
+      if (isLink) {
+        const relAttr = readTagAttr(tag, relRe);
+        if (!relAttr) continue;
+        const tokens = relAttr.toLowerCase().split(/\s+/);
+        if (!tokens.includes('stylesheet') && !tokens.includes('modulepreload')) continue;
+        rawUrl = readTagAttr(tag, hrefRe);
+      } else {
+        rawUrl = readTagAttr(tag, srcRe);
+      }
+      if (!rawUrl || /^(?:https?:|\/\/|data:)/i.test(rawUrl)) continue;
+
+      const integrity = readTagAttr(tag, integrityRe);
+      if (!integrity || !/^sha384-[A-Za-z0-9+/=]+$/.test(integrity)) {
+        errors.push(`${rel}: recurso "${rawUrl}" sem integrity="sha384-..." válido`);
+        continue;
+      }
+      const crossorigin = readTagAttr(tag, crossoriginRe);
+      if (crossorigin !== 'anonymous') {
+        errors.push(`${rel}: recurso "${rawUrl}" sem crossorigin="anonymous"`);
+      }
+
+      const cleanUrl = rawUrl.split(/[?#]/, 1)[0];
+      let decoded;
+      try {
+        decoded = decodeURIComponent(cleanUrl);
+      } catch {
+        errors.push(`${rel}: URL de recurso malformada ("${rawUrl}")`);
+        continue;
+      }
+      let assetRel = decoded;
+      if (expectedBase !== '/' && assetRel.startsWith(expectedBase)) {
+        assetRel = assetRel.slice(expectedBase.length);
+      } else if (assetRel.startsWith('/')) {
+        assetRel = assetRel.slice(1);
+      }
+      const assetPath = path.resolve(resolvedDistDir, assetRel);
+      if (!assetPath.startsWith(resolvedDistDir + path.sep) || !fs.existsSync(assetPath) || !fs.statSync(assetPath).isFile()) {
+        errors.push(`${rel}: arquivo local referenciado ausente em dist/ ("${rawUrl}")`);
+        continue;
+      }
+      let expectedHash = sriHashCache.get(assetPath);
+      if (!expectedHash) {
+        expectedHash = `sha384-${crypto.createHash('sha384').update(fs.readFileSync(assetPath)).digest('base64')}`;
+        sriHashCache.set(assetPath, expectedHash);
+      }
+      if (integrity !== expectedHash) {
+        errors.push(`${rel}: hash SRI divergente para "${rawUrl}" (encontrado ${integrity}, esperado ${expectedHash})`);
       }
     }
   }
