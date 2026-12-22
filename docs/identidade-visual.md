@@ -24,23 +24,23 @@ Cabeçalho e rodapé exibem o selo pixelado **`[❖ LHC // 043]`** (sprite `16×
 
 É proibido usar cores hexadecimais diretas em componentes: utilize sempre os tokens semânticos abaixo (implementados em `src/styles/tokens.css`). Todos os pares de texto atendem **≥ 5,4:1** (badges/alertas) e **≥ 6,9–17,5:1** (prosa, metadados e código) nos dois temas; bordas interativas atendem **≥ 5,6:1**:
 
-- **Claro ("Dia no Calçadão"):** referências em Windows 3.1/95, Amiga Workbench 2/3 e pergaminho SNES de cidades (chassi bege + janelas creme-prata + links azul-cobalto `#004B8D` + chanfros 3D claros/escuros + código EGA sobre `#ECE8DC`).
+- **Claro ("Dia no Calçadão"):** referência **SNES / GBA Luz do Dia ("Céu do Igapó")** — fundo azul-céu clarinho `#DCEBF7` consistente em todas as páginas, superfícies `#E6F1FC`, janelas/cards `#F7FBFF`, código `#EBF3FC`, bordas azul-marinho `#183A6E`, destaques Ipê Amarelo `#F5B700` e acento Terra Roxa `#B82222`.
 - **Escuro ("Noite no Igapó"):** referências em menus escuros de RPG 16-bit (SNES) e paleta Borland Turbo Pascal / DOS ANSI VGA 16 cores (azul-noite `#0B0E1A` + links ciano VGA `#55FFFF` + destaque amarelo `#FFFF55` + código midnight `#080D1F`).
 
 | Token CSS | Claro ("Dia no Calçadão") | Escuro ("Noite no Igapó") | Papel e regra de contraste |
 | --- | --- | --- | --- |
-| `--bg-canvas` / `--bg-surface` | `#D6D0C0` / `#E6E0D0` | `#0B0E1A` / `#141A2E` | Chassi/base e moldura de header/footer/hero |
-| `--bg-card` / `--bg-hover` | `#F8F5EC` / `#DDD5C0` | `#1A223B` / `#242F52` | Interior de janelas/cards e estados *hover* |
-| `--bg-code` / `--bg-quote` | `#ECE8DC` / `#E6E0D0` | `#080D1F` / `#11172B` | Blocos de código (Shiki retrô) e caixas de diálogo/citações |
-| `--text-primary` | `#14100E` | `#F8F4E6` | Texto principal (Claro **12,3–17,4:1** · Escuro **11,9–17,5:1**) |
-| `--text-muted` | `#453D34` | `#C2CCE3` | Metadados, datas e resumos (Claro **6,9–9,8:1** · Escuro **8,1–12,0:1**) |
-| `--link` / `--link-hover` | `#004B8D` / `#002F5C` | `#55FFFF` / `#FFFF55` | Links clássicos (Claro **5,7–8,1:1** · Escuro **10,7–18,0:1**) |
-| `--border-hard` / `--border-subtle` | `#1E1A17` / `#8F8776` | `#8B9BC2` / `#3A466B` | Bordas 16-bit (**≥ 5,6:1**) e divisores |
-| `--bevel-light` / `--bevel-dark` | `#FFFFFF` / `#8A8270` | `#4E5E8A` / `#060914` | Chanfro 3D clássico de janelas, cards, botões e `<kbd>` |
-| `--shadow-pixel` | `#14100E` | `#04060D` | Sombra dura via `box-shadow` (nunca `::after` com `z-index: -1`) |
-| `--btn-primary-bg` / `-text` | `#F0B000` / `#14100E` | `#F5B700` / `#0B0E1A` | Botão Ipê Amarelo (**9,8–10,7:1 AAA**) |
-| `--btn-secondary-bg` / `-text` | `#A02020` / `#FFFDF8` | `#AA2222` / `#FFFDF8` | Botão Terra Roxa (**7,0–7,6:1 AA+/AAA**) |
-| `--badge-ok` / `-warn` / `-cancel` / `-info` | `#006633` / `#7A4B00` / `#A00000` / `#004B8D` | `#55FF88` / `#FFFF55` / `#FF6666` / `#55FFFF` | Semântica de status e alertas (Claro **≥ 5,4:1** · Escuro **≥ 5,5:1**) |
+| `--bg-canvas` / `--bg-surface` | `#DCEBF7` / `#E6F1FC` | `#0B0E1A` / `#141A2E` | Fundo base (todas as páginas) e moldura de header/footer/hero |
+| `--bg-card` / `--bg-hover` | `#F7FBFF` / `#C8E0F4` | `#1A223B` / `#242F52` | Interior de janelas/cards/artigos e estados *hover* |
+| `--bg-code` / `--bg-quote` | `#EBF3FC` / `#E2EEF9` | `#080D1F` / `#11172B` | Blocos de código (Shiki retrô), diagramas Mermaid e citações |
+| `--text-primary` | `#122038` | `#F8F4E6` | Texto principal (AAA em ambos os temas) |
+| `--text-muted` | `#354D70` | `#C2CCE3` | Metadados, datas e resumos (AA+/AAA) |
+| `--link` / `--link-hover` | `#0B4F9E` / `#07346B` | `#55FFFF` / `#FFFF55` | Links clássicos |
+| `--border-hard` / `--border-subtle` | `#183A6E` / `#8CAAD0` | `#8B9BC2` / `#3A466B` | Bordas 16-bit e divisores |
+| `--bevel-light` / `--bevel-dark` | `#FFFFFF` / `#7C9DC7` | `#4E5E8A` / `#060914` | Chanfro 3D clássico de janelas, cards, botões e `<kbd>` |
+| `--shadow-pixel` | `#102447` | `#04060D` | Sombra dura via `box-shadow` (nunca `::after` com `z-index: -1`) |
+| `--btn-primary-bg` / `-text` | `#F5B700` / `#122038` | `#F5B700` / `#0B0E1A` | Botão Ipê Amarelo (AAA) |
+| `--btn-secondary-bg` / `-text` | `#B82222` / `#FFFDF8` | `#AA2222` / `#FFFDF8` | Botão Terra Roxa |
+| `--badge-ok` / `-warn` / `-cancel` / `-info` | `#006633` / `#7A4B00` / `#A81818` / `#0B4F9E` | `#55FF88` / `#FFFF55` / `#FF6666` / `#55FFFF` | Semântica de status e alertas |
 | `--focus-ring` | `#6A1B9A` | `#FFFF55` | Anel de foco `3px solid`, `outline-offset: 3px` |
 
 ## 3. Alternância de tema e zero FOUC

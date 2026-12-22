@@ -20,7 +20,7 @@ const readingMinutes = estimateReadingTime(post.body ?? '');
 ---
 
 <BaseLayout title={post.data.title} description={post.data.summary} current="blog">
-  <div class="article-surface">
+  <section class="section">
     <div class="container-narrow">
       <nav class="breadcrumb" aria-label="Caminho da página">
         <a href={withBase('')}>Início</a>
@@ -30,7 +30,7 @@ const readingMinutes = estimateReadingTime(post.body ?? '');
         <span aria-current="page">{post.data.title}</span>
       </nav>
 
-      <article>
+      <article class="article-card">
         <header class="article-header">
           <ul class="tag-list" style="margin-bottom:12px;">
             {post.data.tags.map((tag) => (
@@ -54,29 +54,29 @@ const readingMinutes = estimateReadingTime(post.body ?? '');
         <div class="prose">
           <Content />
         </div>
-      </article>
 
-      <hr style="border:0;border-top:3px solid var(--border-subtle);margin:40px 0 24px;" />
-      <p style="color:var(--text-muted);margin-bottom:16px;">
-        Quer publicar um artigo no blog? Abra uma pauta via Issue (mesmo sem saber Git) ou envie o texto em Markdown por Pull Request.
-      </p>
-      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
-        <a class="px-btn px-btn-ghost" href={withBase('blog/')}>← Mais artigos</a>
-        <a
-          class="px-btn px-btn-ghost"
-          href="https://github.com/LondrinaHackerClub/site/issues/new?template=03-artigo-blog.yml"
-          rel="noopener noreferrer"
-        >
-          Propor pauta (Issue)
-        </a>
-        <a
-          class="px-btn px-btn-primary"
-          href="https://github.com/LondrinaHackerClub/site/blob/main/docs/guia-blog.md"
-          rel="noopener noreferrer"
-        >
-          Enviar via PR
-        </a>
-      </div>
+        <hr style="border:0;border-top:3px solid var(--border-subtle);margin:40px 0 24px;" />
+        <p style="color:var(--text-muted);margin-bottom:16px;">
+          Quer publicar um artigo no blog? Abra uma pauta via Issue (mesmo sem saber Git) ou envie o texto em Markdown por Pull Request.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+          <a class="px-btn px-btn-ghost" href={withBase('blog/')}>← Mais artigos</a>
+          <a
+            class="px-btn px-btn-ghost"
+            href="https://github.com/LondrinaHackerClub/site/issues/new?template=03-artigo-blog.yml"
+            rel="noopener noreferrer"
+          >
+            Propor pauta (Issue)
+          </a>
+          <a
+            class="px-btn px-btn-primary"
+            href="https://github.com/LondrinaHackerClub/site/blob/main/docs/guia-blog.md"
+            rel="noopener noreferrer"
+          >
+            Enviar via PR
+          </a>
+        </div>
+      </article>
     </div>
-  </div>
+  </section>
 </BaseLayout>

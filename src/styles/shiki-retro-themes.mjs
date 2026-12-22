@@ -1,6 +1,6 @@
 /**
  * Temas Shiki retrô 16-bit customizados para o Londrina Hacker Clube (LHC // 043).
- * - lhcRetroLight: editor EGA/Windows 3.1/95 sobre papel creme (#ECE8DC)
+ * - lhcRetroLight: editor EGA/VGA sobre fundo SNES/GBA (#EBF3FC)
  * - lhcRetroDark:  Borland Turbo Pascal 7.0 / DOS ANSI VGA 16 cores (#080D1F)
  */
 
@@ -9,8 +9,8 @@ export const lhcRetroLight = {
   name: 'lhc-retro-light',
   type: 'light',
   colors: {
-    'editor.background': '#ECE8DC',
-    'editor.foreground': '#14100E',
+    'editor.background': '#EBF3FC',
+    'editor.foreground': '#122038',
   },
   tokenColors: [
     {

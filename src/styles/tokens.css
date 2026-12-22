@@ -28,7 +28,7 @@
 
 /* ==========================================================================
    Tema Claro — "Dia no Calçadão"
-   Referência 16-bit: Windows 3.1/95 + Amiga Workbench 2/3 + SNES Town Parchment
+   Referência 16-bit: SNES / GBA Luz do Dia ("Céu do Igapó")
    ========================================================================== */
 :root {
   color-scheme: light;
@@ -40,98 +40,101 @@
   --font-sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 
-  /* Superfícies 16-bit (chassi bege + janela creme-prata + pergaminho Win3.1) */
-  --bg-canvas: #d6d0c0;
-  --bg-surface: #e6e0d0;
-  --bg-card: #f8f5ec;
-  --bg-hover: #ddd5c0;
-  --bg-code: #ece8dc;
-  --bg-quote: #e6e0d0;
+  /* Superfícies 16-bit azul-céu diurno consistentes em TODAS as páginas */
+  --bg-canvas: #dcebf7;
+  --bg-surface: #e6f1fc;
+  --bg-card: #f7fbff;
+  --bg-hover: #c8e0f4;
+  --bg-code: #ebf3fc;
+  --bg-quote: #e2eef9;
 
   /* Texto (AAA sobre todas as superfícies) */
-  --text-primary: #14100e;
-  --text-muted: #453d34;
+  --text-primary: #122038;
+  --text-muted: #354d70;
 
-  /* Links (azul-cobalto clássico 16-bit / early web) */
-  --link: #004b8d;
-  --link-hover: #002f5c;
+  /* Links */
+  --link: #0b4f9e;
+  --link-hover: #07346b;
 
   /* Bordas, chanfro 3D e sombra dura pixel */
-  --border-hard: #1e1a17;
-  --border-subtle: #8f8776;
-  --shadow-pixel: #14100e;
+  --border-hard: #183a6e;
+  --border-subtle: #8caad0;
+  --shadow-pixel: #102447;
   --bevel-light: #ffffff;
-  --bevel-dark: #8a8270;
+  --bevel-dark: #7c9dc7;
 
   /* Botões */
-  --btn-primary-bg: #f0b000;
-  --btn-primary-hover: #ffd24d;
-  --btn-primary-text: #14100e;
-  --btn-primary-border: #14100e;
-  --btn-primary-bevel-light: #ffe680;
+  --btn-primary-bg: #f5b700;
+  --btn-primary-hover: #ffd84d;
+  --btn-primary-text: #122038;
+  --btn-primary-border: #102447;
+  --btn-primary-bevel-light: #fff099;
   --btn-primary-bevel-dark: #a87300;
 
-  --btn-secondary-bg: #a02020;
-  --btn-secondary-hover: #7f1717;
+  --btn-secondary-bg: #b82222;
+  --btn-secondary-hover: #8f1818;
   --btn-secondary-text: #fffdf8;
-  --btn-secondary-border: #14100e;
-  --btn-secondary-bevel-light: #d95b5b;
-  --btn-secondary-bevel-dark: #5c1010;
+  --btn-secondary-border: #102447;
+  --btn-secondary-bevel-light: #e86464;
+  --btn-secondary-bevel-dark: #661010;
 
-  --btn-ghost-bg: #f2ede0;
-  --btn-ghost-hover: #ddd5c0;
-  --btn-ghost-text: #14100e;
-  --btn-ghost-border: #1e1a17;
+  --btn-ghost-bg: #f2f8fe;
+  --btn-ghost-hover: #c8e0f4;
+  --btn-ghost-text: #122038;
+  --btn-ghost-border: #183a6e;
 
   /* Navegação */
-  --nav-bg: #f2ede0;
-  --nav-text: #14100e;
-  --nav-active-bg: #f0b000;
-  --nav-active-text: #14100e;
-  --nav-active-border: #14100e;
+  --nav-bg: #f2f8fe;
+  --nav-text: #122038;
+  --nav-active-bg: #f5b700;
+  --nav-active-text: #122038;
+  --nav-active-border: #102447;
 
   /* Badges semânticos */
   --badge-ok: #006633;
   --badge-warn: #7a4b00;
-  --badge-cancel: #a00000;
-  --badge-info: #004b8d;
+  --badge-cancel: #a81818;
+  --badge-info: #0b4f9e;
 
   /* Alertas GitHub Markdown */
-  --alert-note: #004b8d;
+  --alert-note: #0b4f9e;
   --alert-tip: #006633;
   --alert-important: #6a1b9a;
   --alert-warning: #7a4b00;
-  --alert-caution: #a00000;
+  --alert-caution: #a81818;
 
-  /* Destaque de texto (<mark>) */
+  /* Destaque de texto (<mark>) e checkmark */
   --mark-bg: #ffe066;
-  --mark-text: #14100e;
+  --mark-text: #122038;
+  --check-ink: #ffffff;
 
   /* Acentos gerais */
-  --accent-terra: #a02020;
-  --accent-ipe-fill: #f0b000;
+  --accent-terra: #b82222;
+  --accent-ipe-fill: #f5b700;
   --accent-ipe-text: #7a4b00;
-  --accent-igapo: #004b8d;
+  --accent-igapo: #0b4f9e;
   --accent-verde: #006633;
   --focus-ring: #6a1b9a;
 
   /* Ícones pixel art adaptativos */
   --icon-cup-fill: #8c5d3c;
-  --icon-cup-rim: #f8f5ec;
-  --icon-outline: #14100e;
+  --icon-cup-rim: #f7fbff;
+  --icon-outline: #122038;
   --sky-frame-bg: #3b82d6;
 
   /* Diagramas Mermaid 16-bit */
-  --mermaid-grid: rgba(20, 16, 14, 0.1);
-  --mermaid-node-bg: var(--bg-card);
-  --mermaid-node-border: var(--link);
-  --mermaid-node-accent: var(--accent-ipe-text);
-  --mermaid-edge: var(--link);
-  --mermaid-arrow: var(--accent-terra);
-  --mermaid-shadow: var(--shadow-pixel);
+  --mermaid-grid: rgba(24, 58, 110, 0.14);
+  --mermaid-node-bg: #f7fbff;
+  --mermaid-node-border: #0b4f9e;
+  --mermaid-node-accent: #9a5b00;
+  --mermaid-node-accent-bg: #fff3c4;
+  --mermaid-edge: #183a6e;
+  --mermaid-arrow: #b82222;
+  --mermaid-shadow: #102447;
 
-  /* Textura sutil petit pavé de café (Dia) */
-  --petit-pave-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='12' shape-rendering='crispEdges'%3E%3Crect x='2' y='2' width='4' height='4' fill='%2314100E'/%3E%3Crect x='10' y='6' width='4' height='4' fill='%2314100E'/%3E%3Crect x='18' y='2' width='4' height='4' fill='%2314100E'/%3E%3Crect x='26' y='6' width='4' height='4' fill='%2314100E'/%3E%3C/svg%3E");
+  /* Textura sutil petit pavé de café e divisor Bayer (Dia) */
+  --petit-pave-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='12' shape-rendering='crispEdges'%3E%3Crect x='2' y='2' width='4' height='4' fill='%23183A6E'/%3E%3Crect x='10' y='6' width='4' height='4' fill='%23183A6E'/%3E%3Crect x='18' y='2' width='4' height='4' fill='%23183A6E'/%3E%3Crect x='26' y='6' width='4' height='4' fill='%23183A6E'/%3E%3C/svg%3E");
+  --bayer-dot-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='4' shape-rendering='crispEdges'%3E%3Crect x='0' y='0' width='2' height='2' fill='%235C7FA8'/%3E%3Crect x='4' y='2' width='2' height='2' fill='%235C7FA8'/%3E%3C/svg%3E");
 }
 
 /* ==========================================================================
@@ -198,6 +201,7 @@
 
   --mark-bg: #ffff55;
   --mark-text: #0b0e1a;
+  --check-ink: #0b0e1a;
 
   --accent-terra: #ff6666;
   --accent-ipe-fill: #f5b700;
@@ -215,11 +219,13 @@
   --mermaid-node-bg: #1a223b;
   --mermaid-node-border: #55ffff;
   --mermaid-node-accent: #f5b700;
+  --mermaid-node-accent-bg: #232a48;
   --mermaid-edge: #55ffff;
   --mermaid-arrow: #ffff55;
   --mermaid-shadow: #04060d;
 
   --petit-pave-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='12' shape-rendering='crispEdges'%3E%3Crect x='2' y='2' width='4' height='4' fill='%23F8F4E6'/%3E%3Crect x='10' y='6' width='4' height='4' fill='%23F8F4E6'/%3E%3Crect x='18' y='2' width='4' height='4' fill='%23F8F4E6'/%3E%3Crect x='26' y='6' width='4' height='4' fill='%23F8F4E6'/%3E%3C/svg%3E");
+  --bayer-dot-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='4' shape-rendering='crispEdges'%3E%3Crect x='0' y='0' width='2' height='2' fill='%235B6E9C'/%3E%3Crect x='4' y='2' width='2' height='2' fill='%235B6E9C'/%3E%3C/svg%3E");
 }
 
 @media (prefers-color-scheme: dark) {
@@ -283,6 +289,7 @@
 
     --mark-bg: #ffff55;
     --mark-text: #0b0e1a;
+    --check-ink: #0b0e1a;
 
     --accent-terra: #ff6666;
     --accent-ipe-fill: #f5b700;
@@ -300,11 +307,13 @@
     --mermaid-node-bg: #1a223b;
     --mermaid-node-border: #55ffff;
     --mermaid-node-accent: #f5b700;
+    --mermaid-node-accent-bg: #232a48;
     --mermaid-edge: #55ffff;
     --mermaid-arrow: #ffff55;
     --mermaid-shadow: #04060d;
 
     --petit-pave-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='12' shape-rendering='crispEdges'%3E%3Crect x='2' y='2' width='4' height='4' fill='%23F8F4E6'/%3E%3Crect x='10' y='6' width='4' height='4' fill='%23F8F4E6'/%3E%3Crect x='18' y='2' width='4' height='4' fill='%23F8F4E6'/%3E%3Crect x='26' y='6' width='4' height='4' fill='%23F8F4E6'/%3E%3C/svg%3E");
+    --bayer-dot-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='4' shape-rendering='crispEdges'%3E%3Crect x='0' y='0' width='2' height='2' fill='%235B6E9C'/%3E%3Crect x='4' y='2' width='2' height='2' fill='%235B6E9C'/%3E%3C/svg%3E");
   }
 }
 
