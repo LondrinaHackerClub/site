@@ -8,6 +8,7 @@ import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 import remarkMermaidStatic from './src/plugins/remark-mermaid-static.mjs';
 import rehypeCodeFrame from './src/plugins/rehype-code-frame.mjs';
 import rehypeArticleToc from './src/plugins/rehype-article-toc.mjs';
+import astroSri from './src/plugins/astro-sri.mjs';
 import { lhcRetroLight, lhcRetroDark } from './src/styles/shiki-retro-themes.mjs';
 
 const siteUrl = process.env.SITE_URL || 'https://lhc.seg.br';
@@ -18,6 +19,7 @@ export default defineConfig({
   base: basePath,
   output: 'static',
   trailingSlash: 'ignore',
+  integrations: [astroSri({ base: basePath })],
   markdown: {
     gfm: true,
     remarkRehype: {
