@@ -1,0 +1,349 @@
+/* Fontes auto-hospedadas em .woff2 (zero CDNs externos) — apenas latin + latin-ext */
+@import '@fontsource/silkscreen/latin-400.css';
+@import '@fontsource/silkscreen/latin-ext-400.css';
+@import '@fontsource/silkscreen/latin-700.css';
+@import '@fontsource/silkscreen/latin-ext-700.css';
+
+@import '@fontsource/pixelify-sans/latin-400.css';
+@import '@fontsource/pixelify-sans/latin-ext-400.css';
+@import '@fontsource/pixelify-sans/latin-600.css';
+@import '@fontsource/pixelify-sans/latin-ext-600.css';
+@import '@fontsource/pixelify-sans/latin-700.css';
+@import '@fontsource/pixelify-sans/latin-ext-700.css';
+
+@import '@fontsource/vt323/latin-400.css';
+@import '@fontsource/vt323/latin-ext-400.css';
+
+@import '@fontsource/ibm-plex-sans/latin-400.css';
+@import '@fontsource/ibm-plex-sans/latin-ext-400.css';
+@import '@fontsource/ibm-plex-sans/latin-600.css';
+@import '@fontsource/ibm-plex-sans/latin-ext-600.css';
+@import '@fontsource/ibm-plex-sans/latin-700.css';
+@import '@fontsource/ibm-plex-sans/latin-ext-700.css';
+
+@import '@fontsource/ibm-plex-mono/latin-400.css';
+@import '@fontsource/ibm-plex-mono/latin-ext-400.css';
+@import '@fontsource/ibm-plex-mono/latin-600.css';
+@import '@fontsource/ibm-plex-mono/latin-ext-600.css';
+
+/* ==========================================================================
+   Tema Claro — "Dia no Calçadão"
+   Referência 16-bit: Windows 3.1/95 + Amiga Workbench 2/3 + SNES Town Parchment
+   ========================================================================== */
+:root {
+  color-scheme: light;
+
+  /* Tipografia */
+  --font-pixel: 'Silkscreen', 'Pixelify Sans', monospace;
+  --font-pixel-ui: 'Pixelify Sans', 'IBM Plex Sans', sans-serif;
+  --font-terminal: 'VT323', 'IBM Plex Mono', monospace;
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* Superfícies 16-bit (chassi bege + janela creme-prata + pergaminho Win3.1) */
+  --bg-canvas: #d6d0c0;
+  --bg-surface: #e6e0d0;
+  --bg-card: #f8f5ec;
+  --bg-hover: #ddd5c0;
+  --bg-code: #ece8dc;
+  --bg-quote: #e6e0d0;
+
+  /* Texto (AAA sobre todas as superfícies) */
+  --text-primary: #14100e;
+  --text-muted: #453d34;
+
+  /* Links (azul-cobalto clássico 16-bit / early web) */
+  --link: #004b8d;
+  --link-hover: #002f5c;
+
+  /* Bordas, chanfro 3D e sombra dura pixel */
+  --border-hard: #1e1a17;
+  --border-subtle: #8f8776;
+  --shadow-pixel: #14100e;
+  --bevel-light: #ffffff;
+  --bevel-dark: #8a8270;
+
+  /* Botões */
+  --btn-primary-bg: #f0b000;
+  --btn-primary-hover: #ffd24d;
+  --btn-primary-text: #14100e;
+  --btn-primary-border: #14100e;
+  --btn-primary-bevel-light: #ffe680;
+  --btn-primary-bevel-dark: #a87300;
+
+  --btn-secondary-bg: #a02020;
+  --btn-secondary-hover: #7f1717;
+  --btn-secondary-text: #fffdf8;
+  --btn-secondary-border: #14100e;
+  --btn-secondary-bevel-light: #d95b5b;
+  --btn-secondary-bevel-dark: #5c1010;
+
+  --btn-ghost-bg: #f2ede0;
+  --btn-ghost-hover: #ddd5c0;
+  --btn-ghost-text: #14100e;
+  --btn-ghost-border: #1e1a17;
+
+  /* Navegação */
+  --nav-bg: #f2ede0;
+  --nav-text: #14100e;
+  --nav-active-bg: #f0b000;
+  --nav-active-text: #14100e;
+  --nav-active-border: #14100e;
+
+  /* Badges semânticos */
+  --badge-ok: #006633;
+  --badge-warn: #7a4b00;
+  --badge-cancel: #a00000;
+  --badge-info: #004b8d;
+
+  /* Alertas GitHub Markdown */
+  --alert-note: #004b8d;
+  --alert-tip: #006633;
+  --alert-important: #6a1b9a;
+  --alert-warning: #7a4b00;
+  --alert-caution: #a00000;
+
+  /* Destaque de texto (<mark>) */
+  --mark-bg: #ffe066;
+  --mark-text: #14100e;
+
+  /* Acentos gerais */
+  --accent-terra: #a02020;
+  --accent-ipe-fill: #f0b000;
+  --accent-ipe-text: #7a4b00;
+  --accent-igapo: #004b8d;
+  --accent-verde: #006633;
+  --focus-ring: #6a1b9a;
+
+  /* Ícones pixel art adaptativos */
+  --icon-cup-fill: #8c5d3c;
+  --icon-cup-rim: #f8f5ec;
+  --icon-outline: #14100e;
+  --sky-frame-bg: #3b82d6;
+
+  /* Textura sutil petit pavé de café (Dia) */
+  --petit-pave-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='12' shape-rendering='crispEdges'%3E%3Crect x='2' y='2' width='4' height='4' fill='%2314100E'/%3E%3Crect x='10' y='6' width='4' height='4' fill='%2314100E'/%3E%3Crect x='18' y='2' width='4' height='4' fill='%2314100E'/%3E%3Crect x='26' y='6' width='4' height='4' fill='%2314100E'/%3E%3C/svg%3E");
+}
+
+/* ==========================================================================
+   Tema Escuro — "Noite no Igapó"
+   Referência 16-bit: SNES JRPG Dark Menus + Borland Turbo Pascal / DOS VGA 16
+   ========================================================================== */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg-canvas: #0b0e1a;
+  --bg-surface: #141a2e;
+  --bg-card: #1a223b;
+  --bg-hover: #242f52;
+  --bg-code: #080d1f;
+  --bg-quote: #11172b;
+
+  --text-primary: #f8f4e6;
+  --text-muted: #c2cce3;
+
+  --link: #55ffff;
+  --link-hover: #ffff55;
+
+  --border-hard: #8b9bc2;
+  --border-subtle: #3a466b;
+  --shadow-pixel: #04060d;
+  --bevel-light: #4e5e8a;
+  --bevel-dark: #060914;
+
+  --btn-primary-bg: #f5b700;
+  --btn-primary-hover: #ffd84d;
+  --btn-primary-text: #0b0e1a;
+  --btn-primary-border: #04060d;
+  --btn-primary-bevel-light: #fff099;
+  --btn-primary-bevel-dark: #9e6e00;
+
+  --btn-secondary-bg: #aa2222;
+  --btn-secondary-hover: #cc3333;
+  --btn-secondary-text: #fffdf8;
+  --btn-secondary-border: #f8f4e6;
+  --btn-secondary-bevel-light: #ff6666;
+  --btn-secondary-bevel-dark: #661111;
+
+  --btn-ghost-bg: #1a223b;
+  --btn-ghost-hover: #242f52;
+  --btn-ghost-text: #f8f4e6;
+  --btn-ghost-border: #8b9bc2;
+
+  --nav-bg: #1a223b;
+  --nav-text: #f8f4e6;
+  --nav-active-bg: #f5b700;
+  --nav-active-text: #0b0e1a;
+  --nav-active-border: #04060d;
+
+  --badge-ok: #55ff88;
+  --badge-warn: #ffff55;
+  --badge-cancel: #ff6666;
+  --badge-info: #55ffff;
+
+  --alert-note: #55ffff;
+  --alert-tip: #55ff88;
+  --alert-important: #d48cff;
+  --alert-warning: #ffff55;
+  --alert-caution: #ff6666;
+
+  --mark-bg: #ffff55;
+  --mark-text: #0b0e1a;
+
+  --accent-terra: #ff6666;
+  --accent-ipe-fill: #f5b700;
+  --accent-ipe-text: #ffff55;
+  --accent-igapo: #55ffff;
+  --accent-verde: #55ff88;
+  --focus-ring: #ffff55;
+
+  --icon-cup-fill: #f8f4e6;
+  --icon-cup-rim: #4a3228;
+  --icon-outline: #04060d;
+  --sky-frame-bg: #050914;
+
+  --petit-pave-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='12' shape-rendering='crispEdges'%3E%3Crect x='2' y='2' width='4' height='4' fill='%23F8F4E6'/%3E%3Crect x='10' y='6' width='4' height='4' fill='%23F8F4E6'/%3E%3Crect x='18' y='2' width='4' height='4' fill='%23F8F4E6'/%3E%3Crect x='26' y='6' width='4' height='4' fill='%23F8F4E6'/%3E%3C/svg%3E");
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+
+    --bg-canvas: #0b0e1a;
+    --bg-surface: #141a2e;
+    --bg-card: #1a223b;
+    --bg-hover: #242f52;
+    --bg-code: #080d1f;
+    --bg-quote: #11172b;
+
+    --text-primary: #f8f4e6;
+    --text-muted: #c2cce3;
+
+    --link: #55ffff;
+    --link-hover: #ffff55;
+
+    --border-hard: #8b9bc2;
+    --border-subtle: #3a466b;
+    --shadow-pixel: #04060d;
+    --bevel-light: #4e5e8a;
+    --bevel-dark: #060914;
+
+    --btn-primary-bg: #f5b700;
+    --btn-primary-hover: #ffd84d;
+    --btn-primary-text: #0b0e1a;
+    --btn-primary-border: #04060d;
+    --btn-primary-bevel-light: #fff099;
+    --btn-primary-bevel-dark: #9e6e00;
+
+    --btn-secondary-bg: #aa2222;
+    --btn-secondary-hover: #cc3333;
+    --btn-secondary-text: #fffdf8;
+    --btn-secondary-border: #f8f4e6;
+    --btn-secondary-bevel-light: #ff6666;
+    --btn-secondary-bevel-dark: #661111;
+
+    --btn-ghost-bg: #1a223b;
+    --btn-ghost-hover: #242f52;
+    --btn-ghost-text: #f8f4e6;
+    --btn-ghost-border: #8b9bc2;
+
+    --nav-bg: #1a223b;
+    --nav-text: #f8f4e6;
+    --nav-active-bg: #f5b700;
+    --nav-active-text: #0b0e1a;
+    --nav-active-border: #04060d;
+
+    --badge-ok: #55ff88;
+    --badge-warn: #ffff55;
+    --badge-cancel: #ff6666;
+    --badge-info: #55ffff;
+
+    --alert-note: #55ffff;
+    --alert-tip: #55ff88;
+    --alert-important: #d48cff;
+    --alert-warning: #ffff55;
+    --alert-caution: #ff6666;
+
+    --mark-bg: #ffff55;
+    --mark-text: #0b0e1a;
+
+    --accent-terra: #ff6666;
+    --accent-ipe-fill: #f5b700;
+    --accent-ipe-text: #ffff55;
+    --accent-igapo: #55ffff;
+    --accent-verde: #55ff88;
+    --focus-ring: #ffff55;
+
+    --icon-cup-fill: #f8f4e6;
+    --icon-cup-rim: #4a3228;
+    --icon-outline: #04060d;
+    --sky-frame-bg: #050914;
+
+    --petit-pave-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='12' shape-rendering='crispEdges'%3E%3Crect x='2' y='2' width='4' height='4' fill='%23F8F4E6'/%3E%3Crect x='10' y='6' width='4' height='4' fill='%23F8F4E6'/%3E%3Crect x='18' y='2' width='4' height='4' fill='%23F8F4E6'/%3E%3Crect x='26' y='6' width='4' height='4' fill='%23F8F4E6'/%3E%3C/svg%3E");
+  }
+}
+
+/* ================= Visibilidade Dia / Noite da cena ================= */
+.sky-night-only {
+  display: none;
+}
+
+.sky-day-only {
+  display: revert;
+}
+
+img.sky-day-only {
+  display: block;
+}
+
+:root[data-theme='dark'] .sky-day-only {
+  display: none;
+}
+
+:root[data-theme='dark'] .sky-night-only {
+  display: revert;
+}
+
+:root[data-theme='dark'] img.sky-night-only {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .sky-day-only {
+    display: none;
+  }
+
+  :root:not([data-theme]) .sky-night-only {
+    display: revert;
+  }
+
+  :root:not([data-theme]) img.sky-night-only {
+    display: block;
+  }
+}
+
+/* ================= Shiki Dual-Theme Retrô 16-bit ================= */
+.astro-code {
+  background-color: var(--bg-code) !important;
+  color: var(--shiki-light, var(--text-primary));
+}
+
+.astro-code span {
+  background-color: transparent !important;
+}
+
+:root[data-theme='dark'] .astro-code,
+:root[data-theme='dark'] .astro-code span {
+  color: var(--shiki-dark) !important;
+  font-style: var(--shiki-dark-font-style, inherit) !important;
+  font-weight: var(--shiki-dark-font-weight, inherit) !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .astro-code,
+  :root:not([data-theme]) .astro-code span {
+    color: var(--shiki-dark) !important;
+    font-style: var(--shiki-dark-font-style, inherit) !important;
+    font-weight: var(--shiki-dark-font-weight, inherit) !important;
+  }
+}

@@ -1,0 +1,97 @@
+---
+import PixelIcons from './art/PixelIcons.astro';
+---
+
+<div
+  class="theme-toggle"
+  role="group"
+  aria-label="Tema de cores"
+  title="Dia no Calçadão ↔ Noite no Igapó"
+  data-theme-toggle
+>
+  <button type="button" class="theme-btn" data-theme-set="system" aria-pressed="true" title="Seguir preferência do sistema operacional">
+    <PixelIcons name="sistema" size={16} class="icon-16" />
+    <span>Sistema</span>
+  </button>
+  <button type="button" class="theme-btn" data-theme-set="light" aria-pressed="false" title="Tema claro — Dia no Calçadão">
+    <PixelIcons name="sol" size={16} class="icon-16" />
+    <span>Claro</span>
+  </button>
+  <button type="button" class="theme-btn" data-theme-set="dark" aria-pressed="false" title="Tema escuro — Noite no Igapó">
+    <PixelIcons name="lua" size={16} class="icon-16" />
+    <span>Escuro</span>
+  </button>
+  <span class="sr-only" aria-live="polite" data-theme-status></span>
+</div>
+
+<script is:inline>
+  (() => {
+    const KEY = 'lhc-theme';
+    const root = document.documentElement;
+    const meta = document.querySelector('meta[name="color-scheme"]');
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+
+    const resolveEffective = (pref) =>
+      pref === 'light' || pref === 'dark' ? pref : mq.matches ? 'dark' : 'light';
+
+    const getStoredPref = () => {
+      try {
+        const v = localStorage.getItem(KEY);
+        return v === 'light' || v === 'dark' ? v : 'system';
+      } catch {
+        return 'system';
+      }
+    };
+
+    const widgets = Array.from(document.querySelectorAll('[data-theme-toggle]'));
+
+    const syncUI = (pref, eff) => {
+      for (const w of widgets) {
+        for (const btn of w.querySelectorAll('[data-theme-set]')) {
+          btn.setAttribute('aria-pressed', String(btn.dataset.themeSet === pref));
+        }
+      }
+      if (meta) meta.setAttribute('content', eff);
+    };
+
+    const applyPref = (pref, announce = false) => {
+      const eff = resolveEffective(pref);
+      root.setAttribute('data-theme-pref', pref);
+      root.setAttribute('data-theme', eff);
+      try {
+        if (pref === 'system') localStorage.removeItem(KEY);
+        else localStorage.setItem(KEY, pref);
+      } catch {}
+      syncUI(pref, eff);
+      if (announce) {
+        const msg =
+          pref === 'system'
+            ? `Tema do sistema ativado (${eff === 'dark' ? 'Escuro — Noite no Igapó' : 'Claro — Dia no Calçadão'})`
+            : eff === 'dark'
+              ? 'Tema escuro (Noite no Igapó) ativado'
+              : 'Tema claro (Dia no Calçadão) ativado';
+        for (const w of widgets) {
+          const status = w.querySelector('[data-theme-status]');
+          if (status) status.textContent = msg;
+        }
+      }
+      window.dispatchEvent(new CustomEvent('lhc:themechange', { detail: { pref, theme: eff } }));
+    };
+
+    applyPref(getStoredPref(), false);
+
+    for (const w of widgets) {
+      for (const btn of w.querySelectorAll('[data-theme-set]')) {
+        btn.addEventListener('click', () => applyPref(btn.dataset.themeSet || 'system', true));
+      }
+    }
+
+    mq.addEventListener('change', () => {
+      if (getStoredPref() === 'system') applyPref('system', false);
+    });
+
+    window.addEventListener('storage', (ev) => {
+      if (ev.key === KEY) applyPref(getStoredPref(), false);
+    });
+  })();
+</script>

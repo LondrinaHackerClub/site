@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PixelIcons from '../components/art/PixelIcons.astro';
+import { withBase } from '../utils/url';
+---
+
+<BaseLayout title="Página não encontrada (404)" current="404">
+  <section class="section">
+    <div class="container-narrow">
+      <div class="not-found-box">
+        <PixelIcons name="capivara" size={128} class="pixel-art" />
+        <h1>404 · Caminho não encontrado</h1>
+        <p style="max-width:48ch;color:var(--text-muted);margin:0;">
+          A capivara do Lago Igapó procurou por aqui, mas essa página não existe ou mudou de endereço.
+        </p>
+        <div class="hero-actions" style="justify-content:center;">
+          <a class="px-btn px-btn-primary" href={withBase('')}>Voltar ao início</a>
+          <a class="px-btn px-btn-ghost" href={withBase('blog/')}>Ir para o blog</a>
+          <a class="px-btn px-btn-ghost" href={withBase('eventos/')}>Ver eventos</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PixelIcons from '../../components/art/PixelIcons.astro';
+import { estimateReadingTime, formatDateBR } from '../../utils/date';
+import { getPublishedPosts } from '../../utils/blog';
+import { withBase } from '../../utils/url';
+
+const posts = await getPublishedPosts();
+---
+
+<BaseLayout
+  title="Blog"
+  description="Artigos técnicos, relatos de oficinas e cultura hacker publicados pela comunidade do Londrina Hacker Clube."
+  current="blog"
+>
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-title-group hover-anim">
+          <PixelIcons name="cafe" size={24} />
+          <h1 class="page-title" style="margin:0;">Blog do LHC</h1>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+          <a class="px-btn px-btn-ghost" href={withBase('rss.xml')}>Feed RSS</a>
+          <a
+            class="px-btn px-btn-primary"
+            href="https://github.com/LondrinaHackerClub/site/blob/main/docs/guia-blog.md"
+            rel="noopener noreferrer"
+          >
+            Enviar artigo via PR
+          </a>
+        </div>
+      </div>
+
+      <p class="prompt-line" aria-hidden="true">lhc@043:~$ ls -lt ./artigos/</p>
+
+      <div class="card-grid card-grid-2">
+        {posts.map((post) => (
+          <article class="px-card">
+            <p class="card-meta" style="margin:0;">
+              <time datetime={post.data.published_at}>{formatDateBR(post.data.published_at)}</time> · {estimateReadingTime(post.body ?? '')} min de leitura · {post.data.authors.map((a) => a.name).join(', ')}
+            </p>
+            <h2 class="card-title">
+              <a href={withBase(`blog/${post.data.slug}/`)}>{post.data.title}</a>
+            </h2>
+            <p>{post.data.summary}</p>
+            <ul class="tag-list">
+              {post.data.tags.map((tag) => (
+                <li class="tag-chip">#{tag}</li>
+              ))}
+            </ul>
+            <div class="card-footer">
+              <a class="px-btn px-btn-ghost" href={withBase(`blog/${post.data.slug}/`)}>Ler artigo</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,29 @@
+---
+interface Props {
+  variant?: 'bayer' | 'pcb' | 'abobadas';
+}
+const { variant = 'bayer' } = Astro.props;
+---
+
+{variant === 'bayer' && <div class="divider-bayer" aria-hidden="true"></div>}
+
+{variant === 'pcb' && (
+  <div class="divider-pcb" aria-hidden="true">
+    <span class="divider-pcb-pad"></span>
+    <span class="divider-pcb-pad"></span>
+    <span class="divider-pcb-pad"></span>
+  </div>
+)}
+
+{variant === 'abobadas' && (
+  <svg width="448" height="32" viewBox="0 0 224 16" shape-rendering="crispEdges" aria-hidden="true" style="display:block;margin-inline:auto;max-width:100%;">
+    {[0, 32, 64, 96, 128, 160, 192].map((x) => (
+      <g>
+        <rect x={x + 4} y="6" width="24" height="4" fill="var(--border-hard)" />
+        <rect x={x + 8} y="2" width="16" height="4" fill="var(--border-hard)" />
+        <rect x={x + 2} y="10" width="2" height="6" fill="var(--border-hard)" />
+        <rect x={x + 28} y="10" width="2" height="6" fill="var(--border-hard)" />
+      </g>
+    ))}
+  </svg>
+)}

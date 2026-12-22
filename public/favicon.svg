@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+  <rect width="16" height="16" fill="#181214"/>
+  <rect x="1" y="1" width="14" height="14" fill="#261D20"/>
+  <rect x="1" y="1" width="14" height="1" fill="#A8322D"/>
+  <rect x="1" y="14" width="14" height="1" fill="#A8322D"/>
+  <rect x="1" y="1" width="1" height="14" fill="#A8322D"/>
+  <rect x="14" y="1" width="1" height="14" fill="#A8322D"/>
+  <!-- 4 estrelas do Cruzeiro do Sul (bandeira de Londrina) -->
+  <rect x="7" y="3" width="2" height="2" fill="#F4EDE1"/>
+  <rect x="4" y="6" width="2" height="2" fill="#F5B700"/>
+  <rect x="10" y="6" width="2" height="2" fill="#38B6C8"/>
+  <rect x="7" y="10" width="2" height="2" fill="#F4EDE1"/>
+  <!-- Ponto central sutil (terra roxa / glifo 043) -->
+  <rect x="7" y="6" width="2" height="2" fill="#A8322D"/>
+</svg>
