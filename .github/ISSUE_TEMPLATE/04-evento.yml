@@ -1,0 +1,99 @@
+name: Divulgar ou sugerir evento
+description: Envie informações para o calendário de eventos do Londrina Hacker Clube.
+title: "[Evento]: "
+labels: ["tipo: evento", "status: triagem"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **Aviso de privacidade:** Issues são **públicas e indexáveis**. **Não** informe telefone pessoal, e-mail privado, endereço residencial, lista de presença nem links abertos de grupo de WhatsApp sem aprovação da organização.
+        >
+        > Consulte o **[Guia de Eventos](https://github.com/LondrinaHackerClub/site/blob/main/docs/guia-eventos.md)** para regras completas de formato e privacidade.
+
+  - type: input
+    id: nome
+    attributes:
+      label: Nome do evento
+      placeholder: "Ex.: Encontro Aberto LHC — Oficina de Solda"
+    validations:
+      required: true
+
+  - type: input
+    id: data
+    attributes:
+      label: Data (AAAA-MM-DD)
+      description: Use o formato ISO para evitar ambiguidade no calendário e na geração de arquivos `.ics`.
+      placeholder: "Ex.: 2027-01-23"
+    validations:
+      required: true
+
+  - type: input
+    id: horario_inicio
+    attributes:
+      label: Horário de início (BRT — HH:MM)
+      description: Horário de Brasília (`America/Sao_Paulo`, UTC-03:00).
+      placeholder: "Ex.: 14:00"
+    validations:
+      required: true
+
+  - type: input
+    id: horario_fim
+    attributes:
+      label: Horário de término (BRT — HH:MM)
+      description: Horário de Brasília (`America/Sao_Paulo`, UTC-03:00).
+      placeholder: "Ex.: 17:00"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: modalidade
+    attributes:
+      label: Modalidade
+      options:
+        - "Presencial em Londrina/PR"
+        - "Online"
+        - "Híbrido"
+    validations:
+      required: true
+
+  - type: input
+    id: local
+    attributes:
+      label: Local ou plataforma
+      description: Informe apenas espaços públicos/comunitários ou plataforma online verificável. Nunca informe endereço residencial.
+      placeholder: "Ex.: Espaço comunitário / Auditório público — Centro, Londrina/PR"
+    validations:
+      required: true
+
+  - type: input
+    id: acessibilidade_publico
+    attributes:
+      label: Acessibilidade do local e público-alvo (opcional)
+      placeholder: "Ex.: Acesso por rampa · Aberto a iniciantes"
+
+  - type: textarea
+    id: descricao
+    attributes:
+      label: Descrição do evento
+      description: "O que vai acontecer, pré-requisitos (ex.: trazer notebook) e o que pessoas participantes vão aprender."
+    validations:
+      required: true
+
+  - type: input
+    id: link
+    attributes:
+      label: Link oficial de inscrição ou mais informações (opcional)
+      description: Apenas URL `https://` verificável. Não use encurtadores opacos.
+      placeholder: "Ex.: https://exemplo.org/evento"
+
+  - type: checkboxes
+    id: confirmacoes
+    attributes:
+      label: Confirmações obrigatórias
+      options:
+        - label: "Não incluí telefone privado, endereço residencial nem lista de presença."
+          required: true
+        - label: "Fotos ou mídias vinculadas possuem consentimento de imagem (e autorização de responsável legal para menores — LGPD Art. 14)."
+          required: true
+        - label: "O evento respeita o Código de Conduta do Londrina Hacker Clube."
+          required: true

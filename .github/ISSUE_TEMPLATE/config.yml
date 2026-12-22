@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Reportar vulnerabilidade de segurança
+    url: https://github.com/LondrinaHackerClub/site/security/advisories/new
+    about: Não abra issues públicas para falhas de segurança ou vazamentos; envie um relato privado por aqui.
+  - name: Suporte, contato e solicitações LGPD
+    url: https://github.com/LondrinaHackerClub/site/blob/main/.github/SUPPORT.md
+    about: Canais oficiais de contato, dúvidas gerais e pedidos de remoção de imagem ou dados pessoais.
+  - name: Como publicar um artigo no blog
+    url: https://github.com/LondrinaHackerClub/site/blob/main/docs/guia-blog.md
+    about: Regras editoriais, formato de metadados, cuidados de mídia e passo a passo de envio via PR.
+  - name: Código de Conduta e denúncias confidenciais
+    url: https://github.com/LondrinaHackerClub/site/blob/main/.github/CODE_OF_CONDUCT.md
+    about: Diretrizes de convivência da comunidade e canal sigiloso para relato de incidentes.

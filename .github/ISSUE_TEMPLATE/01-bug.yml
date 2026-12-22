@@ -1,0 +1,98 @@
+name: Relatar um bug
+description: Informe um erro no site, problema visual nos temas claro/escuro ou falha de acessibilidade.
+title: "[Bug]: "
+labels: ["tipo: bug", "status: triagem"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **Aviso de privacidade:** Issues são **públicas, indexáveis** e mantêm histórico de edições. **Não** inclua senhas, tokens, e-mails privados, números de telefone nem caminhos locais sensíveis em textos, logs ou capturas de tela. Para vulnerabilidades de segurança, use o [relato privado](https://github.com/LondrinaHackerClub/site/security/advisories/new).
+
+  - type: input
+    id: resumo
+    attributes:
+      label: Resumo do problema
+      description: Descreva o erro em uma frase direta.
+      placeholder: "Ex.: Link do calendário ilegível no tema claro (Dia no Calçadão)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: passos
+    attributes:
+      label: Passos para reproduzir
+      description: Liste as ações necessárias para observar o problema.
+      placeholder: |
+        1. Acesse a página '...'
+        2. Ative o tema '...'
+        3. Clique ou navegue até '...'
+    validations:
+      required: true
+
+  - type: textarea
+    id: esperado_observado
+    attributes:
+      label: Comportamento esperado e observado
+      description: Explique o que deveria acontecer e o que aconteceu de fato.
+      placeholder: |
+        - Esperado: ...
+        - Observado: ...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: tema
+    attributes:
+      label: Tema ativo
+      options:
+        - "Automático (Sistema — Escuro)"
+        - "Automático (Sistema — Claro)"
+        - "Manual — Escuro (Noite)"
+        - "Manual — Claro (Dia)"
+        - "Ambos / Não se aplica"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: viewport
+    attributes:
+      label: Viewport / Zoom
+      options:
+        - "Mobile (320–480 px)"
+        - "Tablet"
+        - "Desktop"
+        - "Zoom ≥ 200%"
+    validations:
+      required: true
+
+  - type: input
+    id: ambiente
+    attributes:
+      label: Ambiente (navegador e sistema operacional)
+      placeholder: "Ex.: Firefox 135 · Fedora Linux"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: acessibilidade
+    attributes:
+      label: Preferências de acessibilidade ativas (opcional)
+      options:
+        - label: "`prefers-reduced-motion` ativado"
+        - label: "Alto contraste / `forced-colors` ativado"
+        - label: "Navegação exclusiva por teclado"
+        - label: "Uso de leitor de tela"
+
+  - type: textarea
+    id: evidencias
+    attributes:
+      label: Capturas de tela ou logs (opcional)
+      description: Antes de anexar prints ou logs, remova abas pessoais, avatares privados, tokens em URLs e caminhos locais (`/home/<usuário>`).
+
+  - type: checkboxes
+    id: confirmacao_pii
+    attributes:
+      label: Confirmação de privacidade
+      options:
+        - label: "Confirmo que removi dados pessoais, credenciais e caminhos sensíveis deste relato."
+          required: true

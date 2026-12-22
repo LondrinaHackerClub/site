@@ -1,0 +1,27 @@
+name: Dúvida ou outro assunto
+description: Pergunte sobre o projeto, fluxo de contribuição ou assuntos gerais que não se encaixam nos demais formulários.
+title: "[Dúvida]: "
+labels: ["dúvida", "status: triagem"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **Atenção:** este formulário é **público e indexável**.
+        > - **Falha de segurança ou vazamento de dados:** use o [relato privado](https://github.com/LondrinaHackerClub/site/security/advisories/new).
+        > - **Incidente de conduta:** envie e-mail confidencial para `contato@londrinahackerclub.com.br` (veja o [Código de Conduta](https://github.com/LondrinaHackerClub/site/blob/main/.github/CODE_OF_CONDUCT.md)).
+
+  - type: input
+    id: assunto
+    attributes:
+      label: Assunto
+      placeholder: "Ex.: Dúvida sobre como propor uma oficina aberta"
+    validations:
+      required: true
+
+  - type: textarea
+    id: detalhes
+    attributes:
+      label: Detalhes
+      description: Descreva sua dúvida ou sugestão com contexto suficiente para ajudarmos.
+    validations:
+      required: true
